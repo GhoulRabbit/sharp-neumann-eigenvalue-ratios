@@ -1,0 +1,11 @@
+zero polynomial: A_phi
+zero polynomial: B_phi
+zero polynomial: A and B
+zero polynomial: completed divergence before the last square estimate
+zero polynomial: final square estimate
+zero polynomial: flux normalization
+zero polynomial: slope of the affine bound
+zero polynomial: touching value after clearing denominators
+zero polynomial: cancellation of value and normal derivative
+zero polynomial: characteristic for v
+zero polynomial: characteristic for Z

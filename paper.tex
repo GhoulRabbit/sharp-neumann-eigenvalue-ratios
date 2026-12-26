@@ -1,0 +1,947 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[hmargin=27mm,top=23mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,needspace,fontspec,unicode-math,microtype}
+\usepackage[hidelinks]{hyperref}
+\setmainfont{Times New Roman}
+\setmathfont{texgyretermes-math.otf}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\raggedbottom
+\widowpenalty=6500
+\clubpenalty=6500
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\D}{\mathbb D}
+\newcommand{\M}{\mathcal M}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\E}{\mathcal E}
+\newcommand{\A}{\mathcal A}
+\newcommand{\G}{\Gamma}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\sig}{\sigma}
+\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\sgn}{sgn}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\Ric}{\operatorname{Ric}}
+\newcommand{\Hh}{\mathcal H}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\hess}{\nabla^2}
+\newcommand{\Zr}{Z_{\mathrm{reg}}}
+\newcommand{\area}{\operatorname{Area}}
+\newcommand{\dm}{\,\mathrm dm}
+\newcommand{\ds}{\,\mathrm d\sigma}
+\newcommand{\Lop}{\mathcal L}
+\hypersetup{pdftitle={Sharp Neumann eigenvalue ratios in every dimension},pdfauthor={Zirun Nie},pdflang={en}}
+\begin{document}
+\begin{center}
+{\fontsize{18bp}{22bp}\selectfont\bfseries
+Sharp Neumann eigenvalue ratios in every dimension\par}
+\vspace{6pt}{\large Zirun Nie\par}
+{\small Qiuzhen College, Tsinghua University\par}
+\vspace{3pt}Version 1.0, 27 December 2026
+\end{center}
+
+\noindent\textbf{Abstract.}
+We prove Henrot's conjecture that the \(k\)-th positive Neumann
+eigenvalue of every bounded convex domain is at most \(k^2\)
+times the first, in every dimension and for every \(k\).
+For \(k\ge2\) equality occurs precisely on intervals and on
+products of an interval with a convex domain whose first positive
+eigenvalue is at least the \(k\)-th positive eigenvalue of the
+interval. The bound extends to all compact
+\(\mathrm{RCD}(0,\infty)\) spaces, including finite-dimensional
+Alexandrov spaces of nonnegative curvature. In the smooth case
+the main estimate controls the integral of the squared
+gradient on each level of an eigenfunction by the corresponding
+integral for an interval at the same fraction of Dirichlet energy.
+We construct two vector fields whose terms involving normal
+derivatives of the gradient length cancel at the prescribed level.
+A change of variables then gives all the spectral comparisons at once.
+
+\section{Henrot's conjecture and the equality cases}
+
+For a nonempty bounded open convex set \(\Omega\subset\R^n\), write
+\[
+       0=\mu_0(\Omega)<\mu_1(\Omega)\le\mu_2(\Omega)\le\cdots
+\]
+for its Neumann eigenvalues, counted with multiplicity.
+Henrot's Conjecture 3.2 in the AIM problem list \cite{AIM}
+asks whether the second positive eigenvalue is at most four
+times the first and, more generally, whether
+\(\mu_k/\mu_1\le k^2\). The former question also appears as
+Problem 10 in Ashbaugh's list \cite{Ash}.
+Tang and Zhang \cite[Theorems 1.2 and 1.3]{TZ} proved the cases
+\(k=2\) and \(k=3\) by weighted estimates for polynomials in a
+first eigenfunction. We prove the full conjecture and determine
+all equality cases.
+
+\begin{theorem}\label{henrot}
+For every such \(\Omega\) and every integer \(k\ge1\),
+\begin{equation}\label{main}
+                     \mu_k(\Omega)\le k^2\mu_1(\Omega).
+\end{equation}
+Fix \(k\ge2\). Equality holds on intervals. In dimension \(n\ge2\)
+equality holds if and only if, up to a rigid motion,
+\[
+      \Omega=(0,L)\times\Sigma,\qquad
+      \mu_1(\Sigma)\ge \frac{k^2\pi^2}{L^2},
+\]
+where \(\Sigma\) is a bounded open convex set in \(\R^{n-1}\).
+\end{theorem}
+
+For example, a rectangular box with one side of length \(L\)
+and all other sides at most \(L/k\) attains equality. A transverse
+mode at the upper threshold introduces multiplicity without
+changing the value of \(\mu_k\).
+
+The argument also gives the coefficient one in a
+dimension-independent comparison for smooth weighted manifolds.
+Let \(M\) be compact, connected and smooth with Riemannian metric
+\(g_M\), measure \(\mathrm dm=e^{-U}\mathrm dV\) for a smooth real
+function \(U\), and weighted Laplacian
+\[
+  \Lop f=\Delta f-\la\nabla U,\nabla f\ra .
+\]
+If there is a boundary we assume it is smooth, with
+\(\mathrm{II}(v,v)=\la\nabla_v\nu,v\ra\ge0\) for all tangent
+vectors \(v\) and outward unit normal \(\nu\).
+The eigenvalues \(\mu_j\) of \(-\Lop\) have the same indexing
+as above, with Neumann conditions when appropriate.
+
+\begin{theorem}\label{weighted}
+If \(\Ric+\hess U\ge0\), then \(\mu_k\le k^2\mu_1\)
+for every integer \(k\ge1\).
+\end{theorem}
+
+For closed weighted manifolds Liu \cite{Liu} obtained the upper
+bound \(641k^2\) for the ratio. We will prove the same sharp
+bound as in Theorem~\ref{weighted} on all nontrivial compact
+\(\mathrm{RCD}(0,\infty)\) spaces, including finite-dimensional
+Alexandrov spaces of nonnegative curvature
+(Theorem~\ref{metric}). The argument in Section~\ref{sec:metric}
+uses the heat flow and allows singular parts of the distribution
+of an eigenfunction.
+
+Even among closed flat manifolds
+the coefficient one is sharp. Take the torus with coordinates
+of periods \(2\pi,2b\), and divide by the free isometric involution
+\((x,y)\mapsto(-x,y+b)\). If \(\pi/b>k\), every Fourier mode
+depending on \(y\) has eigenvalue above \(k^2\), and the invariant
+modes below or at \(k^2\) are spanned by \(1,\cos x,\ldots,\cos kx\).
+
+\subsection{The interval comparison at a level}
+
+We work under the hypotheses of Theorem~\ref{weighted}.
+By rescaling the metric and eigenfunction we may take
+\begin{equation}\label{norm}
+    -\Lop u=u,\qquad \int_M|\nabla u|^2\dm=1 .
+\end{equation}
+For the level estimate \(u\) may be a real eigenfunction of any
+positive eigenvalue before rescaling. Write \(z=|\nabla u|\) and
+\(\mathrm d\sigma=e^{-U}\mathrm d\Hh^{n-1}\) on interior levels.
+For \(\min u<x<\max u\), define
+\[
+  y(x)=\int_{\{u<x\}}z^2\dm,\qquad
+  q(x)=\int_{\{u=x,\ z>0\}\cap M^\circ}z^2\ds .
+\]
+The comparison function \(\Phi\) on \([0,1]\) is given by
+\begin{equation}\label{interval}
+  Y(\alpha)=\frac{\alpha-\sin\alpha\cos\alpha}{\pi},\qquad
+  \Phi(Y(\alpha))=\frac2\pi\sin^2\alpha,\qquad 0\le\alpha\le\pi.
+\end{equation}
+For \(u(\alpha)=-\sqrt{2/\pi}\cos\alpha\) on \((0,\pi)\),
+the energy up to \(\alpha\) is \(Y(\alpha)\) and the squared
+gradient at \(\alpha\) is \(\Phi(Y(\alpha))\).
+
+\begin{theorem}\label{level}
+Under \eqref{norm}, at every interior level value \(x\),
+\begin{equation}\label{qbound}
+                           q(x)\le \Phi(y(x)).
+\end{equation}
+\end{theorem}
+
+At a zero level it is natural to apply a divergence estimate
+separately on the positive and negative sets. At an arbitrary
+level the two parts need different coefficients. For instance
+a cut close to the maximum of the interval cosine leaves very
+little energy above the cut. To recover its squared gradient one
+must weight that small part much more heavily. The two coefficients
+are prescribed by the tangent line to \(\Phi\). In each part our
+field has components along the gradients of the eigenfunction
+and of its gradient length. The latter component contributes a
+normal derivative of \(z\) at the cut, with no controlled sign.
+We choose the data of two first-order equations so that these
+terms agree in magnitude. Their cancellation works separately
+at each possible value of \(z\).
+
+\section{The spectral comparison on smooth manifolds}
+
+We first derive Theorem~\ref{weighted} from Theorem~\ref{level}.
+Take \(u\) in \eqref{norm} to be a first positive eigenfunction
+and put \(I=(\min u,\max u)\). On regular levels define
+\[
+                 p(x)=\int_{\{u=x\}}z\ds,\qquad
+                 r(x)=\int_{\{u=x\}}z^{-1}\ds .
+\]
+Here and below level integrals are over the interior.
+The critical set has volume zero. At a critical point with
+\(u\ne0\), the trace equation gives \(\hess u\ne0\), so the
+critical set lies locally in a hypersurface. At zeros one may
+use the interior nodal set theorem for elliptic equations
+\cite{HardtSimon}. Thus by coarea the images of \(z^2\dm\) and
+\(\mathrm dm\) under \(u\) have densities \(p\) and \(r\),
+respectively. In particular \(y'=p\) almost everywhere.
+The weak eigenfunction equation tested against functions of \(u\)
+gives
+\begin{equation}\label{pprime}
+  \int_I p(x)\psi'(x)\dd x=\int_I xr(x)\psi(x)\dd x .
+\end{equation}
+Since this holds for all smooth \(\psi\) on \(\overline I\),
+\(p\) has an absolutely continuous representative, vanishes at
+the two ends and satisfies \(p'=-xr\). It is positive on \(I\)
+by integration from the left for \(x\le0\) and from the right
+for \(x\ge0\), since \(u\) takes both signs and every nonempty
+open subinterval has positive preimage measure. Therefore \(y\)
+is strictly increasing from zero to one.
+
+Hölder's inequality gives \(p^3\le r q^2\). Consequently
+\begin{equation}\label{D}
+      D(y(x)):=p(x)^3/r(x)\le\Phi(y(x))^2
+                    \quad\text{for almost every }x\in I.
+\end{equation}
+This coefficient governs the norm of a one-dimensional adjoint.
+For integer \(k\ge1\) consider the \(k\)-dimensional space
+\begin{equation}\label{modes}
+       h(Y(\alpha))=\sum_{j=1}^k b_j
+                        \frac{\sin(j\alpha)}{\sin\alpha}.
+\end{equation}
+These functions are bounded and absolutely continuous on \([0,1]\).
+Indeed each quotient is a polynomial in \(\cos\alpha\), and
+the change of variables has positive derivative in the interior,
+with integrable inverse derivative. Put
+\[
+ f(x)=\int_0^x h(y(s))\dd s,\qquad
+ w(x)=xh(y(x))-\frac{p(x)^2}{r(x)}h'(y(x)).
+\]
+Values on exceptional null sets are immaterial. For any constant
+\(b\), integration by parts using \eqref{pprime} yields
+\begin{align}
+ \int_I r w(f+b)\dd x&=\int_0^1 h^2\dd y,\notag\\
+ \int_I r w^2\dd x
+ &=\int_0^1\big(h^2+D(h')^2\big)\dd y.             \label{adj}
+\end{align}
+For the first identity use \(r w=-(p h(y))'\), with derivative
+in \(x\). In the second the cross term integrates as
+\(-\int_I xp(h(y)^2)'\dd x=\int_I(p-x^2 r)h(y)^2\dd x\).
+There are no endpoint terms since \(p=0\) there.
+The squared derivative term is integrable by \eqref{D} and the
+following computation.
+
+With \(H(\alpha)=h(Y(\alpha))\), the identities
+\(Y'(\alpha)=\Phi(Y(\alpha))\) and \eqref{modes} give
+\begin{align}
+ \int_0^1 h^2\dd y &= \frac2\pi\int_0^\pi(H\sin\alpha)^2\dd\alpha
+                         =\sum_{j=1}^k b_j^2,\notag\\
+ \int_0^1(h^2+\Phi^2(h')^2)\dd y
+      &=\frac2\pi\int_0^\pi |(H\sin\alpha)'|^2\dd\alpha
+                         =\sum_{j=1}^k j^2 b_j^2.     \label{forms}
+\end{align}
+The second line follows by expanding the square and integrating
+the mixed term by parts. Cauchy--Schwarz in \eqref{adj} now gives
+\begin{equation}\label{trial}
+ \int_M|\nabla f(u)|^2\dm
+     =\int_0^1 h^2\dd y\le k^2\int_M(f(u)+b)^2\dm .
+\end{equation}
+The trial functions \(f(u)+b\) form a space of dimension \(k+1\)
+by the first equality in \eqref{trial}. The min--max principle
+proves Theorem~\ref{weighted}.
+
+We retain the following observation for the equality case.
+If \(\Phi^2-D\ge\delta>0\) on an interval \(J\subset(0,1)\)
+of length at least \(\delta\), up to null sets, then for every
+fixed \(k\ge2\)
+\begin{equation}\label{strictgap}
+              \mu_k\le k^2-\varepsilon(k,\delta)
+                      \qquad\text{when }\mu_1=1,
+\end{equation}
+with \(\varepsilon(k,\delta)>0\).
+In fact the upper bound from \eqref{forms} for the second
+integral in \eqref{adj} loses at least
+\(\delta\int_J(h')^2\dd y\). Equality with \(k^2\) on the unit
+coefficient sphere would require only the \(k\)-th coefficient
+to be nonzero, and its function is nonconstant on every interval.
+The loss is uniform by compactness of the unit sphere and the
+possible endpoints of intervals of length \(\delta\). For
+continuity one can use the middle half of each such interval,
+which stays away from both endpoints of \([0,1]\).
+
+\section{A divergence inequality with prescribed data}\label{secfield}
+
+For a function \(v\) satisfying \(-\Lop v=v\), put
+\(z=|\nabla v|\). We work on one side \(v\le a\) of a prescribed
+level. The two choices later will be \(v=u,\ a=x\) and
+\(v=-u,\ a=-x\). The fields will depend on an auxiliary angle
+whose value at \(v=a\) is prescribed as a function of \(z\).
+
+\subsection{The characteristic equation}
+
+A trajectory traced back from a positive height may end at height
+zero. To reach every small height even just below the initial line,
+we let the initial angle tend to \(-\pi/2\) there.
+
+\begin{lemma}\label{lem:traceflow}
+Let \(a\in\mathbb R\), and let
+\(\theta:(0,\infty)\to(-\pi/2,\pi/2)\) be smooth and nondecreasing,
+constant for large arguments and tending to \(-\pi/2\) at zero.
+There is a smooth function \(\phi\) on \(v\le a,\ z>0\),
+smooth up to \(v=a\), satisfying
+\[
+ z\phi_v+(v-2z\tan\phi)\phi_z=1,\qquad
+ \phi(a,z)=\theta(z),\qquad
+ -\pi/2<\phi\le\sup\theta,\quad \phi_z\ge0 .
+\]
+\end{lemma}
+
+\begin{proof}
+Write \(w=a-v\). From each height \(\xi>0\) solve
+\[
+ Z_w=-\frac{a-w}{Z}+2\tan\psi,\qquad
+ \psi_w=-\frac1Z,\qquad
+ (Z,\psi)|_{w=0}=(\xi,\theta(\xi)).
+\]
+As long as \(Z>0\) and \(|\psi|<\pi/2\), both off-diagonal
+entries of the linearized system are positive. It follows that
+\(Z_\xi>0\) and \(\psi_\xi\ge0\). Indeed, the variational equation
+starts at \((1,\theta'(\xi))\). Positive integrating factors
+remove its diagonal entries, so the first component stays
+positive and the second becomes positive for \(w>0\).
+The same argument for the difference of two trajectories,
+using the Jacobian averaged on the segment between them, orders
+their heights strictly for as long as they both exist.
+
+We check the range of the parametrization. For fixed \(\xi\) put
+\[
+ \vartheta=\theta(\xi),\qquad
+ m=\frac{\xi}{\cos\vartheta},\qquad
+ b=\frac{a-\xi\tan\vartheta}{\cos\vartheta},\qquad
+ \tau=\vartheta-\psi .
+\]
+Since \(dw/d\tau=Z\), we obtain by direct differentiation
+\begin{align*}
+ v&=(m-b\tau)\sin(\vartheta-\tau)+b\cos(\vartheta-\tau),\\
+ Z&=(m-b\tau)\cos(\vartheta-\tau).
+\end{align*}
+Stop at \(\tau_*=\vartheta+\pi/2\), or at \(m/b\) if \(b>0\)
+and this value is smaller. Then \(Z\) tends to zero at the
+endpoint, and \(v\) decreases strictly until it reaches
+\(e(\xi)=v(\tau_*)\). This terminal value is continuous in \(\xi\).
+It is nonincreasing, since a higher trajectory ending earlier
+would violate the strict ordering before that endpoint.
+
+For small \(\xi\) put \(\alpha=\vartheta+\pi/2<\pi/2\).
+Throughout \(0\le\tau\le\tau_*\le\alpha\) we have
+\[
+ 0\le Z=
+ \bigl(\xi(1+\tau\tan\vartheta)-a\tau\bigr)
+ \frac{\sin(\alpha-\tau)}{\sin\alpha}
+ \le \xi+|a|\alpha .
+\]
+Thus \(0\le a-e(\xi)\le\alpha(\xi+|a|\alpha)\to0\).
+For large \(\xi\) the angle \(\vartheta\) is fixed. Since
+\(1+(\vartheta+\pi/2)\tan\vartheta>0\), the endpoint is then
+\(\tau_*=\vartheta+\pi/2\) and \(e(\xi)\to-\infty\).
+For negative \(\vartheta\) the strict inequality just used is
+\(\alpha\cot\alpha<1\) with \(0<\alpha<\pi/2\).
+
+Fix \(v<a\). The trajectories reaching \(v\) with positive height
+are therefore indexed by an interval \((\xi_*,\infty)\) with
+\(\xi_*>0\). Their heights tend to zero as \(\xi\downarrow\xi_*\).
+Indeed \(e(\xi_*)=v\), and by continuity any limiting parameter
+\(\tau\) must be the terminal one on that trajectory, by strict
+decrease of \(v\). The heights tend to infinity as \(\xi\to\infty\).
+On the fixed time interval \(0\le w\le a-v\), while \(Z\ge\xi/2\)
+the angle stays within \(2(a-v)/\xi\) of its fixed initial value.
+Hence \(Z_w\) stays bounded independently of large \(\xi\), and
+the height stays above \(\xi/2\) throughout the interval.
+
+Consequently there is exactly one initial height giving
+\(Z(a-v,\xi)=z\) for any \(z>0\). The implicit function theorem
+and \(Z_\xi>0\) give smooth dependence, including at \(v=a\).
+Setting \(\phi(v,z)=\psi(a-v,\xi)\) yields
+\(\phi_z=\psi_\xi/Z_\xi\ge0\), and the system gives the stated
+equation and angle bound.
+\end{proof}
+
+\subsection{The field and its nonnegative remainder}
+
+For \(t\in\R\) define
+\begin{equation}\label{Adef}
+  A(t)=\tfrac12\big((1+t^2)(\arctan t+\pi/2)+t\big),\qquad
+  B(t)=A'(t)=1+t(\arctan t+\pi/2).
+\end{equation}
+The divergence calculation will use both identities below.
+\begin{equation}\label{AB}
+ (1+t^2)B-2tA=1,\qquad (1+t^2)B'=2A.
+\end{equation}
+In fact, when \(t=-\cot\alpha\), \(0<\alpha<\pi\), we have
+\(A(t)=\int_0^\alpha\sin^2 s\dd s/\sin^2\alpha>0\).
+Thus \(B\) increases strictly from zero to infinity.
+Both \(A-tB\) and \(B\) tend to zero as \(t\to-\infty\),
+by expansion at \(\alpha=0\).
+
+Use any angle from Lemma~\ref{lem:traceflow}, and put
+\(t=\tan\phi(v,z)\). Define
+\begin{equation}\label{field}
+  F=(A-tB)z+\tfrac12 v B,\qquad G=-\tfrac12 z B,\qquad
+               X=F\nabla v+G\nabla z .
+\end{equation}
+For \(z>0\) set \(e=\nabla v/z\), \(H=\hess v(e,e)\) and
+\[
+  \mathcal B_v=(H+v)^2+|\hess v|^2-|\nabla z|^2 .
+\]
+Since \(\nabla z=\hess v(e,\cdot)^\sharp\), this is nonnegative.
+We use the weighted divergence
+\(\divg_m X=\divg X-\la\nabla U,X\ra\).
+
+\begin{proposition}\label{divbound}
+Under the curvature condition in Theorem~\ref{weighted}, the field
+\eqref{field} satisfies
+\begin{equation}\label{divest}
+          \divg_m X\le z^2-\tfrac14 B(t)\mathcal B_v
+                  \qquad(v\le a,\ z>0).
+\end{equation}
+If \(\partial_\nu v=0\), then
+\(\la X,\nu\ra\ge0\) on the part of the exterior boundary
+where the field is defined.
+\end{proposition}
+
+\begin{proof}
+The weighted Bochner identity and the eigenfunction equation give
+\[
+ z(\Lop z+z)=|\hess v|^2-|\nabla z|^2+
+                    (\Ric+\hess U)(\nabla v,\nabla v)\ge0 .
+\]
+As \(G_z=-(B+zB't_z)/2\le0\) and
+\(\la\nabla v,\nabla z\ra=zH\), the divergence is at most
+\begin{equation}\label{expand}
+ z^2F_v-vF-zG+zH(F_z+G_v)+G_zH^2
+          -\tfrac12 B\big(|\hess v|^2-|\nabla z|^2\big).
+\end{equation}
+All subscripts here are partial derivatives in the two scalar
+arguments. Let \(d=H-v+2zt\). The terms containing derivatives
+of \(t\) in the first five terms of \eqref{expand} sum to
+\[
+    -\tfrac12 z B' d(zt_v+H t_z)
+        =-z A d-\tfrac12 z B't_z d^2.
+\]
+This uses the characteristic equation
+\(zt_v+(v-2zt)t_z=1+t^2\) and \eqref{AB}. The terms with
+\(t\) held fixed are
+\[
+          B\big(z^2-(v^2+H^2)/2\big)+z(A-tB)(H-v).
+\]
+Combining with \(-z A d\) and using the first identity of
+\eqref{AB} leaves
+\[
+       z^2-\tfrac12 B\big((H+tz)^2+(v-tz)^2\big).
+\]
+Since \(t_z\ge0\), the remaining term
+\(-zB't_z d^2/2\) is nonpositive. The sum of the two squares
+controls \((H+v)^2/2\), proving \eqref{divest}.
+Finally \(\partial_\nu z=-\mathrm{II}(\nabla v,\nabla v)/z\le0\)
+by tangential differentiation of the boundary condition, and
+\(G\le0\).
+\end{proof}
+
+\section{Matching the fields at a level}\label{matching}
+
+Fix \(x\in I\). For any \(T\in\R\), put
+\begin{equation}\label{coefficients}
+         c_-=\frac2\pi B(-T),\qquad c_+=\frac2\pi B(T).
+\end{equation}
+These are positive. We will prove the affine bound
+\begin{equation}\label{line}
+          q(x)\le c_- y(x)+c_+(1-y(x)).
+\end{equation}
+To see its relation to the interval, write
+\(\alpha=\arctan T+\pi/2\). Then
+\[
+ c_- -c_+=-2T,\qquad
+ c_- Y(\alpha)+c_+(1-Y(\alpha))=\Phi(Y(\alpha)).
+\]
+The slope is precisely \(\Phi'(Y(\alpha))\).
+We can choose \(T\) so that \(Y(\alpha)=y(x)\), proving
+Theorem~\ref{level} once \eqref{line} is established.
+
+\begin{proof}[Proof of \eqref{line}]
+A constant choice of the angle on each side would give the
+correct flux but need not produce characteristics covering the
+entire region near \(z=0\). We modify both initial angles there,
+keeping the cancellation exact. Fix \(\varepsilon>0\) and choose
+a smooth nondecreasing \(\beta:(0,\infty)\to(0,1]\) tending
+to zero at zero and equal to one on \([\varepsilon,\infty)\).
+Define \(T_-(z),T_+(z)\) uniquely by
+\begin{equation}\label{data}
+ B(T_-(z))=\beta(z) B(T),\qquad
+ B(T_+(z))=\beta(z) B(-T).
+\end{equation}
+Apply Lemma~\ref{lem:traceflow} with initial angles
+\(\arctan T_\pm(z)\), respectively, and \eqref{field} with
+\[
+ (v_-,a_-)=(u,x),\qquad (v_+,a_+)=(-u,-x).
+\]
+Denote the two fields by \(X_\pm\), and their angle tangents
+in the interior by \(t_\pm\).
+
+At a regular point of the level, the outward normals for the two
+parts are \(\nabla v_\pm/z\). The corresponding normal derivatives
+of \(z\) are opposite. By \eqref{data}, the coefficients
+\(c_- B(T_-)\) and \(c_+ B(T_+)\) agree. Thus the normal
+derivatives of \(z\) cancel in the sum of the fluxes of
+\(c_\pm X_\pm\), and so do the terms containing \(v_\pm B/2\)
+in \(F\). The sum of the two normal flux densities is
+\begin{equation}\label{paired}
+          z^2 W(\beta(z)),\qquad
+ W(b)=\sum_{\pm} c_\pm
+       \big(A(\tau_\pm)-\tau_\pm B(\tau_\pm)\big),
+\end{equation}
+where \(B(\tau_-)=b B(T)\), \(B(\tau_+)=b B(-T)\).
+Here \(W(0)=0\) by continuity, and \(W(1)=1\) by
+\eqref{AB}, or directly from
+\[
+ c_- A(T)+c_+ A(-T)=1.
+\]
+Moreover,
+\[
+ W'(b)=-c_- B(T)(\tau_-+\tau_+)\ge0 ,
+\]
+because \(\tau_-\le T\) and \(\tau_+\le -T\).
+The entire flux is therefore nonnegative and has the prescribed
+density \(z^2\) whenever \(z\ge\varepsilon\).
+
+We justify the divergence theorem and record the remainder. The
+angles on both sides are bounded above by their initial suprema.
+The limits following \eqref{AB} imply that \(F\) is bounded and
+\(|G|\le C z\), so \(|X_\pm|\le C z\), since
+\(|\nabla z|\le|\hess u|\) where \(z>0\). Multiply each field by
+the same smooth cutoff in \(z^2/\delta^2\), zero below one and
+one above four. On the support of the fields the cut is regular.
+Where it meets the exterior boundary the two hypersurfaces are
+transverse by the Neumann condition. Thus integration by parts
+on each side is justified, using local regular charts on the
+support. The exterior boundary contributions are nonnegative by
+Proposition~\ref{divbound}. The cutoff derivative is bounded by
+\(C/\delta\) and supported where \(\delta\le z\le2\delta\).
+Its product with the field tends to zero in \(L^1\) by dominated
+convergence. Taking \(\delta\downarrow0\) and using nonnegativity
+in \eqref{paired} and \eqref{divest} yields
+\begin{align}
+ \int_{\{u=x,\ z>0\}} z^2 W(\beta(z))\ds
+   &+\tfrac14\sum_{\pm} c_\pm
+       \int_{\{v_\pm<a_\pm,\ z>0\}}
+               B(t_\pm)\mathcal B_{v_\pm}\dm \notag\\
+   &\le c_-y(x)+c_+(1-y(x)).                    \label{remainder}
+\end{align}
+No assumption on the singular part of the prescribed level is
+needed. Dropping the remainder and applying Fatou's lemma as
+\(\varepsilon\downarrow0\) proves \eqref{line}.
+\end{proof}
+
+\subsection{Strictness near a regular point}
+
+We give a local consequence of \eqref{remainder} that is uniform
+under smooth interior convergence. Suppose \(T\) ranges in a fixed
+compact interval, and the boundary data in \eqref{data} are used.
+For any \(0<d<D_0<\infty\) and bounded \(a\), there are
+\(\rho,b_0>0\) such that on either side
+\begin{equation}\label{local}
+       c_\pm B(t_\pm(v,z))\ge b_0
+       \quad\text{if}\quad 0\le a-v\le\rho,\quad d\le z\le D_0
+\end{equation}
+for all \(\varepsilon<d/2\). Here \(a\) denotes the initial
+value for that side. Indeed the initial angles are constant for
+initial heights in \([d/2,2D_0]\) and stay in a compact subinterval
+of \((-\pi/2,\pi/2)\). For sufficiently short time, the
+trajectories from the endpoints \(d/2,2D_0\) still bracket
+\([d,D_0]\), and all intermediate angles remain in a compact
+subinterval by the characteristic system. This proves \eqref{local}
+by strict positivity of \(B\).
+
+\section{Convex domains and rigidity}\label{rigid}
+
+We now prove Theorem~\ref{henrot}. The one-dimensional case follows
+from the interval spectrum, so take \(n\ge2\). Rescale to
+\(\mu_1(\Omega)=1\).
+We can approximate \(\Omega\) by smooth convex domains
+\(\Omega_j\) converging in Hausdorff distance of their closures,
+and rescale them by factors tending to one so that
+\(\mu_1(\Omega_j)=1\). For every fixed index the eigenvalues
+converge. We recall the compactness details needed for the equality
+statement.
+
+After a translation the domains contain a common ball about
+the origin and lie in a fixed larger ball. Smooth convex
+approximations can be obtained by mollifying the convex gauge
+of \(\Omega\), adding a positive quadratic term tending to zero
+and taking the sublevel at one. Their gauges and that of \(\Omega\)
+are uniformly Lipschitz, since the common inner radius bounds
+each gauge by a fixed multiple of Euclidean length and gauges are
+subadditive. Their radial functions, reciprocal to the gauges on
+the unit sphere, are uniformly bounded above and below and
+uniformly Lipschitz. The radial maps from the unit ball
+\(r\omega\mapsto rR_j(\omega)\omega\), where \(R_j\) denotes
+the radial function, and their inverses are therefore uniformly
+Lipschitz, also on all of \(\R^n\) by the same formulas. Pulling
+back, extending from the unit ball and pushing forward gives
+uniformly bounded \(H^1\) extension operators into the larger ball.
+
+For the upper semicontinuity of each eigenvalue, restrict smooth
+approximations of extensions of a finite-dimensional trial space
+to the varying domains, and use convergence of the indicators
+almost everywhere. Conversely, extend an orthonormal list of
+eigenfunctions through a fixed index from the approximating
+domains. The extensions have bounded \(H^1\) norms, so they
+admit a subsequence converging weakly in \(H^1\) and strongly in
+\(L^2\). Orthonormality passes to the limit on \(\Omega\).
+The weak eigenvalue equations pass to the limit by testing with
+fixed smooth functions, using strong convergence of their gradients
+multiplied by the domain indicators. Density and min--max give
+the reverse semicontinuity. This proves the stated convergence
+and justifies the rescaling. In particular Theorem~\ref{weighted}
+implies \eqref{main}.
+
+Suppose now that \(\mu_k(\Omega)=k^2\) for some \(k\ge2\).
+Take first positive eigenfunctions \(u_j\) on \(\Omega_j\)
+as in \eqref{norm}. Passing to a subsequence as above and using
+interior elliptic regularity gives convergence in \(C^2\) on
+compact subsets of \(\Omega\) to a first positive eigenfunction
+\(u\). We claim
+\begin{equation}\label{rigidH}
+ \hess u=-u\, e\otimes e,\qquad e=\nabla u/|\nabla u|,
+                      \qquad |\nabla u|>0,
+\end{equation}
+identifying vectors and covectors in Euclidean coordinates.
+
+Indeed, take any regular point of \(u\). If \eqref{rigidH}
+fails there, then \(\mathcal B_u>0\) at the point, because the
+difference \(|\hess u|^2-|\nabla z|^2\) is the sum of squares of
+all columns other than the first in a frame starting with \(e\).
+On a fixed neighborhood the functions \(u_j\) thus have gradients
+bounded above and away from zero and \(\mathcal B_{u_j}\) bounded
+below by a positive constant, uniformly for large \(j\).
+
+More explicitly, choose a small coordinate box around the point
+where one fixed partial derivative stays strictly positive.
+On a smaller transverse box, each graph of \(u_j=x\) for \(x\)
+in a fixed interval \(J\) around the central value crosses the
+box, by convergence and monotonicity in that direction. Thus
+\(p_j(x)\) is bounded below there by a positive constant, using
+the area of the transverse box and the gradient bound. On the
+middle half of \(J\), \(y_j(x)\) stays in a compact subinterval
+of \((0,1)\), so the parameter \(T\) of the tangent line stays
+bounded. For each such \(x\) a strip \(x-\eta<u_j<x\) in the
+box has uniformly positive volume for a fixed sufficiently small
+\(\eta>0\), by the upper bound on the gradient. Choose
+\(\eta\le\rho\) as in \eqref{local}, also small enough that
+\([x-\eta,x]\subset J\). Retain this strip in the remainder of
+\eqref{remainder} and take \(\varepsilon\downarrow0\).
+It follows that \(q_j(x)\le\Phi(y_j(x))-\delta_0\)
+with \(\delta_0>0\) independent of \(j,x\) there.
+Since \(p_j\) is bounded below, this gives a uniform positive
+gap in \eqref{D} on a \(y\)-interval of uniformly positive
+length. Now \eqref{strictgap} contradicts
+\(\mu_k(\Omega_j)\to k^2\), proving \eqref{rigidH}.
+
+The regular set is dense by interior analyticity and
+nonconstancy. On it \eqref{rigidH} implies \(\nabla e=0\), so
+on an open ball the function is a sinusoid of one coordinate.
+By analyticity and connectedness, after a rigid motion,
+\(u(x)=a\cos x_1\) throughout \(\Omega\), with \(a\ne0\).
+It remains to extract the domain from its weak Neumann equation.
+Let \(\Sigma\) be the projection onto the remaining coordinates.
+By convexity the fibers over \(y\in\Sigma\) are intervals
+\((l(y),r(y))\) with continuous endpoints, since \(l\) is convex
+and \(r\) concave. Testing with
+\(\varphi(x_1)\psi(y)\), \(\psi\in C_c^\infty(\Sigma)\), and
+integrating in \(x_1\) gives
+\[
+     \sin(r(y))\varphi(r(y))-\sin(l(y))\varphi(l(y))=0
+\]
+for every \(y\in\Sigma\) by continuity. Taking \(\varphi=1\)
+and \(\varphi(x_1)=x_1\) shows both endpoints belong to
+\(\pi\mathbb Z\). Each is constant on the connected projection.
+The length is therefore a positive multiple of \(\pi\), and
+\(\mu_1=1\) forces the length to be exactly \(\pi\).
+By the product spectrum, \(\mu_k=k^2\) now holds precisely
+when \(\mu_1(\Sigma)\ge k^2\). Rescaling proves both directions
+of Theorem~\ref{henrot}.
+
+\section{The sharp comparison on compact metric measure spaces}
+\label{sec:metric}
+
+The differential input for the upper bound is a first-order
+estimate for the heat flow. This permits us to extend the result
+to spaces with singularities, including the Alexandrov spaces
+considered by Liu \cite[Section 4.3]{Liu}.
+
+\begin{theorem}\label{metric}
+Let \((X,d,m)\) be a compact \(\mathrm{RCD}(0,\infty)\)
+space with more than one point and \(m\) of full support.
+For the eigenvalues of the nonnegative Laplacian associated
+with its Cheeger energy, counted as in Theorem~\ref{weighted},
+\[
+                      \mu_k\le k^2\mu_1\qquad(k\ge1).
+\]
+In particular this holds on compact finite-dimensional Alexandrov
+spaces of nonnegative curvature with Hausdorff measure.
+\end{theorem}
+
+\subsection{Weak gradient estimates}
+
+We use the Riemannian curvature-dimension condition with lower
+Ricci bound zero and no finite dimension bound. We recall the
+properties needed from its first-order calculus
+\cite{AGSmetric,DMSmetric,Savmetric}. The energy form is
+\(\int_X\Gamma(f,g)\dm\), where
+\(\Gamma(f)=\Gamma(f,f)=|\nabla f|^2\) uses the minimal weak
+upper gradient. The bilinear form \(\Gamma\) satisfies the
+pointwise Cauchy--Schwarz inequality and the product and chain
+rules for bounded Sobolev functions. We write \(P_t\) for the
+symmetric heat semigroup, with nonpositive generator \(\Lop\).
+It preserves constants. Compactness and full support give a
+positive uniform lower bound on the measures of balls of any
+fixed positive radius by a finite covering. Thus \(P_t\) maps
+\(L^2\) boundedly into \(L^\infty\), and \(L^\infty\) boundedly
+into Lipschitz functions for \(t>0\)
+\cite[Proposition 2.4 and (22)]{DMSmetric}.
+In particular \(P_t=P_{t/2}P_{t/2}\) is compact by
+Arzelà--Ascoli, and the eigenfunctions are Lipschitz.
+The zero eigenspace consists of constants by the
+Sobolev-to-Lipschitz property. The Alexandrov assertion uses
+Petrunin's curvature-dimension theorem and quadraticity of the
+energy on Alexandrov spaces \cite{Petmetric,Alexmetric}.
+
+Rescale the distance and normalize a first eigenfunction \(u\) as in \eqref{norm}
+and set \(z=\sqrt{\Gamma(u)}\), a bounded function. The gradient
+estimate of Savaré \cite[Corollary 3.5]{Savmetric} gives
+\[
+              e^{-t}z=\sqrt{\Gamma(P_tu)}\le P_tz .
+\]
+The spectral theorem puts \(z\) in the form domain, since
+its energy is
+\[
+ \lim_{t\downarrow0}\frac1t\int_X z(z-P_tz)\dm
+                         \le\int_X z^2\dm .
+\]
+Pairing the same estimate with any nonnegative Sobolev function
+\(\eta\) and passing to the limit gives
+\begin{equation}\label{weakzmetric}
+             \int_X\Gamma(z,\eta)\dm\le\int_X z\eta\dm .
+\end{equation}
+This replaces the Bochner computation and the sign of the
+exterior boundary term at the same time.
+
+\subsection{Pushforward measures and the weak level estimate}
+
+Write \(\rho=u_\# m\). We allow a singular part of \(\rho\).
+Testing the eigenfunction equation against smooth functions
+of \(u\) gives in distributions on the entire real line
+\[
+               \frac{\mathrm d}{\mathrm dx}\, u_\#(z^2m)
+                       =-x\rho .
+\]
+Consequently \(u_\#(z^2m)=p(x)\dd x\), where
+\(p(x)=\int_{(x,\infty)}s\dd\rho(s)\). Indeed both measures
+have this derivative and compact support since \(\int u\dm=0\).
+The function \(p\) has bounded variation and is positive on
+\(I=(\min u,\max u)\), by considering the tail of the appropriate
+sign. Set
+\[
+ y(x)=\int_{-\infty}^x p(s)\dd s,\qquad
+ u_\#(z^3m)=q(x)\dd x,\qquad
+ \rho=r(x)\dd x+\rho_s,\quad \rho_s\perp\dd x .
+\]
+The measure \(u_\#(z^3m)\) is absolutely continuous since \(z\) is bounded.
+Hölder's inequality on preimages of intervals, followed by
+Lebesgue differentiation, gives \(p^3\le rq^2\) almost everywhere.
+
+We prove \(q(x)\le\Phi(y(x))\) for almost every \(x\in I\).
+Use the same two choices of \((v,a)\), coefficients and initial
+data as in \eqref{coefficients} and \eqref{data}. For either
+choice put \(J=\Gamma(v,z)\) and
+\[
+                 L=F z^2+G J,\qquad
+                 R=F J+G\Gamma(z),
+\]
+where \(F,G\) are given by \eqref{field}. Let \(\chi=\chi(z)\)
+be a smooth cutoff between zero and one, zero for \(z\le\delta\),
+one for \(z\ge2\delta\), with \(|\chi'|\le C/\delta\).
+Take \(\eta(v)\) equal to one up to \(a-h\), decreasing linearly
+to zero on \([a-h,a]\) and zero thereafter, with \(h>0\).
+Test the eigenfunction equation for \(v\) with \(\eta\chi F\)
+and \eqref{weakzmetric} with \(-\eta\chi G\ge0\).
+These are admissible by the cutoffs and the Sobolev chain rule,
+extending the products by zero where the field is undefined.
+Adding the resulting relations gives
+\begin{align*}
+ -\int_X\eta'\chi L\dm
+ &\le\int_X\eta\chi\big[
+ z^2F_v-vF-zG+(F_z+G_v)J+G_z\Gamma(z)\big]\dm\\
+ &\quad+\int_X\eta\chi' R\dm
+ \ \le\int_X\eta z^2\dm+o_{\delta\downarrow0}(1).
+\end{align*}
+Indeed \(J^2\le z^2\Gamma(z)\) and \(G_z\le0\), so the bracket
+is bounded by the first five terms of \eqref{expand} with
+\(H=J/z\), hence by \(z^2\). The error is uniform in \(h\).
+Since \(F\) is bounded and \(G=O(z)\), its absolute value is
+bounded by a constant times
+\[
+ \int_{\{\delta<z<2\delta\}}
+                  \big(\sqrt{\Gamma(z)}+\Gamma(z)\big)\dm ,
+\]
+which tends to zero. The two corners of \(\eta\) cause no
+ambiguity since \(v_\#(z^2m)\) is absolutely continuous.
+
+We explain why the two one-sided averages on the left have
+matching traces. First keep \(\delta,\varepsilon,T\) fixed
+and send \(h\) to zero. On the strip \(a-h<v<a\) we may
+replace \(F(v,z),G(v,z)\) by \(F(a,z),G(a,z)\).
+The derivatives on the truncated range are bounded for fixed
+\(a\), so after division by \(h\) the error is controlled by
+a constant times the integral of \(z^2+|J|\) on that strip,
+which tends to zero. At the trace, \(F(a,z)\) is affine in \(a\)
+and \(G(a,z)\) is independent of \(a\), by \eqref{data}.
+The measures in these averages are thus fixed pushforwards
+under \(u\) of bounded functions of \(z\) times \(z^2m\)
+or \(\Gamma(u,z)m\), with scalar coefficients depending on \(x\).
+All are absolutely continuous, since \(\Gamma(u,z)=0\)
+where \(z=0\).
+Lebesgue differentiation from either side gives their densities
+at almost every \(x\). Thus the same cancellation as in
+\eqref{paired} applies. In the weighted sum the left side
+is the density at \(x\) of
+\[
+                   u_\#\big(\chi(z)W(\beta(z))z^3m\big).
+\]
+The right side is bounded by \(c_-y(x)+c_+(1-y(x))+o(1)\).
+Take sequences of cutoffs increasing to one on \(z>0\) as
+\(\delta,\varepsilon\downarrow0\), and use rational \(T\)
+to have a common set of full measure. The densities increase
+almost everywhere to \(q\), by \(0\le W\le1\), monotonicity
+and uniqueness of Radon--Nikodym derivatives. This proves
+\eqref{line} almost everywhere for all \(T\) by continuity.
+The tangent comparison now yields the claimed bound, and
+\eqref{D} follows.
+
+\subsection{The adjoint with a singular part}
+
+Use \eqref{modes} and the same trial functions \(f(u)+b\).
+Write \(l=h\circ y\), extended by constants beyond the ends
+of \(I\). It is absolutely continuous on the range of \(u\),
+with \(l'=p h'(y)\) almost everywhere on \(I\). Define \(w\)
+by the earlier formula on the absolutely continuous part of
+\(\rho\), and by \(w=xl\) on a Lebesgue null set carrying
+\(\rho_s\). Then on the real line
+\[
+           w\dd\rho=-\mathrm d(pl),\qquad
+           \mathrm d(xp)=p\dd x-x^2\dd\rho .
+\]
+Here \(p\) vanishes outside \(\overline I\), and the measure
+derivatives include any endpoint jumps. The first identity
+gives \(\int w(f+b)\dd\rho=\int_0^1 h^2\dd y\).
+For the second moment use the other identity to obtain
+\begin{align*}
+ \int w^2\dd\rho
+ &=\int x^2l^2\dd\rho-\int xp(l^2)'\dd x
+             +\int_I \frac{p^4}{r}h'(y)^2\dd x\\
+ &=\int_0^1 \big(h^2+D(h')^2\big)\dd y .
+\end{align*}
+The last term is finite by \eqref{D} and \eqref{forms}.
+These are precisely the two identities in \eqref{adj} with
+\(\rho\) in place of \(r\dd x\). The chain rule gives
+\(\int_X\Gamma(f(u))\dm=\int_0^1 h^2\dd y\).
+The same min--max argument proves Theorem~\ref{metric}.
+
+\Needspace{9\baselineskip}
+\section*{Acknowledgment}
+
+I asked for further problems of substantial mathematical interest
+and encouraged looking for connections across topics.
+Astra, an AI assistant from OpenAI, selected Henrot's conjecture,
+developed the comparison at a level and the spectral and rigidity
+arguments, checked the proofs and drafted the manuscript.
+
+\begin{thebibliography}{99}
+\raggedright
+\setlength{\itemsep}{4bp}
+\setlength{\parsep}{0pt}
+\setlength{\parskip}{0pt}
+
+\bibitem{AGSmetric}
+L.~Ambrosio, N.~Gigli and G.~Savaré,
+Metric measure spaces with Riemannian Ricci curvature bounded
+from below, \href{https://arxiv.org/abs/1109.0222}{arXiv:1109.0222}.
+
+\bibitem{AIM}
+American Institute of Mathematics,
+\href{https://aimpl.org/shapesurface/3/}{\emph{Shape optimization
+with surface interactions}}, AIM Problem Lists,
+Conjecture 3.2 (A. Henrot),
+\href{https://web.archive.org/web/20250213013407/https://aimpl.org/shapesurface/3/}{archived 13 February 2025}.
+
+\bibitem{Ash}
+M. S. Ashbaugh,
+\href{https://doi.org/10.1007/978-94-011-4577-0_2}{Open problems
+on eigenvalues of the Laplacian}, in \emph{Analytic and Geometric
+Inequalities and Applications}, Mathematics and Its Applications
+\textbf{478}, Kluwer, Dordrecht, 1999, 13--28.
+
+\bibitem{DMSmetric}
+N.~De Ponti, A.~Mondino and D.~Semola,
+The equality case in Cheeger's and Buser's inequalities on
+\(\mathsf{RCD}\) spaces,
+\href{https://arxiv.org/abs/2008.12358}{arXiv:2008.12358}.
+
+\bibitem{Alexmetric}
+N.~Gigli, K.~Kuwada and S.-I.~Ohta,
+Heat flow on Alexandrov spaces,
+\href{https://arxiv.org/abs/1008.1319}{arXiv:1008.1319}.
+
+\bibitem{HardtSimon}
+R. Hardt and L. Simon,
+\href{https://doi.org/10.4310/jdg/1214443599}{Nodal sets for solutions
+of elliptic equations}, \emph{J. Differential Geom.} \textbf{30}
+(1989), 505--522.
+
+\bibitem{Liu}
+S. Liu, \href{https://arxiv.org/abs/1405.2213v3}{An optimal
+dimension-free upper bound for eigenvalue ratios},
+arXiv:1405.2213v3 (2014).
+
+\bibitem{Petmetric}
+A.~Petrunin, Alexandrov meets Lott--Villani--Sturm,
+\href{https://arxiv.org/abs/1003.5948}{arXiv:1003.5948}.
+
+\bibitem{Savmetric}
+G.~Savaré, Self-improvement of the Bakry--Émery condition and
+Wasserstein contraction of the heat flow in
+\(\mathrm{RCD}(K,\infty)\) metric measure spaces,
+\href{https://arxiv.org/abs/1304.0643}{arXiv:1304.0643}.
+
+\bibitem{TZ}
+Q. Tang and H. Zhang, Sharp ratios for low-index Neumann
+eigenvalues on convex domains,
+\href{https://arxiv.org/abs/2607.05388}{arXiv:2607.05388}, 2026.
+
+\end{thebibliography}
+\end{document}
