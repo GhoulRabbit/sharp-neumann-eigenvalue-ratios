@@ -1,6 +1,6 @@
 # Verification record
 
-**Sharp Neumann eigenvalue ratios in every dimension**, version 1.0, 27 December 2026
+**Sharp Neumann eigenvalue ratios in every dimension**, version 2.0, 27 December 2026
 
 ## Claims and literature
 
@@ -19,9 +19,14 @@
 5. The positive remainder is retained in a fixed interior box before passing to the convex-domain limit. Uniform interior \(C^2\) convergence, positivity of the local level density, and the compact angular range give a strict spectral loss if the limiting Hessian fails the rank-one identity. The weak Neumann equation then forces both endpoints of every longitudinal fiber into the discrete set of extrema of the sinusoid. A transverse eigenvalue exactly at the upper threshold preserves equality.
 6. On a metric measure space the Sobolev inequality for \(z\) follows directly from the heat gradient estimate. The signs are fixed by testing it with \(-\eta\chi G\ge0\). The pushforward of \(z^2m\) has a density even when the pushforward of \(m\) has a singular part. At a prescribed level the two-sided traces use one-sided Lebesgue differentiation of fixed pushforward measures. Taking rational initial parameters and countably many cutoffs gives a common full-measure set. The distributional adjoint on the entire real line includes jumps at endpoints.
 
+7. The version 2 phase estimate uses a truncated coefficient, bounded away from both singular endpoints. Each interval cut out by successive zeros has the same adjoint quotient. Allowing the comparison frequency to decrease before cutting is essential for a strict min–max contradiction. The bounds for the exceptional phase angles are uniform in the index.
+8. The pushforward derivative of the third gradient moment vanishes on singular levels in the sense that it is absolutely continuous with respect to Lebesgue measure. In contrast, the conditional flux in Section 8.2 is only used as a function of bounded variation. The exponential interval realizes equality in the comparison of the sum of squared errors with the integrated level deficit. The quantitative powers claimed in this paper are upper estimates, without a claim of optimality.
+9. The Lipschitz approximation uses [Ambrosio, Gigli and Savaré, Proposition 3.3 and Lemma 5.2](https://arxiv.org/pdf/1109.0222#page=22). Normalizing a pair of submeasures of mass M gives endpoint densities at most 1/M. After returning to mass M, all intermediate measures are dominated by the original probability. The second family of trial functions is counted only on intervals where the conditional second moment matrix has smallest eigenvalue at least one quarter of the variance threshold.
+10. The additional comparison literature includes [Fathi, Gentil and Serres](https://arxiv.org/abs/2202.03769) on stability of a sharp first gap under positive curvature bounds and [Gigli and Vincini](https://arxiv.org/abs/2410.05011) on convergence in concentration. The hypothesis here concerns a single higher eigenvalue ratio at zero lower curvature bound. On 27 December 2026 (Beijing time), searches of public papers and GitHub repository descriptions and README files under sharp Neumann ratios, rigidity, concentration and arcsine laws located no matching uniform estimates. This describes the search scope.
+
 ## Reproduction
 
-Run `python checks.py` with assertions enabled. The script uses a sparse polynomial ring over the rational numbers and formal differentiation. It checks eleven identities, including the field divergence after substitution of the characteristic equation, the coefficient cancellation, the interval tangent relation and the characteristic solution. The output is in `results.txt`. These identities are exact. The analytic comparison, integration, regularity, compactness and limiting arguments are proved in the manuscript.
+Run `python checks.py` with assertions enabled. The script uses a sparse polynomial ring over the rational numbers and formal differentiation. The first eleven checks concern version 1, including the field divergence after substitution of the characteristic equation, the coefficient cancellation, the interval tangent relation and the characteristic solution. Five further checks cover the phase equation, integration on a zero interval, the reference angle, the cosine eigenvalue identities through order 32 and the exponential weight example. The output is in `results.txt`. These identities are exact. The analytic comparison, integration, regularity, compactness and limiting arguments are proved in the manuscript.
 
 Run `python checks.py --numerics` for optional numerical tests. The output in `numerics.txt` used Python 3.12.14 and mpmath 1.4.1 at 45 decimal digits. The round sphere test uses radius \(\sqrt2\) and the height \(u=\sqrt3\cos\alpha\), with normalized area. The interval test takes \(a^2+b^2=1\), length \(\pi/a\) and measure \(e^{2bs}\,\mathrm ds\). Its first positive mode is
 \[
@@ -30,4 +35,4 @@ Run `python checks.py --numerics` for optional numerical tests. The output in `n
 \]
 Here the first positive eigenvalue is one, the level ratio \(q/\Phi\) is exactly \(a\), and the higher positive eigenvalues are \(b^2+j^2a^2\). The mixed-mode quadrature tests the interval quadratic form through degree ten.
 
-Compile `paper.tex` twice with XeLaTeX, Times New Roman and TeX Gyre Termes Math. The reference build produced 14 A4 pages, with no unresolved labels. No proof assistant was used.
+Compile `paper.tex` twice with XeLaTeX, Times New Roman and TeX Gyre Termes Math. The reference build produced 24 A4 pages, with no unresolved labels. No proof assistant was used.

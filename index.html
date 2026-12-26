@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sharp Neumann eigenvalue ratios in every dimension · Zirun Nie</title>
-<meta name="description" content="We prove Henrot’s conjecture for all indices and all dimensions, including the equality cases on convex domains. The bound extends to compact RCD(0,∞) spaces.">
+<meta name="description" content="We prove Henrot’s conjecture in every dimension, characterize equality and extend the sharp ratio to compact RCD(0,∞) spaces. Near equality has dimension-independent stability uniform in the index.">
 <meta name="citation_title" content="Sharp Neumann eigenvalue ratios in every dimension">
 <meta name="citation_author" content="Nie, Zirun">
 <meta name="citation_publication_date" content="2026/12/27">
@@ -37,18 +37,18 @@ pre{background:#eff3f1;padding:1rem;white-space:pre-wrap;overflow-wrap:anywhere;
 h1,h2,p,li{overflow-wrap:anywhere}ul{padding-left:1.2em}li{margin:.12em 0}.cite{padding:1.2em;background:#f1f5f3}a{overflow-wrap:anywhere}</style>
 </head>
 <body><main>
-<header><p class="series"><a href="https://ghoulrabbit.github.io/">Research preprints</a> · Version 1.0</p>
+<header><p class="series"><a href="https://ghoulrabbit.github.io/">Research preprints</a> · Version 2.0</p>
 <h1>Sharp Neumann eigenvalue ratios in every dimension</h1>
 <p>Zirun Nie · Qiuzhen College, Tsinghua University · 27 December 2026</p></header>
-<nav><a href="paper.pdf">Read the PDF</a><a href="paper.tex">Source</a><a href="https://github.com/GhoulRabbit/sharp-neumann-eigenvalue-ratios/tree/v1.0">Version 1.0</a><a href="https://github.com/GhoulRabbit/sharp-neumann-eigenvalue-ratios">Repository</a></nav>
-<p>We prove Henrot’s conjecture for all indices and all dimensions, including the equality cases on convex domains. The bound extends to compact RCD(0,∞) spaces.</p>
+<nav><a href="paper.pdf">Read the PDF</a><a href="paper.tex">Source</a><a href="https://github.com/GhoulRabbit/sharp-neumann-eigenvalue-ratios/tree/v2.0">Version 2.0</a><a href="https://github.com/GhoulRabbit/sharp-neumann-eigenvalue-ratios">Repository</a><a href="https://github.com/GhoulRabbit/sharp-neumann-eigenvalue-ratios/tree/v1.0">First edition</a></nav>
+<p>We prove Henrot’s conjecture in every dimension, characterize equality and extend the sharp ratio to compact RCD(0,∞) spaces. Near equality has dimension-independent stability uniform in the index.</p>
 <h2>Original problem</h2>
 <p><a href="https://web.archive.org/web/20250213013407/https://aimpl.org/shapesurface/3/">Henrot, AIM Conjecture 3.2</a></p>
-<p>Is the k-th positive Neumann eigenvalue of a bounded convex domain at most k² times the first positive eigenvalue?</p><p>For k ≥ 2 equality holds exactly for intervals and products (0,L) × Σ with first positive transverse eigenvalue at least k²π²/L². Tang and Zhang proved the inequalities for k = 2,3. The same factor k² holds on compact RCD(0,∞) spaces, including the settings of Liu’s 641k² bound. The proof compares the squared gradient integral at a level with the interval profile at the same cumulative energy.</p>
-<section lang="zh"><h2>任意维凸域上诺伊曼特征值比的最优上界</h2><p>任意维有界凸域上按重数排列的正诺伊曼特征值满足 μₖ≤k²μ₁。k≥2 时，等号恰在区间和横向首正特征值至少为 k²π²/L² 的直积 (0,L)×Σ 上成立。上界还推广到紧 RCD(0,∞) 空间，在 Liu 的比较范围内把系数 641 降到最优的 1。</p></section>
+<p>Is the k-th positive Neumann eigenvalue of a bounded convex domain at most k² times the first positive eigenvalue?</p><p>For k ≥ 2 equality on a bounded convex domain characterizes intervals and products (0,L) × Σ with first positive transverse eigenvalue at least k²π²/L². Tang and Zhang proved the inequalities at indices two and three. On compact RCD(0,∞) spaces the coefficient in Liu’s setting improves from 641 to one. A relative deficit δ controls a normalized first eigenfunction and its gradient length with L² error O(δ^{1/10}) in a common interval coordinate. The constant is independent of k and of dimension. If μₖ/(k²μ₁) tends to one along an unbounded sequence, the space is a uniform interval.</p>
+<section lang="zh"><h2>任意维凸域上诺伊曼特征值比的最优上界</h2><p>任意维有界凸域满足 μₖ≤k²μ₁，k≥2 的等号恰在区间或横向首正特征值至少为 k²π²/L² 的直积 (0,L)×Σ 取得。紧 RCD(0,∞) 空间也满足这个最优上界。任一 k≥2 取等时，前 k 个特征值依次是从 0 到 k−1 各整数平方乘以 μ₁，且都是单重的。接近等号时的估计与维数和指标无关。若沿无界子列 μₖ/(k²μ₁) 趋于 1，整个空间必为均匀区间。</p></section>
 <h2>Citation</h2>
-<p class="cite">Zirun Nie. Sharp Neumann eigenvalue ratios in every dimension. Preprint, version 1.0, 27 December 2026. https://github.com/GhoulRabbit/sharp-neumann-eigenvalue-ratios/tree/v1.0</p>
+<p class="cite">Zirun Nie. Sharp Neumann eigenvalue ratios in every dimension. Preprint, version 2.0, 27 December 2026. https://github.com/GhoulRabbit/sharp-neumann-eigenvalue-ratios/tree/v2.0</p>
 <p><a href="CITATION.cff">Citation file</a> · <a href="SHA256SUMS">File checksums</a></p>
-<h2>Finite checks</h2><ul><li><a href="checks.py">checks.py</a></li><li><a href="numerics.txt">numerics.txt</a></li><li><a href="results.txt">results.txt</a></li></ul>
-<footer><a href="https://github.com/GhoulRabbit/sharp-neumann-eigenvalue-ratios/blob/v1.0/README.md">Notes and verification</a> · <a href="https://ghoulrabbit.github.io/zh/">论文总目</a></footer>
+<h2>Verification</h2><ul><li><a href="checks.py">checks.py</a></li><li><a href="numerics.txt">numerics.txt</a></li><li><a href="results.txt">results.txt</a></li><li><a href="VERIFICATION.md">VERIFICATION.md</a></li></ul>
+<footer><a href="https://github.com/GhoulRabbit/sharp-neumann-eigenvalue-ratios/blob/v2.0/README.md">Notes and verification</a> · <a href="https://ghoulrabbit.github.io/zh/">论文总目</a></footer>
 </main></body></html>

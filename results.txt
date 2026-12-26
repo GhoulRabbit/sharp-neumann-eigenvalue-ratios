@@ -9,3 +9,8 @@ zero polynomial: touching value after clearing denominators
 zero polynomial: cancellation of value and normal derivative
 zero polynomial: characteristic for v
 zero polynomial: characteristic for Z
+zero polynomial: phase equation
+zero polynomial: integration by parts on a nodal interval
+zero polynomial: reference phase derivative
+zero polynomial: Chebyshev eigenvalue equation, degrees 1 to 32
+zero polynomial: two squared errors on an exponential interval

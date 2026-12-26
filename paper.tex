@@ -48,7 +48,7 @@
 Sharp Neumann eigenvalue ratios in every dimension\par}
 \vspace{6pt}{\large Zirun Nie\par}
 {\small Qiuzhen College, Tsinghua University\par}
-\vspace{3pt}Version 1.0, 27 December 2026
+\vspace{3pt}Version 2.0, 27 December 2026
 \end{center}
 
 \noindent\textbf{Abstract.}
@@ -60,7 +60,13 @@ products of an interval with a convex domain whose first positive
 eigenvalue is at least the \(k\)-th positive eigenvalue of the
 interval. The bound extends to all compact
 \(\mathrm{RCD}(0,\infty)\) spaces, including finite-dimensional
-Alexandrov spaces of nonnegative curvature. In the smooth case
+Alexandrov spaces of nonnegative curvature. On these spaces
+near equality at any index at least two forces the first
+eigenfunction and its gradient length close to the cosine and
+sine on a uniform interval, with an error bound independent of
+the index. If the ratio divided by \(k^2\) tends to one along an
+unbounded subsequence, the space itself is a uniform interval.
+In the smooth case
 the main estimate controls the integral of the squared
 gradient on each level of an eigenfunction by the corresponding
 integral for an interval at the same fraction of Dirichlet energy.
@@ -131,6 +137,15 @@ Alexandrov spaces of nonnegative curvature
 (Theorem~\ref{metric}). The argument in Section~\ref{sec:metric}
 uses the heat flow and allows singular parts of the distribution
 of an eigenfunction.
+
+The last two sections address stability and rigidity.
+After the normalization \(\mu_1=1\), exact equality at index
+\(k\ge2\) forces all the eigenvalues below \(k^2\) to be simple
+and equal to the squares of the integers from zero to \(k-1\).
+For near equality at a large index, Theorem~\ref{concth} produces
+a single \(1\)-Lipschitz coordinate on an interval through which
+every real \(1\)-Lipschitz function on the space approximately
+factors. Both conclusions allow the dimension to vary.
 
 Even among closed flat manifolds
 the coefficient one is sharp. Take the torus with coordinates
@@ -872,6 +887,555 @@ These are precisely the two identities in \eqref{adj} with
 \(\int_X\Gamma(f(u))\dm=\int_0^1 h^2\dd y\).
 The same min--max argument proves Theorem~\ref{metric}.
 
+\section{Stability uniform in the index}\label{unif}
+We continue in the setting of Theorem~\ref{metric}, with
+\(m(X)=1\) and \(\mu_1=1\). Write \(\ell=\dd t/\pi\) on
+\([0,\pi]\), and use \(\|\cdot\|_2\) for the norm in \(L^2(m)\).
+The following estimates have no dependence on the dimension or on
+an upper bound for the index. We use \(C\) for absolute constants.
+
+\begin{theorem}\label{pinch}
+For any real first eigenfunction \(u\) of norm one, put
+\(z=\sqrt{\Gamma(u)}\). For any \(k\ge2\) set
+\[
+       \delta=1-\mu_k/k^2,\qquad
+       T=Y^{-1}(y(u)),\qquad
+       D_0=\frac{z}{\sin T},
+\]
+with the quotient set to zero at \(T=0,\pi\). Then
+\begin{equation}\label{uniforme}
+ \|D_0-\sqrt2\|_2+\|u+\sqrt2\cos T\|_2
+      +\|z-\sqrt2\sin T\|_2\le C\delta^{1/10}.
+\end{equation}
+The measure \(D_0^2m/2\) has image \(\ell\) under \(T\).
+In particular \(T_\#m\) is within \(C\delta^{1/10}\) of \(\ell\)
+in total variation.
+\end{theorem}
+
+Thus the joint distribution of a first eigenfunction and its
+gradient length is controlled by one higher eigenvalue. For
+comparison, Fathi, Gentil and Serres \cite{FGS} obtain stability
+of the law of a first eigenfunction when the spectral gap is
+close to its curvature-dimension lower bound in positive curvature.
+Here the comparison law for \(u\) is the arcsine law on
+\([-\sqrt2,\sqrt2]\). The next section treats Lipschitz functions
+other than \(u\).
+
+\subsection{A phase estimate}
+There are two difficulties with the gap estimate \eqref{strictgap}.
+It gives no control as \(k\) tends to infinity, and for any fixed
+\(k\) it sees a loss in \(D\) poorly near zeros of the derivative of
+the last mode. We obtain a uniform bound by following the zeros of
+a single solution of an ordinary differential equation.
+
+Write
+\[
+  \begin{aligned}
+    \omega(t)&=\Phi(Y(t))=\tfrac2\pi\sin^2t,&
+    x(t)&=y^{-1}(Y(t)),\\
+    Q(t)&=q(x(t)),&
+    B_*(t)&=1-D(Y(t))/\omega(t)^2.
+  \end{aligned}
+\]
+Here and below inverse functions in these formulas are taken on
+the interiors, with limits at the ends. On compact interior
+intervals the change between \(x\) and \(t\) is bi-Lipschitz
+since \(p\) is locally bounded below there. We have
+\(0\le B_*\le1\) and \(1-Q/\omega\le B_*\) almost everywhere
+by \(D\le q^2\le\Phi^2\).
+
+\begin{lemma}\label{phaselemma}
+For \(k\ge2\) one has \(\int_0^\pi B_*(t)\dd t\le C\delta^{1/5}\).
+\end{lemma}
+\begin{proof}
+We may suppose \(\delta<1/4\), and put \(s=\sqrt{\mu_k}\), so
+\(s\ge\sqrt3\). For a piecewise Lipschitz continuous function
+\(v\) vanishing at the ends put \(h(Y(t))=v(t)/\sin t\).
+We use only functions for which this quotient is absolutely
+continuous up to the ends and is smooth near them. The adjoint
+identities \eqref{adj} apply to these functions by the same
+integration by parts. With \(c(t)=\cot t\), the two quadratic
+forms in those identities are
+\begin{equation}\label{phaseforms}
+  \tfrac2\pi\int_0^\pi v^2\dd t,\qquad
+  \tfrac2\pi\int_0^\pi
+     \big((v')^2-B_*(v'-cv)^2\big)\dd t .
+\end{equation}
+Indeed the boundary term from differentiating \(cv^2\) vanishes.
+Consequently, on any \(k\)-dimensional trial space of these functions,
+the maximum of the second form divided by the first is at least
+\(\mu_k\). This follows by integrating \(h\) to form \(f\) as in
+\eqref{trial} and adjoining the constants.
+
+Choose \(B\) equal to \(B_*/2\) on a compact interior interval
+and zero elsewhere. The same lower bound for the maximum holds
+with \(B\) in place of \(B_*\). For \(b=B/(1-B)\) solve
+\begin{equation}\label{odeshoot}
+ v'=p_1+b(p_1-cv),\qquad
+ p_1'=-s^2v+bc(p_1-cv),\qquad (v(0),p_1(0))=(0,1).
+\end{equation}
+The coefficients are bounded and measurable, and the solution
+never vanishes as a vector. Write \((sv,p_1)\) in polar coordinates
+with angle \(\varphi\) measured from the positive \(p_1\)-axis,
+starting at zero. Thus
+\begin{equation}\label{prufer}
+     \varphi'=s(1+b F^2),\qquad
+     F=\cos\varphi-\tfrac{c}{s}\sin\varphi .
+\end{equation}
+We claim that \(\varphi(\pi)\le k\pi\). If \(\varphi(\pi)>k\pi\),
+this strict inequality persists for a slightly smaller
+\(s'>0\), by continuous dependence. Cut its solution \(v\) at
+the first \(k\) successive positive zeros and extend the pieces
+by zero. Their span is admissible in \eqref{phaseforms}, since
+the equation is the sine equation near the endpoints. On each
+piece the identity
+\[
+ (vp_1)'=(v')^2-B(v'-cv)^2-(s')^2v^2
+\]
+gives quotient \((s')^2<\mu_k\), a contradiction. Integrating
+\eqref{prufer} gives \(\int b F^2\dd t\le\pi(k/s-1)\le C\delta\).
+
+We estimate the length of the set \(|F|\le a\) for \(0<a<1\).
+Let \(\psi\) be the continuous argument of
+\(\cos t+\mathrm i s\sin t\) starting at zero, and put
+\[
+ H=\sin\psi=\frac{s\sin t}{\sqrt{\cos^2t+s^2\sin^2t}},
+ \qquad g=\varphi-\psi .
+\]
+Then \(|F|=|\sin g|/H\), and
+\[
+ g'\ge s-\psi'=s(1-s^{-2})H^2 .
+\]
+The two end intervals where \(H<\sqrt a/2\) have total length
+at most \(C\sqrt a/s\). Elsewhere, on the set in question we
+also have \(H\ge|\sin g|/a\). Changing variables to \(g\), which
+increases from \(0\) to at most \(k\pi\), bounds the remaining
+length by
+\[
+ \frac{Ck}{s}\int_0^\pi
+    \min\{a^{-1},a^2/\sin^2 r\}\dd r\le C\sqrt a .
+\]
+For the last inequality split at distances \(a^{3/2}\) from
+the endpoints. Since \(0\le b\le1\), we obtain
+\(\int b\dd t\le C(\sqrt a+\delta/a^2)\).
+Take \(a=\delta^{2/5}\), or let \(a\downarrow0\) for zero
+deficit. Exhausting \((0,\pi)\) proves the lemma.
+\end{proof}
+
+\subsection{Recovering the first eigenfunction}
+The estimate on \(Q\) controls both the direction of the gradient
+of \(z\) and the relation between \(z\) and \(u\). We write
+squared lengths of linear combinations of gradients using the
+bilinear form \(\Gamma\).
+
+\begin{proof}[Proof of Theorem~\ref{pinch}]
+Since \(T_\#(z^2m)=\omega(t)\dd t\), the measure
+\(\widetilde m=D_0^2m/2\) has image \(\ell\).
+We may take \(z=0\) almost everywhere on the two end levels.
+Factors \(z\cot T\) and \(\cot T\,\nabla u\) there are set to
+zero. On testing the equation for \(u\) with \(z\phi(u)\)
+we find, as measures on the real line,
+\[
+       \mathrm dq=u_\#\big((\Gamma(u,z)-uz)m\big).
+\]
+The right side is absolutely continuous since its integrand
+vanishes where \(z=0\), and \(u_\#(z^2m)=p\dd x\).
+Consequently \(Q\) is locally absolutely continuous with
+\(\mathrm dQ=T_\#((\Gamma(u,z)-uz)m)\) on \((0,\pi)\).
+We use its continuous representative, so \(0\le Q\le\omega\)
+everywhere there. In particular \(Q\cot t\) tends to zero
+at both ends. Also
+\(\int z^2\cot^2 T\dm=\int_0^\pi\omega\cot^2t\dd t=1\).
+Using \(\int\Gamma(z)\dm\le1\), we obtain
+\begin{align}
+ &\int_X\left(|\nabla z-\cot T\,\nabla u|^2+
+                      (u+z\cot T)^2\right)\dm\notag\\
+ &\quad\le 4-2\int_0^\pi\cot t\dd Q(t)
+ =\frac4\pi\int_0^\pi(1-Q/\omega)\dd t
+ \le C\delta^{1/5}.                                      \label{squares}
+\end{align}
+The first integral against \(\mathrm dQ\) is absolutely convergent
+by Cauchy--Schwarz, so the integration by parts is valid.
+
+Put \(R=(u^2+z^2)^{1/2}\). In \(R\nabla R\) write
+\[
+ u\nabla u+z\nabla z
+     =(u+z\cot T)\nabla u+z(\nabla z-\cot T\,\nabla u).
+\]
+Since \(z\le R\), \eqref{squares} gives
+\(\int\Gamma(R)\dm\le C\delta^{1/5}\), with locality on \(R=0\).
+The Poincaré inequality, \(R\ge0\) and \(\int R^2\dm=2\) imply
+\(\|R-\sqrt2\|_2\le C\delta^{1/10}\).
+The reverse triangle inequality for the vectors
+\((u,z)\) and \((-D_0\cos T,D_0\sin T)\)
+now gives \(|R-D_0|\le |u+z\cot T|\).
+This proves \eqref{uniforme}. Finally
+\[
+  \int_X |1-D_0^2/2|\dm\le C\delta^{1/10},
+\]
+which proves the assertion on total variation.
+\end{proof}
+
+For a family with nonconstant weight the left side of
+\eqref{squares} can be calculated exactly. Take \(0<a<1\),
+\(b=\sqrt{1-a^2}\), \(0<s<\pi/a\) and
+\(\dm=e^{2bs}\dd s/Z\) with \(Z\) the normalizing constant.
+The first positive Neumann eigenfunction is
+\[
+ u(s)=-\sqrt{2Za/\pi}\,e^{-bs}
+                       \big(a\cos(as)+b\sin(as)\big).
+\]
+Indeed conjugating by \(e^{bs}\) gives the constant potential
+\(b^2\) with boundary conditions \(v'=bv\) at both ends,
+so \(\mu_j=b^2+j^2a^2\) for \(j\ge1\).
+Here \(z=u'=\sqrt{2Za/\pi}\,e^{-bs}\sin(as)\),
+\(T=as\) and \(Q=a\omega\). Both sides of the first inequality
+in \eqref{squares} are \(4(1-a)\).
+Since \(\delta=(1-a^2)(1-k^{-2})\), even for a fixed index
+the bound on \(\|u+z\cot T\|_2\) cannot have exponent greater
+than \(1/2\). We do not claim optimal exponents in
+Theorem~\ref{pinch} or in the concentration estimate.
+
+\subsection{The interval coordinate in the equality case}
+The example of the flat quotient after Theorem~\ref{weighted}
+shows why an interval coordinate is more general than a product
+decomposition. The part of the spectrum transverse to that
+coordinate gives the precise additional condition for equality.
+
+\begin{corollary}\label{eqm}
+For \(k\ge2\) one has \(\mu_k=k^2\) if and only if there exists
+a \(1\)-Lipschitz map \(T:X\to[0,\pi]\) with \(T_\#m=\ell\)
+such that
+\begin{equation}\label{transverse}
+     \int_X\Gamma(v)\dm\ge k^2\int_X v^2\dm
+     \qquad\text{whenever }\quad \mathbb E_m[v\mid T]=0
+\end{equation}
+for functions in the form domain. In this case the eigenvalues
+below \(k^2\) are \(j^2\), \(0\le j<k\), each simple.
+The functions \(\cos(jT)\) are eigenfunctions for all \(j\ge0\).
+\end{corollary}
+\begin{proof}
+Suppose first that \(\mu_k=k^2\). Theorem~\ref{pinch} gives
+\(u=-\sqrt2\cos T\), \(z=\sqrt2\sin T\) and \(T_\#m=\ell\).
+The coordinate \(T\) is continuous and, truncated to
+\([\eta,\pi-\eta]\), has gradient length at most one by the
+chain rule for the inverse cosine. Sobolev-to-Lipschitz and
+uniform convergence give the stated Lipschitz bound.
+
+Conversely, for any \(1\)-Lipschitz \(T\) with uniform image,
+\(u=-\sqrt2\cos T\) has mean zero, norm one and energy at most
+one. As \(\mu_1=1\), it is an eigenfunction and
+\(\Gamma(T)=1\) almost everywhere. In either direction,
+\(\Gamma(u)=2-u^2\). For polynomials \(P\) we have
+\[
+      \Lop P(u)=(2-u^2)P''(u)-uP'(u).
+\]
+Applying this to the Chebyshev polynomials in \(-u/\sqrt2\)
+shows that the cosines have the claimed eigenvalues.
+They form a complete orthogonal basis of the subspace of
+functions of \(T\). Its orthogonal complement reduces the
+Laplacian. The first \(k\) cosines, starting with the constant,
+already have eigenvalues below \(k^2\), and the next has
+eigenvalue \(k^2\). Hence equality at index \(k\) is equivalent
+to \eqref{transverse}, with the asserted multiplicities.
+\end{proof}
+
+\section{Concentration at high indices}\label{concentration}
+Equality at a single index permits directions transverse to the
+interval. If an index tends to infinity and the ratio approaches
+the upper bound, every real \(1\)-Lipschitz function must be well
+approximated by a \(1\)-Lipschitz function of the same interval
+coordinate. We make this statement quantitative. For background
+on analysis under convergence in concentration see Gigli and
+Vincini \cite{GV}. Our hypothesis is a single spectral inequality
+on each space.
+
+\begin{theorem}\label{concth}
+In the normalization of Theorem~\ref{pinch} there is a
+\(1\)-Lipschitz map \(S:X\to[0,\pi]\) with
+\[
+   W_1(S_\#m,\ell)+\|T-S\|_{L^1(m)}\le C\delta^{1/20}.
+\]
+Here \(W_1\) denotes the transportation distance for the ordinary
+distance cost. Moreover, for real-valued functions,
+\begin{equation}\label{concest}
+ \sup_{\operatorname{Lip}(f)\le1}
+    \ \inf_{\operatorname{Lip}(F)\le1}
+     \|f-F(S)\|_2
+       \le C\big(\delta^{1/30}+k^{-1/2}\big)^{1/4},
+\end{equation}
+where \(f\) is defined on \(X\) and \(F\) on \([0,\pi]\).
+\end{theorem}
+
+In particular, suppose \(X\) is fixed and
+\(\limsup_{k\to\infty}\mu_k/k^2=1\). Use a fixed first
+eigenfunction, so \(T\) is independent of \(k\).
+Along a subsequence \(\delta\to0\), so \(T_\#m=\ell\) and \(T\)
+is \(1\)-Lipschitz by uniformity in \eqref{uniforme} and the first
+part of the proof of Corollary~\ref{eqm}.
+Every \(1\)-Lipschitz function is then a \(1\)-Lipschitz function
+of \(T\). Indeed \(\|S-T\|_2\to0\) by boundedness, and the
+approximating functions \(F\) admit a uniformly convergent
+subsequence by their Lipschitz bounds and bounded \(L^2(\ell)\)
+norms. The identity holds everywhere by full support.
+Taking distance functions shows \(d(x,y)\le|T(x)-T(y)|\)
+for every \(x,y\). We have proved the following rigidity result.
+
+\begin{corollary}\label{asymprigid}
+Among nontrivial compact \(\mathrm{RCD}(0,\infty)\) spaces with full support,
+\[
+               \limsup_{k\to\infty}\frac{\mu_k}{k^2\mu_1}=1
+\]
+holds precisely for intervals with a constant multiple of length
+measure, up to measure-preserving isometry.
+\end{corollary}
+
+\subsection{A Lipschitz approximation}
+We first give an estimate for passing from a Sobolev coordinate to
+a Lipschitz one. The use of short ranges of transport distances
+lets us work with the ordinary distance cost while applying only
+quadratic optimal transport on the space.
+
+\begin{lemma}\label{approx}
+If \(0\le U\le\pi\) is in the form domain and
+\(e=(\sqrt{\Gamma(U)}-1)_+\), then some \(1\)-Lipschitz
+\(S:X\to[0,\pi]\) satisfies
+\[
+                     \|U-S\|_{L^1(m)}\le C\|e\|_2^{2/3}.
+\]
+\end{lemma}
+\begin{proof}
+By separation in \(L^1(m)\) and Kantorovich--Rubinstein duality,
+the distance to the convex set of real \(1\)-Lipschitz functions
+is the supremum of
+\[
+      \int_X U h\dm-W_1(h_+m,h_-m),\qquad
+      |h|\le1,\qquad\int_X h\dm=0.
+\]
+Indeed, the support function of that set is infinite for nonzero
+mean and is the transport cost for zero mean, with the same
+definition for finite measures of equal mass. Truncation to
+\([0,\pi]\) decreases the distance, so the infimum is attained
+by compactness.
+
+Take an optimal plan for this cost. Pairs at distance greater
+than \(\pi\) contribute at most zero to the difference. Split
+the others into at most \(C/a\) ranges of width at most \(a\),
+where \(0<a\le1\). For the subplan in a range \([d_0,d_0+a]\)
+of mass \(M>0\), transport its marginals instead along a quadratic
+optimal geodesic plan of mass \(M\) with all intermediate densities
+at most one. This is the bounded interpolation estimate at zero
+curvature \cite[Proposition 3.3 and Lemma 5.2]{AGSmetric},
+applied after normalization, since the two marginals are dominated
+by \(m\). Its integrated squared speed is at most
+\(M(d_0+a)^2\), by comparison with the original subplan.
+The weak upper gradient inequality along this plan and
+Cauchy--Schwarz therefore bound the integral of \(U\) against
+the difference of the marginals by
+\[
+                  M(d_0+a)+(\pi+1)\sqrt M\,\|e\|_2.
+\]
+The original cost on the range is at least \(Md_0\). Summing
+and using \(\sum\sqrt M\le C/\sqrt a\) gives the upper bound
+\(a+C\|e\|_2/\sqrt a\). Optimizing proves the estimate, including
+the limit case \(\|e\|_2=0\), with the trivial bound \(\pi\)
+when \(\|e\|_2\ge1\).
+\end{proof}
+
+Put \(\epsilon=\delta^{1/10}\) and retain
+\(\widetilde m=D_0^2m/2\). For \(0<t<\pi\) let
+\[
+    P(t)=p(x(t)),\qquad P_0(t)=\tfrac{\sqrt2}\pi\sin t.
+\]
+From the formula for \(p\), Theorem~\ref{pinch} gives
+\begin{equation}\label{ptail}
+  |P(t)-P_0(t)|=
+  \left|\int_{\{T>t\}}u\dm-
+  \int_{\{T>t\}}(-\sqrt2\cos T)\dd\widetilde m\right|
+     \le C\epsilon.
+\end{equation}
+On every compact interior range of \(T\) we have
+\begin{equation}\label{gradT}
+   \sqrt{\Gamma(T)}
+     =\frac{p(u)}{\omega(T)}z
+     =\frac{P(T)}{P_0(T)}\frac{D_0}{\sqrt2}.
+\end{equation}
+This means the identity for a truncation outside the range.
+It follows from the chain rule since \(u_\#(z^2m)\) is
+absolutely continuous.
+
+For small positive \(\epsilon\), truncate \(T\) to the interval
+\([\sqrt\epsilon,\pi-\sqrt\epsilon]\) and divide by
+\(1+C_0\sqrt\epsilon\) for a sufficiently large absolute \(C_0\).
+By \eqref{ptail} and \eqref{gradT}, the resulting function \(U\)
+has gradient length at most \(D_0/\sqrt2\) almost everywhere.
+Lemma~\ref{approx} produces \(S\) with
+\(\|S-T\|_{L^1(m)}\le C\sqrt\epsilon\). The first estimate of
+Theorem~\ref{concth} now follows from the total variation estimate
+and the bounded diameter of the interval. For \(\epsilon=0\)
+take \(S=T\), and for \(\epsilon\) bounded away from zero
+the asserted estimates follow from boundedness and Poincaré.
+
+\subsection{Variation of conditional averages}
+For a \(1\)-Lipschitz function \(f\), \(|f|\le1\), take the
+conditional average
+\[
+     F(t)=\mathbb E_{\widetilde m}[f\mid T=t].
+\]
+In particular \(T_\#(fz^2m)=F\omega\dd t\). We need a bound
+on the variation of \(F\) even on intervals much shorter than
+\(\epsilon\).
+
+\begin{lemma}\label{condmean}
+There is a \(1\)-Lipschitz function \(G:[0,\pi]\to[-1,1]\)
+such that, almost everywhere,
+\[
+                   |F(t)-G(t)|\le C\epsilon/\sin t .
+\]
+\end{lemma}
+\begin{proof}
+Use the definition of \(F\) and test the equation for \(u\) with \(f\phi(u)\) to obtain
+\[
+  \begin{aligned}
+  u_\#(fz^2m)&=p(x)F(Y^{-1}(y(x)))\dd x,\\
+  \frac{\mathrm d}{\mathrm dx}u_\#(fz^2m)
+    &=u_\#((\Gamma(f,u)-fu)m).
+  \end{aligned}
+\]
+The second identity is distributional.
+Changing variables between \(x\) and \(t\) therefore gives
+\[
+               \mathrm d(PF)=T_\#((\Gamma(f,u)-fu)m)
+\]
+in the open interval. This is an identity of measures for a
+function of bounded variation, obtained also by testing with
+compactly supported Lipschitz functions in the \(t\) coordinate.
+Let \(h=\Gamma(f,u)/z\) on \(z>0\) and zero otherwise.
+Then \(|h|\le1\). Put \(H(t)=\mathbb E_{\widetilde m}[h\mid T=t]\).
+Replacing \(u,z\) by \(-\sqrt2\cos T,\sqrt2\sin T\) and \(m\)
+by \(\widetilde m\) gives
+\[
+        \mathrm d(PF)=(P_0'F+P_0 H)\dd t+\mathrm dE,\qquad
+                  |E|((0,\pi))\le C\epsilon
+\]
+by Theorem~\ref{pinch}. With \(R_1=PF/P_0\) this reads
+\[
+   \mathrm dR_1=H\dd t+\frac{P_0'}{P_0}(F-R_1)\dd t+
+                                   \frac{\mathrm dE}{P_0}.
+\]
+Now \(|F-R_1|\le C\epsilon/\sin t\) by \eqref{ptail}.
+Integrate from \(\pi/2\) to \(t\), using a one-sided representative
+of \(R_1\) at the initial point. The last two terms contribute
+at most \(C\epsilon/\sin t\) in absolute value, using
+\(\int_t^{\pi/2}(\sin r)^{-2}\dd r=\cot t\) on the left half
+and the reflected bound on the right. Clipping
+\(R_1(\pi/2)+\int_{\pi/2}^t H(r)\dd r\) to \([-1,1]\) gives
+the desired \(G\).
+\end{proof}
+
+\subsection{Counting a second family of test functions}
+We prove \eqref{concest}. The idea is to count short disjoint
+intervals on which multiplication by \(f\) gives a second
+independent test function. Each such interval costs an additional
+eigenvalue below \(\mu_k\).
+
+\begin{proof}[Proof of \eqref{concest}]
+First take \(f\) as in Lemma~\ref{condmean}, and put
+\[
+ F_2(t)=\mathbb E_{\widetilde m}[f^2\mid T=t],\quad
+ V(t)=F_2(t)-F(t)^2,\quad
+ \alpha=\epsilon^{1/3}+k^{-1/2}.
+\]
+It suffices to consider \(\alpha\) smaller than a fixed positive
+constant. Starting at \(\alpha\), partition
+\([\alpha,\pi-\alpha]\) into intervals of length
+\[
+                      L=(1+A\alpha)\pi/k
+\]
+and a final remainder shorter than \(L\). The absolute constant
+\(A\) will be chosen large, and we assume \(A\alpha\le1\).
+Discard a full interval \(J\) if
+\[
+           |m-\widetilde m|(\{T\in J\})>\alpha^2 L .
+\]
+We may use closed intervals since each point belongs to at most
+two. The discarded intervals have total length at most
+\(C\epsilon/\alpha^2\le C\alpha\). On every remaining interval
+the essential oscillations of \(F,F_2,V\) are bounded by
+\(C(L+\epsilon/\alpha)\le C\alpha^2\), using
+Lemma~\ref{condmean} also for \(f^2/2\).
+
+For \(J=[t_0,t_0+L]\) remaining, let
+\(\phi(t)=\sin(\pi(t-t_0)/L)\) on \(J\) and zero elsewhere.
+Use the function \(\phi(T)\) on every such interval. If the
+average of \(V\) on \(J\) is at least \(\alpha\), use also
+\(f\phi(T)\). In that case the matrix
+\[
+            M(t)=\begin{pmatrix}1&F(t)\\F(t)&F_2(t)\end{pmatrix}
+\]
+has determinant at least \(\alpha/2\) almost everywhere on \(J\)
+and trace at most two. Write \(w=(a,b)^{\mathsf T}\), taking
+\(b=0\) on intervals with only one test function. For
+\(B_J\) the mean of \(w^{\mathsf T}M(t)w\) on \(J\) we have
+\[
+ B_J\ge \tfrac14\alpha |w|^2,\qquad
+       |w^{\mathsf T}M(t)w-B_J|\le C\alpha B_J .
+\]
+For \(v=(a+bf)\phi(T)\) this gives
+\begin{align*}
+   \int_X v^2\dm &\ge (1-C\alpha)B_J L/(2\pi),\\
+   \int_X (a+bf)^2\Gamma(\phi(T))\dm
+       &\le (1+C\alpha)B_J\frac{L}{2\pi}
+                              \left(\frac{\pi}{L}\right)^2.
+\end{align*}
+Indeed replacing \(m\) by \(\widetilde m\) in the first integral
+costs at most \(2\alpha^2 L|w|^2\). In the second,
+\eqref{gradT} gives exactly the integral of
+\((\phi')^2(P/P_0)^2 w^{\mathsf T}Mw\) against \(\ell\)
+on \(J\), with \(P/P_0=1+O(\epsilon/\alpha)\).
+Endpoint levels cause no extra energy by locality.
+
+The other term of the product rule has \(L^2\) norm at most
+\(C|b|\sqrt L\) since \(\Gamma(f)\le1\) and
+\(m(T\in J)\le L/\pi+\alpha^2 L\). Therefore for nonzero \(w\)
+\[
+ \left(\frac{\int_X\Gamma(v)\dm}{\int_Xv^2\dm}\right)^{1/2}
+   \le(1+C\alpha)\frac{\pi}{L}+C\alpha^{-1/2}
+   \le(1+C'\alpha)\frac{\pi}{L}.
+\]
+Here \(L\le 2\pi\alpha^2\), and \(C'\) is independent of \(A\).
+Choose \(A>C'+2\). For all sufficiently small \(\alpha\) the
+last bound is strictly below \(k\sqrt{1-\delta}\), since
+\(\delta=\epsilon^{10}\le\alpha^{30}\).
+
+The test spaces on different intervals are orthogonal in mass
+and energy. Together they have dimension at most \(k\), since
+\(\mu_k=k^2(1-\delta)\) and indexing begins at zero.
+At least \(k(1-C\alpha)\) intervals remain, so at most
+\(C\alpha k\) of them can supply a second function. Counting the
+end intervals, discarded intervals and final remainder gives
+\[
+                       \int_0^\pi V\dd\ell\le C\alpha .
+\]
+By Lemma~\ref{condmean}, \(G\) approximates \(F\) to within
+\(C\alpha^2\) off the two end intervals of length \(\alpha\).
+Consequently \(\int|f-G(T)|^2\dd\widetilde m\le C\alpha\).
+Returning to \(m\) costs at most \(C\epsilon\), and replacing
+\(T\) by \(S\) keeps the squared error at most \(C\alpha\)
+since \(\|S-T\|_2^2\le C\sqrt\epsilon\).
+
+Finally subtract the mean of an arbitrary real \(1\)-Lipschitz
+\(f\). Poincaré applied first to \(f\) and then to \(f^2\) yields
+\(\int f^2\dm\le1\) and \(\int f^4\dm\le5\).
+Clip \(f\) to \([-R,R]\), \(R=\alpha^{-1/4}\).
+The \(L^2\) cost is at most \(\sqrt5/R\). Apply the bounded case
+to the clipped function divided by \(R\), keeping the sharper
+bound \(|H|\le 1/R\) in Lemma~\ref{condmean}. Its approximant
+therefore has Lipschitz constant at most \(1/R\). Multiplying
+back gives a \(1\)-Lipschitz approximant with total error at most
+\(C(R\sqrt\alpha+1/R)\), as required.
+\end{proof}
+
 \Needspace{9\baselineskip}
 \section*{Acknowledgment}
 
@@ -879,7 +1443,9 @@ I asked for further problems of substantial mathematical interest
 and encouraged looking for connections across topics.
 Astra, an AI assistant from OpenAI, selected Henrot's conjecture,
 developed the comparison at a level and the spectral and rigidity
-arguments, checked the proofs and drafted the manuscript.
+arguments, and extended the proof in this revision to quantitative
+stability and concentration. Astra also checked the proofs and
+drafted the manuscript.
 
 \begin{thebibliography}{99}
 \raggedright
@@ -916,6 +1482,19 @@ The equality case in Cheeger's and Buser's inequalities on
 N.~Gigli, K.~Kuwada and S.-I.~Ohta,
 Heat flow on Alexandrov spaces,
 \href{https://arxiv.org/abs/1008.1319}{arXiv:1008.1319}.
+
+
+\bibitem{FGS}
+M.~Fathi, I.~Gentil and J.~Serres,
+Stability estimates for the sharp spectral gap bound under a
+curvature-dimension condition,
+\href{https://arxiv.org/abs/2202.03769}{arXiv:2202.03769}.
+
+\bibitem{GV}
+N.~Gigli and S.~Vincini,
+Stability of the heat flow under convergence in concentration and
+consequences,
+\href{https://arxiv.org/abs/2410.05011}{arXiv:2410.05011}.
 
 \bibitem{HardtSimon}
 R. Hardt and L. Simon,

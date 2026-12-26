@@ -1,4 +1,4 @@
-"""Formal coefficient checks for the field, flow and matching equations.
+"""Exact coefficient checks for the field, flow, matching and stability arguments.
 
 No dependencies are needed for the exact polynomial identities.  For
 the optional numerical tests use Python with mpmath.
@@ -130,6 +130,39 @@ def exact():
 
     verify("characteristic for v", dtau(V)+Z)
     verify("characteristic for Z", c*dtau(Z)+c*V-2*Z*s)
+
+
+    # Version 2. The phase estimate uses c = cot(t), b = B/(1-B).
+    v, p, c, s, b = variables("v p c s b")
+    dv = p+b*(p-c*v)
+    dp = -s*s*v+b*c*(p-c*v)
+    verify("phase equation",
+           s*(dv*p-v*dp)-s*(p*p+s*s*v*v)-s*b*(p-c*v)**2)
+    verify("integration by parts on a nodal interval",
+           (1+b)*(dv*p+v*dp-dv*dv+s*s*v*v)+b*(dv-c*v)**2)
+    x = Polynomial("x")
+    # x = cos(t), so the numerator of H^2 is s^2*(1-x^2).
+    verify("reference phase derivative",
+           s*(x*x+s*s*(1-x*x))-s-s*(s*s-1)*(1-x*x))
+    prev, cur = Polynomial(1), x
+    for k in range(1, 33):
+        d = cur.derivative("x")
+        residual = (1-x*x)*d.derivative("x")-x*d+k*k*cur
+        assert not residual.terms, (k, residual.terms)
+        prev, cur = cur, 2*x*cur-prev
+    print("zero polynomial: Chebyshev eigenvalue equation, degrees 1 to 32")
+    # Weighted exponential interval: after removing the common factor
+    # the two errors are (a-1)*cos(t)-b*sin(t), (1-a)*cos(t)-b*sin(t).
+    # Replace b^2 by 1-a^2 and sin^2(t) by 1-x^2 in their sum of squares.
+    a = Polynomial("a")
+    A = 2*((a-1)**2*x*x+(1-a*a)*(1-x*x))
+    avg = Polynomial(0)
+    for key, value in A.terms.items():
+        assert key.count("x") in [0, 2]
+        avg += Polynomial({tuple(z for z in key if z != "x"):
+                           value/(2 if "x" in key else 1)})
+    verify("two squared errors on an exponential interval",
+           2*avg-4*(1-a))
 
 
 if __name__ == "__main__" and not __debug__:
