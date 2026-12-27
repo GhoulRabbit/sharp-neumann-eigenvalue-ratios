@@ -1,0 +1,2 @@
+'Henrot.Patch.lap_E' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Henrot.Patch.E_linear' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,3 @@
+'Henrot.Wave.reconstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Henrot.Wave.localized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Henrot.Wave.interior' depends on axioms: [propext, Classical.choice, Quot.sound]

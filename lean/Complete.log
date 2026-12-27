@@ -1,0 +1,4 @@
+'Henrot.first_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Henrot.trials_exist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Henrot.henrot_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Henrot.euclidean_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,5 @@
+'Henrot.Graph.compact_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Henrot.Graph.norm_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Henrot.Graph.smooth_mode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Henrot.Graph.minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Henrot.henrot_of_smooth_vectors' depends on axioms: [propext, Classical.choice, Quot.sound]

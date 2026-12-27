@@ -1,0 +1,4 @@
+'Henrot.sliding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Henrot.full_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Henrot.first_mode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Henrot.henrot' depends on axioms: [propext, Classical.choice, Quot.sound]

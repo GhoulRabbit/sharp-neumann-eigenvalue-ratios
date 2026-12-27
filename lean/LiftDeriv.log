@@ -1,0 +1,2 @@
+'Henrot.Slide.succ_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Henrot.Slide.cont_model' depends on axioms: [propext, Classical.choice, Quot.sound]

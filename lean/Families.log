@@ -1,0 +1,2 @@
+'Henrot.Slide.Joint.deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Henrot.Slide.Joint.pack_cont' depends on axioms: [propext, Classical.choice, Quot.sound]

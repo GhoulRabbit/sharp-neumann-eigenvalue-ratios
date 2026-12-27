@@ -1,0 +1,2 @@
+'Henrot.Slide.jac_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Henrot.Slide.build_flow' depends on axioms: [propext, Classical.choice, Quot.sound]

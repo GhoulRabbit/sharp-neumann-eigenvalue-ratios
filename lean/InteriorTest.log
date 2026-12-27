@@ -1,0 +1,1 @@
+'Henrot.Slide.Classic.weak' depends on axioms: [propext, Classical.choice, Quot.sound]

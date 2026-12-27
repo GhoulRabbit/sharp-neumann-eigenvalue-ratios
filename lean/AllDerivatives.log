@@ -1,0 +1,3 @@
+'Henrot.Slide.Flow.orders' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Henrot.Slide.all_orders' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Henrot.Slide.boundary' depends on axioms: [propext, Classical.choice, Quot.sound]

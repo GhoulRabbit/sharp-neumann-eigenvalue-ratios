@@ -1,6 +1,14 @@
 # Verification record
 
-**Sharp Neumann eigenvalue ratios in every dimension**, version 2.0, 27 December 2026
+**Sharp Neumann eigenvalue ratios in every dimension**, version 3.0, 27 December 2026
+
+## Variational proof in Lean
+
+Version 3 adds a proof of the sharp Euclidean inequality with the weak Sobolev min–max definition. The theorem [Henrot.checked](lean/Audit.lean) quantifies over all positive finite dimensions, all nonempty bounded open convex domains and all positive indices. It proves positivity of the first positive variational eigenvalue, nonemptiness of the trial classes, the zero eigenvalue and indexing properties, as well as both forms of the sharp inequality. The trial classes have dimension k+1 modulo equality almost everywhere.
+
+The [guide](lean/README.md) gives the definitions, dependencies and rebuild commands. [Audit.log](lean/Audit.log) prints the signature of the final theorem and the axioms. The 63 modules include axiom reports for 337 distinct declarations, all using at most propext, Classical.choice and Quot.sound. The [manifest](lean/manifest-Audit.json) identifies the inputs and logs. The Lean proof is independent of the regularity theory in the earlier sections of the paper. It uses a variational argument avoiding a spectral decomposition.
+
+The conventional identification of the min–max numbers with the self-adjoint operator spectrum, the classification of equality, extensions to other spaces, stability and asymptotic rigidity are outside this verification. Section 9 explains the proof and its relation to the paper.
 
 ## Claims and literature
 
@@ -35,4 +43,4 @@ Run `python checks.py --numerics` for optional numerical tests. The output in `n
 \]
 Here the first positive eigenvalue is one, the level ratio \(q/\Phi\) is exactly \(a\), and the higher positive eigenvalues are \(b^2+j^2a^2\). The mixed-mode quadrature tests the interval quadratic form through degree ten.
 
-Compile `paper.tex` twice with XeLaTeX, Times New Roman and TeX Gyre Termes Math. The reference build produced 24 A4 pages, with no unresolved labels. No proof assistant was used.
+Compile `paper.tex` twice with XeLaTeX, Times New Roman and TeX Gyre Termes Math. The reference build produced 25 A4 pages, with no unresolved labels.

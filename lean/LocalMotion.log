@@ -1,0 +1,2 @@
+'Henrot.Slide.Seen.diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Henrot.Slide.Seen.mem' depends on axioms: [propext, Classical.choice, Quot.sound]

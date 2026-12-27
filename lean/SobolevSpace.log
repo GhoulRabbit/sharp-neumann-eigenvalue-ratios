@@ -1,0 +1,7 @@
+'Henrot.Graph.closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Henrot.Graph.encode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Henrot.Graph.magnitude' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Henrot.Graph.precompact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Henrot.Graph.decode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Henrot.Graph.shift_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Henrot.Graph.nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]

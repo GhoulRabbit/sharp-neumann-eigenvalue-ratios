@@ -48,7 +48,7 @@
 Sharp Neumann eigenvalue ratios in every dimension\par}
 \vspace{6pt}{\large Zirun Nie\par}
 {\small Qiuzhen College, Tsinghua University\par}
-\vspace{3pt}Version 2.0, 27 December 2026
+\vspace{3pt}Version 3.0, 27 December 2026
 \end{center}
 
 \noindent\textbf{Abstract.}
@@ -73,6 +73,8 @@ integral for an interval at the same fraction of Dirichlet energy.
 We construct two vector fields whose terms involving normal
 derivatives of the gradient length cancel at the prescribed level.
 A change of variables then gives all the spectral comparisons at once.
+A Lean proof establishes the Euclidean bound directly from the
+variational definition, without a boundary regularity hypothesis.
 
 \section{Henrot's conjecture and the equality cases}
 
@@ -1436,6 +1438,55 @@ back gives a \(1\)-Lipschitz approximant with total error at most
 \(C(R\sqrt\alpha+1/R)\), as required.
 \end{proof}
 
+\section{Variational formulation in Lean}\label{lean}
+
+The formal proof of \eqref{main} uses the Neumann variational
+values, with the constant mode at index zero. For a real function
+\(f\) and a vector field \(g\) with square-integrable components on
+\(\Omega\), the condition that \(g\) be the weak gradient of \(f\)
+is imposed by testing every coordinate against smooth compactly
+supported functions in \(\Omega\). A trial family is a linear map
+\(w\mapsto (f_w,g_w)\) from \(\R\times\R^k\) into such pairs, with
+\(\int_\Omega f_w^2>0\) for \(w\ne0\). Thus the family has
+dimension \(k+1\) even after passage to almost-everywhere classes.
+The value \(\mu_k\) is the infimum of the nonnegative numbers \(c\)
+for which a trial family satisfies
+\[
+        \int_\Omega |g_w|^2 \le c \int_\Omega f_w^2
+                   \qquad\text{for every } w .
+\]
+The declaration \texttt{Henrot.checked} in \texttt{Audit.lean}
+proves that the admissible set is nonempty, that
+\(\mu_0=0<\mu_1\), that the sequence is nondecreasing, and that
+\eqref{main} and \(\mu_k/\mu_1\le k^2\) hold under precisely the
+domain and index assumptions of Theorem~\ref{henrot}.
+
+The formal argument constructs a smooth first mode on smooth
+inner approximations of the domain. It uses a thin slab in place
+of each individual level surface. With the normalization
+\eqref{norm}, let \(p\) and \(r\) be the densities of the images
+of \(|\nabla u|^2\,\mathrm dx\) and of volume under \(u\), away
+from zero. Matching the two fields across the slab gives, at
+almost every such level,
+\[
+          3tp-t^3r\le 2\Phi(y) \qquad(t\ge0).
+\]
+Taking \(t=\Phi(y)/p\) when \(p>0\) at an interior level gives
+\(p^3\le r\Phi(y)^2\), precisely the inequality needed in the
+one-dimensional comparison. Any atom of volume at zero only
+increases the mass of a trial function. Restriction and dilation
+of trial families transfer the bound to the original convex set.
+
+The verification takes the variational formula as its starting
+definition. The identification with the spectrum of the
+self-adjoint operator, the equality cases, the pointwise
+surface estimate, the weighted and metric measure extensions,
+and the stability and rigidity results remain outside the formal
+proof. The
+\href{https://github.com/GhoulRabbit/sharp-neumann-eigenvalue-ratios/tree/v3.0/lean}{proof archive}
+contains the sources, the verification commands and the output
+of the axiom checks.
+
 \Needspace{9\baselineskip}
 \section*{Acknowledgment}
 
@@ -1443,9 +1494,10 @@ I asked for further problems of substantial mathematical interest
 and encouraged looking for connections across topics.
 Astra, an AI assistant from OpenAI, selected Henrot's conjecture,
 developed the comparison at a level and the spectral and rigidity
-arguments, and extended the proof in this revision to quantitative
-stability and concentration. Astra also checked the proofs and
-drafted the manuscript.
+arguments, and extended the proof to quantitative stability
+and concentration. I chose the Euclidean conjecture as the
+priority for formal verification. Astra wrote and checked the
+Lean development and drafted the manuscript.
 
 \begin{thebibliography}{99}
 \raggedright

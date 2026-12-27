@@ -1,0 +1,1207 @@
+{
+  "entry": "Audit",
+  "version": "Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)",
+  "dependencies": {
+    "Audit": [
+      "Complete"
+    ],
+    "Complete": [
+      "Nondegenerate"
+    ],
+    "Nondegenerate": [
+      "Euclidean"
+    ],
+    "Euclidean": [
+      "MakeFlow",
+      "HenrotCoordinates",
+      "HenrotExtension"
+    ],
+    "MakeFlow": [
+      "MotionInverse"
+    ],
+    "MotionInverse": [
+      "SmallMoves"
+    ],
+    "SmallMoves": [
+      "AllDerivatives"
+    ],
+    "AllDerivatives": [
+      "SlideRows"
+    ],
+    "SlideRows": [
+      "InteriorPDE"
+    ],
+    "InteriorPDE": [
+      "NormalSolve"
+    ],
+    "NormalSolve": [
+      "LocalMotion"
+    ],
+    "LocalMotion": [
+      "StrongFlow"
+    ],
+    "StrongFlow": [
+      "ShiftTransport"
+    ],
+    "ShiftTransport": [
+      "MovedJets"
+    ],
+    "MovedJets": [
+      "ClassicalChain"
+    ],
+    "ClassicalChain": [
+      "InnerValues"
+    ],
+    "InnerValues": [
+      "InteriorTest"
+    ],
+    "InteriorTest": [
+      "FlowBlocks"
+    ],
+    "FlowBlocks": [
+      "BlockMatrix"
+    ],
+    "BlockMatrix": [
+      "ProjectionSolve"
+    ],
+    "ProjectionSolve": [
+      "Change"
+    ],
+    "Change": [
+      "Deform"
+    ],
+    "Deform": [
+      "Bootstrap"
+    ],
+    "Bootstrap": [
+      "Motion"
+    ],
+    "Motion": [
+      "LiftValues"
+    ],
+    "LiftValues": [
+      "LiftDeriv"
+    ],
+    "LiftDeriv": [
+      "Cuts"
+    ],
+    "Cuts": [
+      "Multiplier"
+    ],
+    "Multiplier": [
+      "UniformFamily"
+    ],
+    "UniformFamily": [
+      "Families"
+    ],
+    "Families": [
+      "NormTesting"
+    ],
+    "NormTesting": [
+      "RegularInterface"
+    ],
+    "RegularInterface": [
+      "FlatBoundary"
+    ],
+    "FlatBoundary": [
+      "Reflection"
+    ],
+    "Reflection": [
+      "FlatGreen"
+    ],
+    "FlatGreen": [
+      "EvenTest"
+    ],
+    "EvenTest": [
+      "Mirror"
+    ],
+    "Mirror": [
+      "Edge"
+    ],
+    "Edge": [
+      "Interior"
+    ],
+    "Interior": [
+      "Inverse"
+    ],
+    "Inverse": [
+      "Spectrum"
+    ],
+    "Spectrum": [
+      "ToneBounds",
+      "ExtraInversion",
+      "ExtraDeriv"
+    ],
+    "ToneBounds": [
+      "Tone"
+    ],
+    "Tone": [
+      "ShiftTest"
+    ],
+    "ShiftTest": [
+      "LocalRegularity"
+    ],
+    "LocalRegularity": [
+      "SmoothVectors"
+    ],
+    "SmoothVectors": [
+      "SobolevSpace",
+      "Orbit"
+    ],
+    "SobolevSpace": [
+      "NormLift"
+    ],
+    "NormLift": [
+      "FirstMinimum"
+    ],
+    "FirstMinimum": [
+      "Henrot"
+    ],
+    "Henrot": [
+      "BoundaryAndSlabs"
+    ],
+    "BoundaryAndSlabs": [
+      "ConvexApproximation"
+    ],
+    "ConvexApproximation": [
+      "CharacteristicField"
+    ],
+    "CharacteristicField": [
+      "ModesAndTrials"
+    ],
+    "ModesAndTrials": [
+      "ExtraIntegration"
+    ],
+    "ExtraIntegration": [
+      "ExtraLine"
+    ],
+    "ExtraLine": [],
+    "Orbit": [
+      "NormLift"
+    ],
+    "ExtraInversion": [
+      "ExtraPeak"
+    ],
+    "ExtraPeak": [],
+    "ExtraDeriv": [
+      "ExtraIntegration"
+    ],
+    "HenrotCoordinates": [
+      "RegularInterface"
+    ],
+    "HenrotExtension": [
+      "RegularInterface"
+    ]
+  },
+  "verified": "2026-12-27T13:29:12.939463+08:00",
+  "records": [
+    {
+      "module": "ExtraLine",
+      "cmd": [
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "-o",
+        "ExtraLine.olean",
+        "ExtraLine.lean"
+      ],
+      "seconds": 24.672,
+      "timestamp": "2026-12-27T11:49:05.160831+08:00",
+      "source": "af29196f555d2a6356760f5c9b8471cfd60d3992ea863d3afbd3aa68ad5c5017",
+      "object": "8f256dfeac558d7ef6859c8414352c98fce868e10976b90b2718051e9e50db5a",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "module": "ExtraIntegration",
+      "cmd": [
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "-o",
+        "ExtraIntegration.olean",
+        "ExtraIntegration.lean"
+      ],
+      "seconds": 46.985,
+      "timestamp": "2026-12-27T11:49:52.144596+08:00",
+      "source": "eb7baf0518b3b2e2b7fded56d99de9c274cf2fca681647f026b4798ee2411aa1",
+      "object": "c6bf8d00762edd54015dc83aff5bdbeb514eb3cb261d1ecee556144af1778d4e",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "module": "ModesAndTrials",
+      "cmd": [
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "-o",
+        "ModesAndTrials.olean",
+        "ModesAndTrials.lean"
+      ],
+      "seconds": 76.906,
+      "timestamp": "2026-12-27T11:51:09.069848+08:00",
+      "source": "083808f16a05c0b09d5caedcf83d5e2cdb4403e92c14564d468a1f2c2e345de2",
+      "object": "34f6b20d08a058c80bdb655bd6f499feb4f9f8b7671082a8c15dbc19e6ff5d94",
+      "log": "a8658e1436ab2fc6906524c188fc1a23d1baed24f28a4fc79c2128a14299e37d"
+    },
+    {
+      "module": "CharacteristicField",
+      "cmd": [
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "-o",
+        "CharacteristicField.olean",
+        "CharacteristicField.lean"
+      ],
+      "seconds": 152.391,
+      "timestamp": "2026-12-27T11:53:41.474653+08:00",
+      "source": "debccce6e883550f0161a50746f0d50379936bc6490e6869003e4fc345eabffc",
+      "object": "7dc96aa1ac86004c3759d235ab16a81e7d7ab541a249365ae27d7cd0b40d9cde",
+      "log": "245c117293f66944c5d628ada6becf8b7d3ce85fb046d2a3b249e38cd4b8d9e3"
+    },
+    {
+      "module": "ConvexApproximation",
+      "cmd": [
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "-o",
+        "ConvexApproximation.olean",
+        "ConvexApproximation.lean"
+      ],
+      "seconds": 95.812,
+      "timestamp": "2026-12-27T11:55:17.323296+08:00",
+      "source": "59efde1524f3a9ed680f36cd4db20ce6474180295c9baff060882c5d0194341f",
+      "object": "4a832597daa34f22a7618b74ee7e40bb54679e79122541f446c1f3b1af111e56",
+      "log": "41a5268652042ce1419ee07515694b1cf0e88679c60569faf109f6c3066dc56a"
+    },
+    {
+      "module": "BoundaryAndSlabs",
+      "cmd": [
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "-o",
+        "BoundaryAndSlabs.olean",
+        "BoundaryAndSlabs.lean"
+      ],
+      "seconds": 106.875,
+      "timestamp": "2026-12-27T11:57:04.218506+08:00",
+      "source": "951526fb518c1c54c330cdd7b39cc800cf275aec09c046eca28a56579cc46103",
+      "object": "8303c2887dd94531292a7ef881f26c3453525bbe4041da9a588a47a7cd0c3145",
+      "log": "e42441cb266c90708e2b909ce303f2babd768a4d0c99d903a07c5a7eaa65cf5f"
+    },
+    {
+      "module": "Henrot",
+      "cmd": [
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "-o",
+        "Henrot.olean",
+        "Henrot.lean"
+      ],
+      "seconds": 105.875,
+      "timestamp": "2026-12-27T11:58:50.124218+08:00",
+      "source": "383280187b11de5e75c84ee39e015dbbc8fdebe1d1109f20530b013499af88b8",
+      "object": "76246d9929bc7a49daa08154a073b34baad31035a4e15360cdffe098a2ffa7fa",
+      "log": "4ad757947a1f5d3e0808fc8b0109796133bb662a35c9cebaf3f85eb2748d7b88"
+    },
+    {
+      "module": "FirstMinimum",
+      "cmd": [
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "-o",
+        "FirstMinimum.olean",
+        "FirstMinimum.lean"
+      ],
+      "seconds": 35.453,
+      "timestamp": "2026-12-27T12:00:22.376054+08:00",
+      "source": "13cf3344ccec9d6f38a5fd703425a36c23569c9ce91b4da893ec9774ae8f004c",
+      "object": "ee754e19f1b13816a3b074980a443ddd656a91275067f7b1350a46f4c9ff1f62",
+      "log": "579e34be34460e45d2224de9749bedacc83cf2759cd40fe2de3b6ccee0bc6fba"
+    },
+    {
+      "module": "NormLift",
+      "cmd": [
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "-o",
+        "NormLift.olean",
+        "NormLift.lean"
+      ],
+      "seconds": 48.797,
+      "timestamp": "2026-12-27T12:05:04.337350+08:00",
+      "source": "7030c4d2ed3b9f4e8a4926ea5f98ecc2e1e657af6de8b135998d0a2f208b3f44",
+      "object": "b433e4d62e979b537a8bb6b16940978f57ffbb8aa62c66137c2af6f5d85fd613",
+      "log": "dcfd3351fe89b3c402eb8a90c4f3a4af9214495810d5704d8c8f74b82b4a913d"
+    },
+    {
+      "module": "SobolevSpace",
+      "cmd": [
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "-o",
+        "SobolevSpace.olean",
+        "SobolevSpace.lean"
+      ],
+      "seconds": 26.64,
+      "timestamp": "2026-12-27T12:17:49.668297+08:00",
+      "source": "6905090026d4250b8854ab63f8bc7dcfc6e052c1ea1a9f1bfc508181db4bccf6",
+      "object": "6a35e556bf12f153f1ddbff0e69718e05deda22e8287deed9fd41da8f1888f2d",
+      "log": "b374e43cbff5427eee9a9b74618c7e93339d688f2f42795d3265715fdcedd0e5"
+    },
+    {
+      "module": "Orbit",
+      "cmd": [
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "-o",
+        "Orbit.olean",
+        "Orbit.lean"
+      ],
+      "seconds": 15.578,
+      "timestamp": "2026-12-27T12:17:23.008504+08:00",
+      "source": "6e5cd559e470f9568e0a623803c6c222a6569334d1b7acacbd1eeeef8ffde756",
+      "object": "ba58cb887702701845a5897f856291fdf5004425d17d6ca1cc6314f0151f7f82",
+      "log": "6dc9b733765c812055afb443c991839c4d945cfb95515ebf3cedb2e332f5283b"
+    },
+    {
+      "module": "SmoothVectors",
+      "cmd": [
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "-o",
+        "SmoothVectors.olean",
+        "SmoothVectors.lean"
+      ],
+      "seconds": 91.579,
+      "timestamp": "2026-12-27T12:19:33.642637+08:00",
+      "source": "193d5b700826676d63db71e3c134869172c19412abe3de5ce4aefb08a37278de",
+      "object": "1e1f8e5a93fd1af778f81a457738658d1d517a01d631d8d29200c70704fd9cf7",
+      "log": "b03ee8ea9fd90d42e2c82a96e020d92f56acd8caa837d2abf8453c3556b1bdd2"
+    },
+    {
+      "module": "LocalRegularity",
+      "cmd": [
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "-o",
+        "LocalRegularity.olean",
+        "LocalRegularity.lean"
+      ],
+      "seconds": 19.485,
+      "timestamp": "2026-12-27T12:23:13.146891+08:00",
+      "source": "bef5a8573fdbf6b4b27a51de05664efc9d87e7421ac102af0da515b350f64654",
+      "object": "1e8ed446af7e3d895448008667d2be70c0dbdb832934cad76f06aaab75e53b7a",
+      "log": "f78f792e47bc0197d3ec951f9ccb8ceac048e78546dad747e717cfc9f0ef80e1"
+    },
+    {
+      "module": "ShiftTest",
+      "cmd": [
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "-o",
+        "ShiftTest.olean",
+        "ShiftTest.lean"
+      ],
+      "seconds": 14.5,
+      "timestamp": "2026-12-27T12:26:32.727748+08:00",
+      "source": "3113da9b29ebf03b574258c42152c42abfdec9fc6ca10e2283c5b1dc8aed8c34",
+      "object": "8eb32e60a05bbee84adfa6e94756dcbf6cb1e41387fc857532e6906fbb47a51d",
+      "log": "e0c1b2ed0b973cc2cae91656f2fd961b2eed963e060263df3e54e3901e71f75b"
+    },
+    {
+      "module": "Tone",
+      "cmd": [
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "-o",
+        "Tone.olean",
+        "Tone.lean"
+      ],
+      "seconds": 9.25,
+      "timestamp": "2026-12-27T12:27:44.830716+08:00",
+      "source": "9154a709434d220f4b7ac5cff2cb821cc358d54688b068a088801fa48a359b3e",
+      "object": "ba7868169ca6414e6ffef36cd70f42d44a376881dd35b486152be2b5556e936c",
+      "log": "4cafe7cd11adcbb42c6dc3d9da641d331a0aadccef18a9deb43f2bb8ed922935"
+    },
+    {
+      "module": "ToneBounds",
+      "cmd": [
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "-o",
+        "ToneBounds.olean",
+        "ToneBounds.lean"
+      ],
+      "seconds": 14.531,
+      "timestamp": "2026-12-27T12:28:36.620739+08:00",
+      "source": "aec3776c07c6d1039aaec0dd6731af362c471e706fd5cf91af7eeea2cb1c87b5",
+      "object": "3970c068daef72da5d0382f9f583de291770e39df3105f06c93e4c052b22ce16",
+      "log": "8bc262cc3e8f591c548a0a604aa13bf11b6a9d0179ef25bff3eb61fd485dca78"
+    },
+    {
+      "module": "ExtraPeak",
+      "cmd": [
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "-o",
+        "ExtraPeak.olean",
+        "ExtraPeak.lean"
+      ],
+      "seconds": 14.89,
+      "timestamp": "2026-12-27T12:25:02.060506+08:00",
+      "source": "a4ed6c7ab662d5ac1b99a352d91dfdd62ef842bfd24723208f43563a88dc44ba",
+      "object": "3c617bf71da74ad3c4a4cd2a6ebc61a511ddc4226f9485e20593efc5e4bb59b8",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "module": "ExtraInversion",
+      "cmd": [
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "-o",
+        "ExtraInversion.olean",
+        "ExtraInversion.lean"
+      ],
+      "seconds": 11.938,
+      "timestamp": "2026-12-27T12:25:14.004667+08:00",
+      "source": "38265bed8846c0ecb0f637cffa92494767a4be5fc915c7acce39b9771a3fcf22",
+      "object": "07901a5322cbd7c1bfcfa65336404482a72ba78222b33c893078ced5e2ae88e2",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "module": "ExtraDeriv",
+      "cmd": [
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "-o",
+        "ExtraDeriv.olean",
+        "ExtraDeriv.lean"
+      ],
+      "seconds": 31.921,
+      "timestamp": "2026-12-27T12:27:35.573306+08:00",
+      "source": "2c5ae88729125f43634a9d175156ab699d361dc6f1df98a7f62af928d24473f8",
+      "object": "475f069eb5e4e96482e8d132ba8cf52b782bb3555b8b9e5b5a309a39b83a5f09",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "module": "Spectrum",
+      "cmd": [
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "-o",
+        "Spectrum.olean",
+        "Spectrum.lean"
+      ],
+      "seconds": 12.141,
+      "timestamp": "2026-12-27T12:31:12.772394+08:00",
+      "source": "f600e32365f4b67a048ad990151567d3bcf7658a151596e0a23527dae0647c43",
+      "object": "010079256295e583e9ddf99ce977f053c2fc6558239a7515198bf1357730380d",
+      "log": "164d5ef58c4db9b7b537c1365b04534348a6c39161d168ee1b63b813a688b4e4"
+    },
+    {
+      "module": "Inverse",
+      "cmd": [
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "-o",
+        "Inverse.olean",
+        "Inverse.lean"
+      ],
+      "seconds": 16.531,
+      "timestamp": "2026-12-27T12:32:34.497215+08:00",
+      "source": "c4dd432f7a6189e3f2a9b8bec4b9e5c5b7896a2e23af6185b510a0a3c5028377",
+      "object": "855f300865e6ceab4afd058586972aaeca2643b85da45315883c5a90bbd67782",
+      "log": "561f09f40555995658b97360fa4862c44d82fdb5cd7a3c1132a2732988294d1c"
+    },
+    {
+      "module": "Interior",
+      "cmd": [
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "-o",
+        "Interior.olean",
+        "Interior.lean"
+      ],
+      "seconds": 16.484,
+      "timestamp": "2026-12-27T12:34:04.785229+08:00",
+      "source": "8364f487308dad4985c7b88f6d7035dbd6ae840a95dcdffe0b8b3ba4888302fd",
+      "object": "8683c8d6e9e27180f6f4ee6237628af8d9cdd571d15119f84733a1653c8b105b",
+      "log": "87baa5e470dfe533efb08fb1212b91d5703979217b7bdc204ff3d3532eb914ce"
+    },
+    {
+      "module": "Edge",
+      "cmd": [
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "-o",
+        "Edge.olean",
+        "Edge.lean"
+      ],
+      "seconds": 14.672,
+      "timestamp": "2026-12-27T12:34:19.480825+08:00",
+      "source": "6c775e15cd93fe7d8206e57091ed859cbebfad9565358a3a88b0fc0fa815f801",
+      "object": "dd545e6a5719257ad7b9f1229610cffe4fdf07e0f8a4beacc7919e1d6689b715",
+      "log": "91948b1b44c4419bd34562126599d171ab5e55a00291e8478571b8abb19c5471"
+    },
+    {
+      "module": "Mirror",
+      "cmd": [
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "-o",
+        "Mirror.olean",
+        "Mirror.lean"
+      ],
+      "seconds": 10.703,
+      "timestamp": "2026-12-27T12:38:25.496366+08:00",
+      "source": "aab71a13354a22e29910a1f0cbc1d337a9d4cefec59f3e6441f508561e6b6e4a",
+      "object": "6ade71469ffabcdddd5d3eb2d2a3a227c18d7c49a3161577b67d2ccc0f00305c",
+      "log": "9e62d085af4d7ce11fb3d61410e6bbb1fb31f0962cc295686840154d87d7aaeb"
+    },
+    {
+      "module": "EvenTest",
+      "cmd": [
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "-o",
+        "EvenTest.olean",
+        "EvenTest.lean"
+      ],
+      "seconds": 10.235,
+      "timestamp": "2026-12-27T12:38:59.595976+08:00",
+      "source": "016e38a14d43343b1e5744ec2150946d0378f4c03a5322542aba056911f48ca3",
+      "object": "3fc21049b15076ed7427e1819f26ffea1088ed4bbf1758884f224b0693334094",
+      "log": "1f5a35d8a0961ad2dd9acc11993af81bad4e8e5b998e6ef0a128c7b0cb504a20"
+    },
+    {
+      "module": "FlatGreen",
+      "cmd": [
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "-o",
+        "FlatGreen.olean",
+        "FlatGreen.lean"
+      ],
+      "seconds": 9.375,
+      "timestamp": "2026-12-27T12:40:55.847421+08:00",
+      "source": "e83a02461f5ad741cda9642b884acf640e174410f72cc4f5cdcadac1c35528bc",
+      "object": "528c7331ba434630f7d2049d8d524ffa4b7e2813e27d3e889f7ef4463d77b8d0",
+      "log": "fd48a45dc0bc90431b624aabe50fab115b209f37b5eba0e0c442f026fdc7ec4d"
+    },
+    {
+      "module": "Reflection",
+      "cmd": [
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "-o",
+        "Reflection.olean",
+        "Reflection.lean"
+      ],
+      "seconds": 12.703,
+      "timestamp": "2026-12-27T12:41:44.478778+08:00",
+      "source": "8b0975617bf8e7e748ac5ef9df4788d1a5415d7d93cd803cb5bfe2e373e3b533",
+      "object": "8ae5bdc3f4bb84e83c64fee58084c5df78210562f17c28470598084cfe5a6ec7",
+      "log": "fe356f567ac485119a2acae7a690737daca4b4d5adabb116219c24a804059a6d"
+    },
+    {
+      "module": "FlatBoundary",
+      "cmd": [
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "-o",
+        "FlatBoundary.olean",
+        "FlatBoundary.lean"
+      ],
+      "seconds": 22.078,
+      "timestamp": "2026-12-27T12:42:34.418444+08:00",
+      "source": "04dbb6fad702b3efbe2ff2620eaa1b7163d3bd4eb3c0eb6cd689ee36823a0bd3",
+      "object": "44b5c438aada57b2b8e08a5d3d1b9ef0bcee8a9f4d1da1a3906335c679197313",
+      "log": "0550cdaa6a0ee8e7554d3fb22feaa83b9abd18143421ad318a1d0f8b404ec7bb"
+    },
+    {
+      "module": "RegularInterface",
+      "cmd": [
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "-o",
+        "RegularInterface.olean",
+        "RegularInterface.lean"
+      ],
+      "seconds": 8.094,
+      "timestamp": "2026-12-27T12:45:50.180176+08:00",
+      "source": "99abb4c6693795406e97c724b0e3a2cc6efe247362207fd921efced62d93d226",
+      "object": "f38f4b11d12dbc719486a69e02ad47169f95b23e0269e9bef9153d0500da6c09",
+      "log": "d53409195cc6dac4d92e4325469c9aa8001d8f1f9b72e31913d934a6389b8b3e"
+    },
+    {
+      "module": "NormTesting",
+      "cmd": [
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "-o",
+        "NormTesting.olean",
+        "NormTesting.lean"
+      ],
+      "seconds": 9.235,
+      "timestamp": "2026-12-27T12:48:37.600827+08:00",
+      "source": "5951321ddbda1969cd8463d0c45ef9ca61dc0bd4f29d3e3fd97ac131bba4f42d",
+      "object": "a65da56e34871cf8a5d5dc417ef975c94cdd6928dcf16e24c966ab62244f279f",
+      "log": "ff66d1da1d72e6edc2f7c5b43d493006b856d455017404cbc45f0dda617e69ac"
+    },
+    {
+      "module": "Families",
+      "cmd": [
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "-o",
+        "Families.olean",
+        "Families.lean"
+      ],
+      "seconds": 10.219,
+      "timestamp": "2026-12-27T12:50:50.753803+08:00",
+      "source": "12e109785bda6641eb4c2f2d03e9904179a1e8ca577ce7097771409369029a00",
+      "object": "1f54bcbb69b4e985fc92c1c8857d0a829c2955dcd4e797f97f7593fba6fe74c5",
+      "log": "980488f5e5933fbf72de525b7d626046a3056c8ecadbac9e8b060600968d48b1"
+    },
+    {
+      "module": "UniformFamily",
+      "cmd": [
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "-o",
+        "UniformFamily.olean",
+        "UniformFamily.lean"
+      ],
+      "seconds": 10.172,
+      "timestamp": "2026-12-27T12:51:40.545776+08:00",
+      "source": "34affb029e97a3225212802ccb3ad7ab5b96bb343934023c7904c2d2ae4031a3",
+      "object": "e7993380c17dc487f5c0f9245f8f8700d0b6a214530b9b34cd21e7b0bd4e8e8b",
+      "log": "529385ede35e21a381fc7bce91d622f8bfad07aec9503bc938897420a60fdccb"
+    },
+    {
+      "module": "Multiplier",
+      "cmd": [
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "-o",
+        "Multiplier.olean",
+        "Multiplier.lean"
+      ],
+      "seconds": 9.984,
+      "timestamp": "2026-12-27T12:52:32.281167+08:00",
+      "source": "fbcc20f25781f3470fc5c1ab7f8c1021e7f263ee949f648aa32f54390e82ac2a",
+      "object": "79f89758797fed5a1d613858ac21618b6a113af28c201a6056fc3f854abd9fa0",
+      "log": "5250ccff60be451845661cd3afde9be09f3f99b22b409153c8cebc97bce60f72"
+    },
+    {
+      "module": "Cuts",
+      "cmd": [
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "-o",
+        "Cuts.olean",
+        "Cuts.lean"
+      ],
+      "seconds": 9.625,
+      "timestamp": "2026-12-27T12:52:41.923512+08:00",
+      "source": "7659f69e0d987726d90d14a719ae91b2fb8577ce52eec8aa8eb167db3adef5bc",
+      "object": "3ebdec89a24ac21736e952a3ecdd1a8d9b763cd3c87f66adbf88850dedbe1e15",
+      "log": "1e7e163a53d88722f9efa67064d43ff5b42014b331800c188fe38c1a6f0d6fae"
+    },
+    {
+      "module": "LiftDeriv",
+      "cmd": [
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "-o",
+        "LiftDeriv.olean",
+        "LiftDeriv.lean"
+      ],
+      "seconds": 13.297,
+      "timestamp": "2026-12-27T12:53:39.346694+08:00",
+      "source": "fbbbf905de81d5160b89226d87f391b427be4c399cc2ddf7e9f5754c9f317e6e",
+      "object": "aa2898498178c92ff8c1042c66de05fd99a7a940fa60c06e4cb8808380d2387c",
+      "log": "f2e29866d96f9b234892a533d1be2c3f46cf354cb0dfaf20216b384668b094f7"
+    },
+    {
+      "module": "LiftValues",
+      "cmd": [
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "-o",
+        "LiftValues.olean",
+        "LiftValues.lean"
+      ],
+      "seconds": 12.609,
+      "timestamp": "2026-12-27T12:54:50.819119+08:00",
+      "source": "aea1d03dfbfc02f0bdeee525bb701ee1a8106748c4ecb9d9c9216e50091edff7",
+      "object": "8b5e0030a9f9886c978e6b827e1e35424a18a337ba15eafb4c7b481d8092c873",
+      "log": "07b5d2112a7ed39ef8bc85b605eaeaa4d611376971e3469b5e03c0bd41d3a4e8"
+    },
+    {
+      "module": "Motion",
+      "cmd": [
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "-o",
+        "Motion.olean",
+        "Motion.lean"
+      ],
+      "seconds": 12.063,
+      "timestamp": "2026-12-27T12:55:02.903997+08:00",
+      "source": "bedd84f3389cc7ff634c50b2ee9493691bf982722acbe5e18e15056272b33faf",
+      "object": "85e1e3215cc5e6ccc0512dc410b0eb7d966b77537d0ae4fdfadcfbff8db8daab",
+      "log": "a1102fad3a756634081d90255291cba25b2580090c16bb1ae9c163bfb0f65097"
+    },
+    {
+      "module": "Bootstrap",
+      "cmd": [
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "-o",
+        "Bootstrap.olean",
+        "Bootstrap.lean"
+      ],
+      "seconds": 16.172,
+      "timestamp": "2026-12-27T12:56:38.425693+08:00",
+      "source": "5e5e474ab7f74417eeb140aa9a5e8ef35a7f0bfa2eabd44fb746a12d2decb9d5",
+      "object": "90e25ac7fa78b8af7627dc848fc7f0d6764319b66083e560375257c2e97dcd0e",
+      "log": "cb6ea8e51ae609a4759f5d2c9ceaa8b730fd7541ad1be2d74c936176010c2e43"
+    },
+    {
+      "module": "Deform",
+      "cmd": [
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "-o",
+        "Deform.olean",
+        "Deform.lean"
+      ],
+      "seconds": 10.812,
+      "timestamp": "2026-12-27T12:57:34.740800+08:00",
+      "source": "f5c3d0ac8e5e7a0b83f1ce0ec3287f3865fa9eff49c6c54969e158509018b9ef",
+      "object": "e5765707c762e054cf1f483395b242a41aad59a649a46a16e6a22a12b66ea493",
+      "log": "306a34b6cf0b573f1dcadf4028aaea7147bf7c52b1c9ebcc2f503eaa60af5ffd"
+    },
+    {
+      "module": "Change",
+      "cmd": [
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "-o",
+        "Change.olean",
+        "Change.lean"
+      ],
+      "seconds": 11.734,
+      "timestamp": "2026-12-27T12:58:55.858845+08:00",
+      "source": "30c14e3e4035ad0453b27998e405d1e59e8e0487419313611372f1123497ce3c",
+      "object": "060e50e08fe9594a99e61da911ecc4409c97c508ad5ed9c2cbdcf5a747d8d0b4",
+      "log": "a54761b56fe773814111d2a2ab09f4c2c3b62210076a28c904d976aaa33aa3dc"
+    },
+    {
+      "module": "ProjectionSolve",
+      "cmd": [
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "-o",
+        "ProjectionSolve.olean",
+        "ProjectionSolve.lean"
+      ],
+      "seconds": 9.828,
+      "timestamp": "2026-12-27T13:00:41.615297+08:00",
+      "source": "ded820603bd3abe7444504a0de5af55fb65645281066ed684d233b01e7738d9a",
+      "object": "f69d960b17aa62767f1436e1f43b62903642cba79005ac9d6004d0a5d93694d2",
+      "log": "df6bedd0e60d0a57112a5f1f1898d09b5513214a7a1fde489ecc8320faf5d7ee"
+    },
+    {
+      "module": "BlockMatrix",
+      "cmd": [
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "-o",
+        "BlockMatrix.olean",
+        "BlockMatrix.lean"
+      ],
+      "seconds": 17.093,
+      "timestamp": "2026-12-27T13:01:30.244423+08:00",
+      "source": "66fad0ec481492a39778456f9dc5fc56a8589417b6ad1416f7ab53ba014576aa",
+      "object": "3601896c1332fdfb1f5a539a1e45747793a37ea9bb9d41fda4ba6f5386fa848f",
+      "log": "d91d0058d8d0748b8b4512439d8649eb1a77d13f38bd0edf74b3b7d08d43854d"
+    },
+    {
+      "module": "FlowBlocks",
+      "cmd": [
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "-o",
+        "FlowBlocks.olean",
+        "FlowBlocks.lean"
+      ],
+      "seconds": 49.047,
+      "timestamp": "2026-12-27T13:03:28.864520+08:00",
+      "source": "c5635d70021959c351641ea1630f1d2714e5c02aef294432287d34ffd39a4b96",
+      "object": "faaf0342550f5bfd91e438dd39edb831f9b3196ac477fbb776e3544892254188",
+      "log": "2022dc30f0da593fe2bde62c52de082c8d5993659e0ddcc6a576a68e7fbfb94e"
+    },
+    {
+      "module": "InteriorTest",
+      "cmd": [
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "-o",
+        "InteriorTest.olean",
+        "InteriorTest.lean"
+      ],
+      "seconds": 22.797,
+      "timestamp": "2026-12-27T13:03:55.655594+08:00",
+      "source": "64841183ad5acfe0fde224eab80cb082cd9889da83e0a8fb00c016ffb4b7c90c",
+      "object": "d1df00e181aaf5aa27084ea4ce5bd38fd0ca291e71764b42d6510051edbab05b",
+      "log": "519fa2fdf20dbabb84ab787c402404a854ac8119e5c3ca03ac27c8e66fef9c91"
+    },
+    {
+      "module": "InnerValues",
+      "cmd": [
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "-o",
+        "InnerValues.olean",
+        "InnerValues.lean"
+      ],
+      "seconds": 22.422,
+      "timestamp": "2026-12-27T13:05:57.223676+08:00",
+      "source": "562071e51354153f2a6eb8b65e76555f2fe657209c60d12a139d3d5d31c30e92",
+      "object": "7406b62d1d52d53343e91959d8093ea7a1514bf69c10a7fc59d1f72e6a852d41",
+      "log": "e12f7a7e7c3169a4e7609209f75db4641651ecf90401d0d3778a740434acd186"
+    },
+    {
+      "module": "ClassicalChain",
+      "cmd": [
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "-o",
+        "ClassicalChain.olean",
+        "ClassicalChain.lean"
+      ],
+      "seconds": 26.453,
+      "timestamp": "2026-12-27T13:06:23.694508+08:00",
+      "source": "156a088702164a912612bed64030a9b004fcd4695a507ef5d243fad580ffc51e",
+      "object": "f54970a39242acc0597b64703dac5bfae683de64d86cdfa10b4274d03202cad1",
+      "log": "7c9a82bebec219bafd8c349ecf25b349fcf65d7cf09791380de31d7b0ff66cd8"
+    },
+    {
+      "module": "MovedJets",
+      "cmd": [
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "-o",
+        "MovedJets.olean",
+        "MovedJets.lean"
+      ],
+      "seconds": 24.547,
+      "timestamp": "2026-12-27T13:07:44.466733+08:00",
+      "source": "d77ef0f16daa1a3f75d3fb78aaf242e39aa50e12925fc1d21052bdb45afa55bc",
+      "object": "4b74f0fcf9a383b17649f44566da2c0d45f7f9e3775e364b2f555b8e69a7fddb",
+      "log": "96996530b6ec1f0935fe5acd47a4b46afa468261e9e4830870e36500fe9de428"
+    },
+    {
+      "module": "ShiftTransport",
+      "cmd": [
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "-o",
+        "ShiftTransport.olean",
+        "ShiftTransport.lean"
+      ],
+      "seconds": 17.828,
+      "timestamp": "2026-12-27T13:08:02.309911+08:00",
+      "source": "0840322e0e208d346b7eff45f1cca248d808303ce82044173a8ed656a9b115a4",
+      "object": "8d2ba8fce9750fd8bef5645335d8bfc9210852e4a4b147aaf23e451c14027850",
+      "log": "eb96780cca9428e1027c7a1fd6faa8488d61a10f9a273c6d83bbbb571fbf34e3"
+    },
+    {
+      "module": "StrongFlow",
+      "cmd": [
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "-o",
+        "StrongFlow.olean",
+        "StrongFlow.lean"
+      ],
+      "seconds": 24.406,
+      "timestamp": "2026-12-27T13:09:19.450541+08:00",
+      "source": "4fdcf5427c0199124491922d88d9de4af5a04d66be19639c517862a1bf472b7b",
+      "object": "bd87cd8c0d1fdf6218d7d2146ca52fc39fd0a5d65138a57469d1cdb73564bd80",
+      "log": "cea30c37270dcad9d2dcbd190c419e9143d1bcb2c8e04b74490257bb0b97400d"
+    },
+    {
+      "module": "LocalMotion",
+      "cmd": [
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "-o",
+        "LocalMotion.olean",
+        "LocalMotion.lean"
+      ],
+      "seconds": 30.453,
+      "timestamp": "2026-12-27T13:09:49.924808+08:00",
+      "source": "b7d426c1be431cbd31ff4f05a1b59405f916f901680b86ff7358139f2216057f",
+      "object": "fbccea27802c8abcc132e419b7f273149913511f64704064b7f6cb78096c05ea",
+      "log": "a908410055399f1b64c6692c7b2cf62da3db027dc3d687a429245244f0f3a4ba"
+    },
+    {
+      "module": "NormalSolve",
+      "cmd": [
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "-o",
+        "NormalSolve.olean",
+        "NormalSolve.lean"
+      ],
+      "seconds": 17.421,
+      "timestamp": "2026-12-27T13:10:48.323358+08:00",
+      "source": "ae965420d5d38d345ba5d0ec0578ba93dd66cd968a57e82a2163f380302ef3e9",
+      "object": "058384a6760ff616b368c089baeb51fd4b5160d3d5a8d2be9bc999118f4c4b1a",
+      "log": "a97ee1339d8d7ca62262246afc0369aeac0d53183fcccadd555fe6d1254b8c4b"
+    },
+    {
+      "module": "InteriorPDE",
+      "cmd": [
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "-o",
+        "InteriorPDE.olean",
+        "InteriorPDE.lean"
+      ],
+      "seconds": 16.64,
+      "timestamp": "2026-12-27T13:11:04.993514+08:00",
+      "source": "e24b9c8423b00b85239b654b57b05d792ff213a16668b9629c8cd06a979f97b2",
+      "object": "822cdbe5c1758baac9cf757e94416f927c9fc2fdcfa24bf765f047027beccffb",
+      "log": "f990a07c8bf9d283b4033cd9281bc3b1211060c1d53a125c7e8f2c045de6b6f8"
+    },
+    {
+      "module": "SlideRows",
+      "cmd": [
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "-o",
+        "SlideRows.olean",
+        "SlideRows.lean"
+      ],
+      "seconds": 18.0,
+      "timestamp": "2026-12-27T13:11:27.470203+08:00",
+      "source": "1c5d3ce1976dbfe2f8facbb9698af1bb59397bb558b397ad212f5841fafb75c7",
+      "object": "5eaa086803f244be12bcbac1540b3745bcad4810879481ff8999a53d39e8fc35",
+      "log": "c180bec55e1f1bc3dc512eebbe2d1f9a3d740fd4be404abe1bc794600cb4888a"
+    },
+    {
+      "module": "AllDerivatives",
+      "cmd": [
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "-o",
+        "AllDerivatives.olean",
+        "AllDerivatives.lean"
+      ],
+      "seconds": 25.766,
+      "timestamp": "2026-12-27T13:12:29.304156+08:00",
+      "source": "9340f8f19618be729b4b87d84e90bb54fbccff9829549f42f12502e561c096ad",
+      "object": "f2597a2bd4c99ec88e2fe6fb1aaaf71daf2362bc2852552877a909e3d919a17f",
+      "log": "02f22bd8ff8139fae7ac2b7a1efc2e94e2505b51b5320639cad502ac3e4a3681"
+    },
+    {
+      "module": "SmallMoves",
+      "cmd": [
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "-o",
+        "SmallMoves.olean",
+        "SmallMoves.lean"
+      ],
+      "seconds": 19.969,
+      "timestamp": "2026-12-27T13:16:22.758404+08:00",
+      "source": "7a028207f92c5874bdb9f7364387387f6a7afd2c1b2c3424258ff9f95e3027f8",
+      "object": "cbe3c1614a659c1da16ff03e8545b6bbe2e7891750c7263d9a2a6fc22004f0eb",
+      "log": "c07c1162a72c6787bffee0f026bd664f2ca38669267cdaacd6621e31bfef16f9"
+    },
+    {
+      "module": "MotionInverse",
+      "cmd": [
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "-o",
+        "MotionInverse.olean",
+        "MotionInverse.lean"
+      ],
+      "seconds": 16.953,
+      "timestamp": "2026-12-27T13:17:01.982462+08:00",
+      "source": "4db071b4b58b79634c207d9e607462f8ab45853e7fc046ee75748941a8eab81e",
+      "object": "7990946c2c0e1f71fb73e2d67637f6a2f487309077f88e54005952bed8a1eba9",
+      "log": "f875cc9c20a266bf59774ed9b140b1ee2ce922e30bf6b4db206820ad47a37644"
+    },
+    {
+      "module": "MakeFlow",
+      "cmd": [
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "-o",
+        "MakeFlow.olean",
+        "MakeFlow.lean"
+      ],
+      "seconds": 19.375,
+      "timestamp": "2026-12-27T13:18:39.703118+08:00",
+      "source": "77ae62141ec14c04b04c24c77f3e9d7e4dd13b6c5ed73a4534959ea19e175e99",
+      "object": "727b636daf3f4938da7e2a185f39a98e058937ac482d3471f1c27828b758141a",
+      "log": "20057e4e6a009cfcc203888cbd730d5621826d391cac20266f53c6cd6f34790e"
+    },
+    {
+      "module": "HenrotCoordinates",
+      "cmd": [
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "-o",
+        "HenrotCoordinates.olean",
+        "HenrotCoordinates.lean"
+      ],
+      "seconds": 51.86,
+      "timestamp": "2026-12-27T13:23:49.275469+08:00",
+      "source": "ed883b8f367e50f653824ed699c54cdba05dc5b8d8e77f31b9fc21908cfa56bf",
+      "object": "7a3fbd96ba5dbde4d33e8ffdc79abdaaffec1e411e2e3e71c9de348cd6ff0fe0",
+      "log": "dae6f1951c43b72b9521044fb6be289c148a3bcb20702db7bab4259ca7cad9c0"
+    },
+    {
+      "module": "HenrotExtension",
+      "cmd": [
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "-o",
+        "HenrotExtension.olean",
+        "HenrotExtension.lean"
+      ],
+      "seconds": 119.609,
+      "timestamp": "2026-12-27T13:20:39.314629+08:00",
+      "source": "25fe5beedd14e0d9b7db71629cf508b9a9ab4247d97cec3d80bee310b8f6f3d2",
+      "object": "83e1e04ae44fe316e4e3422d80b3f0af84380dc8d9d5b23adab2f4235e2bff2b",
+      "log": "b6a7ff5771a0c1f69d817abbce205e5fcb6102375f22f6c604afec4977da2ee9"
+    },
+    {
+      "module": "Euclidean",
+      "cmd": [
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "-o",
+        "Euclidean.olean",
+        "Euclidean.lean"
+      ],
+      "seconds": 34.625,
+      "timestamp": "2026-12-27T13:24:23.928314+08:00",
+      "source": "98128036851bd4edd8f20f94832cd0da4580a31df10b037fe04b25d7ff4e72eb",
+      "object": "c38c59858412493a5c7d67b1da99e4cb8f8fe56d0fa404f6c4c9e9d48fe2e7c7",
+      "log": "3ce67eab81f938377640d201df9d86159ee3ad9c7871160271e817c2e4883bf3"
+    },
+    {
+      "module": "Nondegenerate",
+      "cmd": [
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "-o",
+        "Nondegenerate.olean",
+        "Nondegenerate.lean"
+      ],
+      "seconds": 49.828,
+      "timestamp": "2026-12-27T13:25:20.953853+08:00",
+      "source": "ac4c6fa31bfefb4eb82b1ad186101c76581cc16915503659c2071ecd9b083ad8",
+      "object": "65f3dfbffd836a759020f5b9e8d8fe6670e3b3ac2dc5bcd35a675c71e0e71d3c",
+      "log": "69a47a4627f474b67d07db169fdca86cbd67155409206130dcb3cb6bd086a329"
+    },
+    {
+      "module": "Complete",
+      "cmd": [
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "-o",
+        "Complete.olean",
+        "Complete.lean"
+      ],
+      "seconds": 30.688,
+      "timestamp": "2026-12-27T13:26:20.601725+08:00",
+      "source": "33c5f018bfc5770b8871b386cf852baa7f4e46025c91dae343fcb554e31eb645",
+      "object": "4bcfbaaa6071b29bf87c6c911d9dfd63e95960bd7eb47b599da3e82ae17a2246",
+      "log": "0681244b470ee203aa888f64d5f15f5ff391efec4bdda258eac63bea65c48100"
+    },
+    {
+      "module": "Audit",
+      "cmd": [
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "-o",
+        "Audit.olean",
+        "Audit.lean"
+      ],
+      "seconds": 28.579,
+      "timestamp": "2026-12-27T13:29:06.901384+08:00",
+      "source": "31c654edecda528049cc108829b30b63c24f65a39f0a2fa62f39f33a71b6649b",
+      "object": "1229255d5b9b61a4e1fa9be2cbe0c2531655c311d188222049dbf9ae0c77842f",
+      "log": "38806cc4815927b55b357b2267740ce41657a4b1eeef860494ef8f57c627c035"
+    }
+  ]
+}

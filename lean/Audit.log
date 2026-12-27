@@ -1,0 +1,41 @@
+def Henrot.IsDomain : {n : ℕ} → Set (Henrot.Point n) → Prop :=
+fun {n} Ω => Ω.Nonempty ∧ IsOpen Ω ∧ Bornology.IsBounded Ω ∧ Convex ℝ Ω
+def Henrot.test : {n : ℕ} → Set (Henrot.Point n) → (Henrot.Point n → ℝ) → Prop :=
+fun {n} Ω φ => ContDiff ℝ (↑⊤) φ ∧ HasCompactSupport φ ∧ tsupport φ ⊆ Ω
+def Henrot.IsH1 : {n : ℕ} → Set (Henrot.Point n) → (Henrot.Point n → ℝ) → (Henrot.Point n → Henrot.Point n) → Prop :=
+fun {n} Ω f g =>
+  MeasureTheory.MemLp f 2 (MeasureTheory.volume.restrict Ω) ∧
+    (∀ (i : Fin n), MeasureTheory.MemLp (fun x => g x i) 2 (MeasureTheory.volume.restrict Ω)) ∧
+      ∀ (φ : Henrot.Point n → ℝ),
+        Henrot.test Ω φ →
+          ∀ (i : Fin n),
+            ∫ (x : Henrot.Point n) in Ω, f x * (fderiv ℝ φ x) (Pi.single i 1) =
+              -∫ (x : Henrot.Point n) in Ω, g x i * φ x
+def Henrot.mass : {n : ℕ} → Set (Henrot.Point n) → (Henrot.Point n → ℝ) → ℝ :=
+fun {n} Ω f => ∫ (x : Henrot.Point n) in Ω, f x ^ 2
+def Henrot.energy : {n : ℕ} → Set (Henrot.Point n) → (Henrot.Point n → Henrot.Point n) → ℝ :=
+fun {n} Ω g => ∫ (x : Henrot.Point n) in Ω, ∑ i, g x i ^ 2
+def Henrot.admissibleBounds : {n : ℕ} → Set (Henrot.Point n) → ℕ → Set ℝ :=
+fun {n} Ω k =>
+  {c |
+    0 ≤ c ∧
+      ∃ f g,
+        (∀ (w : Henrot.Parameters k), Henrot.IsH1 Ω (f w) (g w)) ∧
+          (∀ (w : Henrot.Parameters k), w ≠ 0 → 0 < Henrot.mass Ω (f w)) ∧
+            ∀ (w : Henrot.Parameters k), Henrot.energy Ω (g w) ≤ c * Henrot.mass Ω (f w)}
+def Henrot.neumann : {n : ℕ} → Set (Henrot.Point n) → ℕ → ℝ :=
+fun {n} Ω k => sInf (Henrot.admissibleBounds Ω k)
+Henrot.checked {n k : ℕ} {Ω : Set (Fin n → ℝ)} (hn : 0 < n) (hne : Ω.Nonempty) (ho : IsOpen Ω)
+  (hb : Bornology.IsBounded Ω) (hc : Convex ℝ Ω) (hk : 0 < k) :
+  Module.finrank ℝ (Henrot.Parameters k) = k + 1 ∧
+    (Henrot.admissibleBounds Ω k).Nonempty ∧
+      Henrot.neumann Ω 0 = 0 ∧
+        0 < Henrot.neumann Ω 1 ∧
+          Monotone (Henrot.neumann Ω) ∧
+            Henrot.neumann Ω k ≤ ↑k ^ 2 * Henrot.neumann Ω 1 ∧ Henrot.neumann Ω k / Henrot.neumann Ω 1 ≤ ↑k ^ 2
+'Henrot.parameter_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Henrot.separates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Henrot.zero_mode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Henrot.neumann_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Henrot.monotone_neumann' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Henrot.checked' depends on axioms: [propext, Classical.choice, Quot.sound]

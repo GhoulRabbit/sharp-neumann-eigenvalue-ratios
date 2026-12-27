@@ -1,0 +1,2 @@
+'Henrot.Wave.transform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Henrot.Wave.rapid' depends on axioms: [propext, Classical.choice, Quot.sound]

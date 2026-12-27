@@ -1,0 +1,5 @@
+'Henrot.henrot_of_remaining_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Henrot.Patch.chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Henrot.interval_patch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Henrot.boundary_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Henrot.henrot_one' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,2 @@
+'Henrot.Slide.Norming.deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Henrot.Slide.Norming.cont' depends on axioms: [propext, Classical.choice, Quot.sound]
