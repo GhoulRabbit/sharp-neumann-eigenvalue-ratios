@@ -30,10 +30,10 @@ theorem extend_le (a : C(↥K,ℝ)) (y : Point n) : ‖extendZero a y‖ ≤ ‖
 theorem extend_mem (a : C(↥K,ℝ)) (u : Scalar U) :
     MemLp (fun y => extendZero a y * u y) 2 (volume.restrict U) := by
   have hm : Measurable (extendZero a) :=
-    (MeasurableEmbedding.subtype_coe ((isCompact_iff_compactSpace.mpr
+    (MeasurableEmbedding.subtypeVal ((isCompact_iff_compactSpace.mpr
       (inferInstance : CompactSpace ↥K)).measurableSet)).measurable_extend
         a.continuous.measurable measurable_const
-  apply ((Lp.memLp u).const_mul ‖a‖).mono (hm.aestronglyMeasurable.mul (Lp.memLp u).1)
+  apply ((Lp.memLp u).const_mul ‖a‖).mono (hm.aestronglyMeasurable.mul (Lp.memLp u).aestronglyMeasurable)
   refine Eventually.of_forall fun y => ?_
   change ‖extendZero a y * u y‖ ≤ ‖‖a‖ * u y‖
   rw [norm_mul,norm_mul,Real.norm_of_nonneg (norm_nonneg a)]
@@ -54,7 +54,7 @@ def bilinear (K U : Set (Point n)) [CompactSpace ↥K] :
         Lp.coeFn_add (raw a u) (raw b u)] with y h₁ h₂ h₃ h₄
       simp only [h₄,Pi.add_apply,h₁,h₂,h₃]
       by_cases hy : y ∈ K
-      · simp only [extend_eq _ hy,ContinuousMap.add_apply,add_mul]
+      · simp only [extend_eq _ hy,add_apply,add_mul]
       · simp only [extend_off _ hy,zero_mul,zero_add])
     (fun c a u => by
       apply Lp.ext
@@ -62,7 +62,7 @@ def bilinear (K U : Set (Point n)) [CompactSpace ↥K] :
         with y h₁ h₂ h₃
       simp only [h₃,Pi.smul_apply,h₁,h₂,smul_eq_mul]
       by_cases hy : y ∈ K
-      · simp only [extend_eq _ hy,ContinuousMap.smul_apply,smul_eq_mul,mul_assoc]
+      · simp only [extend_eq _ hy,smul_apply,smul_eq_mul,mul_assoc]
       · simp only [extend_off _ hy,zero_mul,mul_zero])
     (fun a u v => by
       apply Lp.ext

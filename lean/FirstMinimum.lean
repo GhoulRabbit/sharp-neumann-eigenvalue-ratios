@@ -13,7 +13,7 @@ variable {n : ℕ} {Ω : Set (Point n)} {u v : Point n → ℝ}
 
 theorem IsH1.integrable (hu : IsH1 Ω u g) (ho : IsDomain Ω) :
     Integrable u (volume.restrict Ω) := by
-  letI : IsFiniteMeasure (volume.restrict Ω) :=
+  let : IsFiniteMeasure (volume.restrict Ω) :=
     ⟨by rw [Measure.restrict_apply_univ]; exact ho.2.2.1.measure_lt_top⟩
   exact hu.1.integrable (by norm_num)
 
@@ -65,7 +65,7 @@ theorem IsH1.mass_expand (hu : IsH1 Ω u g) (hv : IsH1 Ω v q) (t : ℝ) :
   have he (x : Point n) : (u x+t*v x)^2 = u x^2 + 2*t*(u x*v x)+t^2*v x^2 := by ring
   unfold mass
   simp_rw [he]
-  rw [integral_add (Integrable.add'' hu.square (hi.const_mul _)) (hv.square.const_mul _),
+  rw [integral_add (Integrable.fun_add hu.square (hi.const_mul _)) (hv.square.const_mul _),
     integral_add hu.square (hi.const_mul _),integral_const_mul,integral_const_mul]
 
 theorem IsH1.energy_expand (hu : IsH1 Ω u g) (hv : IsH1 Ω v q) (t : ℝ) :
@@ -73,14 +73,14 @@ theorem IsH1.energy_expand (hu : IsH1 Ω u g) (hv : IsH1 Ω v q) (t : ℝ) :
       energy Ω g + 2*t*(∫ x in Ω, ∑ i, g x i*q x i) + t^2*energy Ω q := by
   have hi (i : Fin n) : Integrable (fun x => g x i*q x i) (volume.restrict Ω) :=
     (hu.2.1 i).integrable_mul (hv.2.1 i)
-  have h₁ := integrable_finset_sum Finset.univ fun i _ => (hu.2.1 i).integrable_sq
-  have h₂ := integrable_finset_sum Finset.univ fun i _ => hi i
-  have h₃ := integrable_finset_sum Finset.univ fun i _ => (hv.2.1 i).integrable_sq
+  have h₁ := integrable_finsetSum Finset.univ fun i _ => (hu.2.1 i).integrable_sq
+  have h₂ := integrable_finsetSum Finset.univ fun i _ => hi i
+  have h₃ := integrable_finsetSum Finset.univ fun i _ => (hv.2.1 i).integrable_sq
   have he (x : Point n) (i : Fin n) : (g x i+t*q x i)^2 =
       (g x i)^2 + 2*t*(g x i*q x i)+t^2*(q x i)^2 := by ring
   unfold energy
   simp only [he,Finset.sum_add_distrib,←Finset.mul_sum]
-  rw [integral_add (h₁.add'' (h₂.const_mul _)) (h₃.const_mul _),
+  rw [integral_add (h₁.fun_add (h₂.const_mul _)) (h₃.const_mul _),
     integral_add h₁ (h₂.const_mul _),integral_const_mul,integral_const_mul]
 
 theorem first_variation {A B : ℝ} (h : ∀ t : ℝ, 0 ≤ 2*t*A+t^2*B) : A = 0 := by
@@ -161,7 +161,7 @@ theorem positive : 0 < energy Ω (gradient u) := by
     rw [fderivWithin_of_isOpen ho.2.1 hx]
     apply ContinuousLinearMap.ext
     intro y
-    simp only [grad_decomp,h₁,zero_mul,Finset.sum_const_zero,ContinuousLinearMap.zero_apply]
+    simp only [grad_decomp,h₁,zero_mul,Finset.sum_const_zero,zero_apply]
   obtain ⟨p,hp⟩ := ho.1
   have hm : mass Ω u = ∫ x in Ω, u p * u x := by
     apply integral_congr_ae

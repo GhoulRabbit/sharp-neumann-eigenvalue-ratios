@@ -46,11 +46,11 @@ theorem row (hf : ContDiffOn ℝ ∞ f U) (hz : Seen W U O (fun t => f ∘ P.T t
   congr 1
   rw [Finset.sum_eq_single i]
   · unfold g
-    rw [P.tangential_coeff hs hi hv hy,if_pos rfl,one_mul]
+    rw [P.tangential_coeff hs hi hv hy,ite_eq_left rfl,one_mul]
   · intro k hk hki
     unfold g
     rw [P.tangential_coeff hs (Finset.mem_erase.mp hk).1 hv hy,
-      if_neg (Ne.symm hki),zero_mul]
+      ite_eq_right (Ne.symm hki),zero_mul]
   · exact fun h => (h (Finset.mem_erase.mpr ⟨hi,Finset.mem_univ _⟩)).elim
 
 theorem hessian (hf : ContDiffOn ℝ ∞ f U)

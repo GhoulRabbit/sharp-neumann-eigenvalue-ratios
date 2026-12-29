@@ -16,7 +16,7 @@ def weight (ho : IsDomain U) (a : Point n → Point n → ℝ) (t : Point n) :
 theorem weight_coe (ho : IsDomain U) (ha : Joint V (closure U) a)
     {t : Point n} (ht : t ∈ V) (u : Scalar U) :
     ⇑(weight ho a t u) =ᵐ[volume.restrict U] fun y => a t y * u y := by
-  letI : CompactSpace ↥(closure U) := isCompact_iff_compactSpace.mp ho.2.2.1.isCompact_closure
+  let : CompactSpace ↥(closure U) := isCompact_iff_compactSpace.mp ho.2.2.1.isCompact_closure
   filter_upwards [mult_coe (pack (closure U) a t) u,ae_restrict_mem ho.2.1.measurableSet]
     with y hh hy
   unfold weight
@@ -24,7 +24,7 @@ theorem weight_coe (ho : IsDomain U) (ha : Joint V (closure U) a)
 
 theorem weight_smooth (ho : IsDomain U) (hv : IsOpen V) (ha : Joint V (closure U) a)
     {t : Point n} (ht : t ∈ V) : ContDiffAt ℝ ∞ (weight ho a) t := by
-  letI : CompactSpace ↥(closure U) := isCompact_iff_compactSpace.mp ho.2.2.1.isCompact_closure
+  let : CompactSpace ↥(closure U) := isCompact_iff_compactSpace.mp ho.2.2.1.isCompact_closure
   exact (mult (closure U) U).contDiff.contDiffAt.comp t (ha.pack_smooth hv ht)
 
 theorem Models.mul (ho : IsDomain U) (ha : Joint V (closure U) a)

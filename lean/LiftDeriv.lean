@@ -29,7 +29,7 @@ theorem cut_model (b : Rounded U) (m : ℕ) (hj : Joint V U f)
   rw [h₁,h₂,h₄,mul_one]
   by_cases h : y ∈ K b m
   · rw [indicator_of_mem h,extend_eq _ h,(hj.mono (K_sub b m)).pack_eq ht,h₃]
-  rw [indicator_of_not_mem h,extend_off _ h]
+  rw [indicator_of_notMem h,extend_off _ h]
 
 variable (b : Rounded U) (hv : IsOpen V) (hj : Joint V U f)
     (hz : Models V z f) (hd : ∀ i, Models V (v i) (time i f))

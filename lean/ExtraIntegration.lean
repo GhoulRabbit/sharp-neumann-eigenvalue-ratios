@@ -3,6 +3,8 @@ Copyright (c) 2024 Sébastien Gouëzel. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Sébastien Gouëzel
 -/
+-- Modified for this project from Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts (mathlib v4.19.0).
+-- The local copy has been adapted for Lean v4.37.1. See LICENSE.
 import ExtraLine
 import Mathlib.MeasureTheory.Integral.IntegralEqImproper
 
@@ -64,11 +66,11 @@ lemma integral_bilinear_hasLineDerivAt_right_eq_neg_left_of_integrable_aux1 [Sig
     filter_upwards [hf'g.prod_right_ae, hfg'.prod_right_ae, hfg.prod_right_ae]
       with x hf'gx hfg'x hfgx
     apply integral_bilinear_hasDerivAt_right_eq_neg_left_of_integrable ?_ ?_ hfg'x hf'gx hfgx
-    · intro t
-      convert (hf (x, t)).scomp_of_eq t ((hasDerivAt_id t).add (hasDerivAt_const t (-t))) (by simp)
+    · intro t _
+      convert! (hf (x, t)).scomp_of_eq t ((hasDerivAt_id t).add (hasDerivAt_const t (-t))) (by simp)
         <;> simp
-    · intro t
-      convert (hg (x, t)).scomp_of_eq t ((hasDerivAt_id t).add (hasDerivAt_const t (-t))) (by simp)
+    · intro t _
+      convert! (hg (x, t)).scomp_of_eq t ((hasDerivAt_id t).add (hasDerivAt_const t (-t))) (by simp)
         <;> simp
   _ = - ∫ x, B (f' x) (g x) ∂(μ.prod volume) := by rw [integral_neg, integral_prod _ hf'g]
 
@@ -141,14 +143,14 @@ theorem integral_bilinear_hasLineDerivAt_right_eq_neg_left_of_integrable
     have : f = (f ∘ L.symm) ∘ (L : E →ₗ[ℝ] (E' × ℝ)) := by ext y; simp
     specialize hf (L.symm x)
     rw [this] at hf
-    convert hf.of_comp using 1
+    convert! hf.of_comp using 1
     · simp
     · simp [← hL]
   · intro x
     have : g = (g ∘ L.symm) ∘ (L : E →ₗ[ℝ] (E' × ℝ)) := by ext y; simp
     specialize hg (L.symm x)
     rw [this] at hg
-    convert hg.of_comp using 1
+    convert! hg.of_comp using 1
     · simp
     · simp [← hL]
 

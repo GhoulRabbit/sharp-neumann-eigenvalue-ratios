@@ -19,10 +19,9 @@ theorem moments (ho : IsDomain Ω) (d : Series Ω u) (h : test Ω φ) (j k : ℕ
     VectorFourier.fourierIntegral_continuous (L := innerₗ (Space n))
       Real.continuous_fourierChar continuous_inner (signal_int ho d h j)
   apply ((integrable_one_add_norm (μ := volume) hN).const_mul C).mono'
-    (((continuous_norm.pow _).mul hc.norm).aestronglyMeasurable)
+    (((continuous_norm.fun_pow _).fun_mul hc.norm).aestronglyMeasurable)
   apply Eventually.of_forall
   intro w
-  dsimp only
   rw [Real.norm_eq_abs,abs_of_nonneg (by positivity),Real.rpow_neg (by positivity),
     Real.rpow_natCast,←div_eq_mul_inv,le_div_iff₀ (by positivity)]
   have he := hC w
@@ -50,7 +49,7 @@ theorem inverse_smooth (ho : IsDomain Ω) (d : Series Ω u) (h : test Ω φ) (j 
   have he : inverse (signal Ω (u j) φ) =
       Complex.reCLM ∘ (𝓕 (𝓕 (signal Ω (u j) φ))) ∘ (fun x => -(chart n).symm x) := by
     funext x
-    rw [inverse,Real.fourierIntegralInv_eq_fourierIntegral_neg]
+    rw [inverse,Real.fourierInv_eq_fourier_neg]
     rfl
   rw [he]
   exact Complex.reCLM.contDiff.comp (hs.comp (chart n).symm.contDiff.neg)
@@ -70,14 +69,14 @@ theorem test_pair {f g : Space n → ℂ} (hf : Integrable f) (hf' : Integrable 
     exact hh
   have hi : Integrable (𝓕⁻ g) := by
     rw [show 𝓕⁻ g = (𝓕 g) ∘ Neg.neg from funext fun x =>
-      Real.fourierIntegralInv_eq_fourierIntegral_neg g x]
+      Real.fourierInv_eq_fourier_neg g x]
     exact ((Measure.measurePreserving_neg volume).integrable_comp hg'.1).mpr hg'
   have h₂ : (∫ x, 𝓕 f x * 𝓕⁻ g x) = ∫ x, f x * 𝓕 (𝓕⁻ g) x := by
     have hh := VectorFourier.integral_fourierIntegral_smul_eq_flip
       (L := innerₗ (Space n)) Real.continuous_fourierChar continuous_inner hf hi
     rw [flip_innerₗ] at hh
     exact hh
-  rw [h₁,h₂,Real.fourierIntegralInv_comm,hc.fourier_inversion hg hg']
+  rw [h₁,h₂,Real.fourierInv_comm,hc.fourier_inversion hg hg']
 
 end Henrot.Wave
 #print axioms Henrot.Wave.moments

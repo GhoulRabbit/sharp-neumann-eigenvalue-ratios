@@ -36,7 +36,8 @@ theorem product_int {f : ℝ → ℝ} (hf : Continuous f) (x y : ℝ) :
 theorem tail_cont : Continuous (tail r b) := by
   have h := intervalIntegral.continuous_primitive (d.product_int continuous_id) b
   simp only [id_eq] at h
-  simpa only [tail, ← intervalIntegral.integral_symm] using h.neg
+  change Continuous (fun x => ∫ s in x..b, s * r s)
+  simpa only [← intervalIntegral.integral_symm] using! h.fun_neg
 
 include e
 theorem centered : (∫ x in a..b, x * r x) = 0 :=
@@ -185,7 +186,7 @@ theorem bulk_cut (e : Eigen Ω u c) (hs : ContDiff ℝ ∞ u) (d : GradientLaw P
   intro x
   by_cases h : 0 < height u c x
   · exact indicator_of_mem h _
-  · rw [indicator_of_not_mem (show x ∉ {x | 0 < height u c x} from h)]
+  · rw [indicator_of_notMem (show x ∉ {x | 0 < height u c x} from h)]
     have he : height u c x = 0 := le_antisymm (le_of_not_gt h) (sqrt_nonneg _)
     simp [he]
 
@@ -234,11 +235,11 @@ theorem distance_weight {G : Set ℝ} (hg : IsOpen G) (hf : volume G < ⊤)
     intro t
     by_cases ht : t ∈ G
     · rw [indicator_of_mem ht]; exact mask_le _ _
-    rw [indicator_of_not_mem ht]
+    rw [indicator_of_notMem ht]
     unfold w
     rw [infDist_zero_of_mem (show t ∈ Gᶜ from ht),mask_zero]
   have hi : Integrable (G.indicator (fun _ => (1:ℝ))) :=
-    (integrable_indicator_iff hg.measurableSet).mpr (integrableOn_const.mpr (Or.inr hf))
+    (integrable_indicator_iff hg.measurableSet).mpr (integrableOn_const hf.ne)
   have hj : Integrable w := hi.mono' hc.aestronglyMeasurable (Eventually.of_forall fun t => by
     rw [Real.norm_eq_abs,abs_of_nonneg (hn t)]; exact h t)
   rw [intervalIntegral.abs_integral_eq_abs_integral_uIoc,abs_of_nonneg (integral_nonneg hn)]
@@ -263,7 +264,7 @@ theorem test_pull (ho : IsDomain Ω) (hf : ContDiff ℝ ∞ f) (hφ : test Ω φ
       exact hc⟩
   have ht := hs.comp (hf.of_le (by simp))
   have he : (∫ x in Ω, F (f x) * D h i φ x) = -(∫ x in Ω, D h i (F ∘ f) x * φ x) :=
-    interior_ibp (ht.differentiable le_rfl) (ht.continuous_fderiv le_rfl) hφ (axis h i)
+    interior_ibp (ht.differentiable one_ne_zero) (ht.continuous_fderiv one_ne_zero) hφ (axis h i)
   have hm (x : Point n) : D h i (F ∘ f) x * φ x =
       mask j (infDist (f x) Gᶜ) * (D h i f x * φ x) := by
     rw [D,((hd (f x)).comp_hasFDerivAt x
@@ -296,7 +297,8 @@ theorem pull_open (ho : IsDomain Ω) (hf : ContDiff ℝ ∞ f) (hφ : test Ω φ
     exact lt_irrefl _ hfin
   have he : f ⁻¹' G = {x | 0 < infDist (f x) Gᶜ} := by
     ext x
-    rw [mem_preimage,mem_setOf,←hg.isClosed_compl.not_mem_iff_infDist_pos ht]
+    change f x ∈ G ↔ 0 < infDist (f x) Gᶜ
+    rw [←hg.isClosed_compl.notMem_iff_infDist_pos ht]
     simp
   rw [he]
   apply le_of_tendsto (switched (int_compact ho ((D_cont h i hf).mul hφ.1.continuous))
@@ -446,7 +448,7 @@ theorem bulk_exists (b : Rounded Ω) (e : Eigen Ω u c) (hu : ContDiff ℝ ∞ u
   let μ := volume.restrict Ω
   let ν := (μ.restrict S).map u
   have hs : MeasurableSet S := (isOpen_ne_fun hu.continuous continuous_const).measurableSet
-  letI : IsFiniteMeasure μ :=
+  let : IsFiniteMeasure μ :=
     ⟨by rw [show μ = volume.restrict Ω from rfl,Measure.restrict_apply_univ]
         exact e.domain.2.2.1.measure_lt_top⟩
   have hac : ν ≪ volume := image_ac b e hu
@@ -556,7 +558,7 @@ theorem trial_pos (hk : 0 < k) (w : Parameters k) (hw : w ≠ 0) :
       e.domain.2.2.1.measure_lt_top.ne) (sq_pos_of_ne_zero h1)
   obtain ⟨i,hi⟩ : ∃ i, w.2 i ≠ 0 := by
     by_contra hh
-    push_neg at hh
+    push Not at hh
     exact he (funext hh)
   have hsum : 0 < ∑ j, w.2 j ^ 2 :=
     Finset.sum_pos' (fun _ _ => sq_nonneg _) ⟨i,Finset.mem_univ _,sq_pos_of_ne_zero hi⟩
@@ -602,8 +604,8 @@ theorem henrot_eigen (b : Rounded Ω) (e : Eigen Ω u c) (hu : ContDiff ℝ ∞ 
   let T := trial_from_eigen b e hu hk
   exact upper_from_trial (mul_nonneg (sq_nonneg _) e.pos.le)
     T.value (fun w => gradient (T.value w))
-    (fun w => restriction_H1 e.domain.2.2.1 ((T.smooth w).differentiable le_rfl)
-      ((T.smooth w).continuous_fderiv le_rfl)) T.positive T.bound
+    (fun w => restriction_H1 e.domain.2.2.1 ((T.smooth w).differentiable one_ne_zero)
+      ((T.smooth w).continuous_fderiv one_ne_zero)) T.positive T.bound
 
 def SmoothFirst (n : ℕ) : Prop :=
   ∀ U : Set (Point n), Rounded U → 0 < n →

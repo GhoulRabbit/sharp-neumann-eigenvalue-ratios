@@ -1,6 +1,6 @@
 # Sharp Neumann eigenvalue ratios in every dimension
 
-Lean 4.19 verifies the Euclidean upper bound of Theorem 1.1 in the [second edition](https://github.com/GhoulRabbit/sharp-neumann-eigenvalue-ratios/tree/v2.0). The theorem applies in every positive dimension, for every nonempty bounded open convex set Ω in ℝⁿ and every positive integer k. The values are the Neumann variational eigenvalues, with multiplicities and the zero mode at index zero.
+Lean 4.37.1 verifies the Euclidean upper bound of Theorem 1.1 in [version 3.0](../paper.pdf), also stated in the [second edition](https://github.com/GhoulRabbit/sharp-neumann-eigenvalue-ratios/tree/v2.0). The theorem applies in every positive dimension, for every nonempty bounded open convex set Ω in ℝⁿ and every positive integer k. The values are the Neumann variational eigenvalues, with multiplicities and the zero mode at index zero.
 
 ## Verified result
 
@@ -15,7 +15,7 @@ The final declaration Henrot.checked in [Audit.lean](Audit.lean) displays all hy
     0 < neumann Ω 1
     Monotone (neumann Ω).
 
-Henrot.separates also verifies injectivity after passage to almost-everywhere classes. [Audit.log](Audit.log) shows the definitions, the inferred theorem signature and the axiom report. No boundary regularity, spectral comparison, smooth minimizer or eigenfunction is among the hypotheses.
+Henrot.separates also verifies injectivity after passage to almost-everywhere classes. [Audit.log (Lean 4.19.0)](https://github.com/GhoulRabbit/sharp-neumann-eigenvalue-ratios/blob/b1477a088227ad802d1f5543287a1d7a6bffa74f/lean/Audit.log) shows the definitions, the inferred theorem signature and the axiom report. No boundary regularity, spectral comparison, smooth minimizer or eigenfunction is among the hypotheses.
 
 The proof takes the Courant–Fischer formula on H¹ as the definition. Identifying those values with a separately constructed self-adjoint Laplacian spectrum is outside this development. The equality classification in Theorem 1.1, the weighted manifold and RCD results, pointwise surface-integral comparison, stability and rigidity in the article are also outside its scope.
 
@@ -55,16 +55,26 @@ The base space is Fin n → ℝ with product Lebesgue measure. All Euclidean qua
 18. [HenrotCoordinates.lean](HenrotCoordinates.lean) constructs the local motions by replacing one transverse coordinate with F and translating the others with a cutoff. [SmallMoves.lean](SmallMoves.lean), [MotionInverse.lean](MotionInverse.lean) and [MakeFlow.lean](MakeFlow.lean) give globally invertible smooth maps with smooth parameter-dependent inverses. [HenrotExtension.lean](HenrotExtension.lean) proves extension from all orders of square integrability by estimates on interior rays and a telescoping series of inward Taylor approximations. [Euclidean.lean](Euclidean.lean) combines these results for arbitrary positive dimension.
 19. [Nondegenerate.lean](Nondegenerate.lean) and [Complete.lean](Complete.lean) transfer a trial family between two deep inner domains by controlling the mass lost under two contractions at a common scale. A vanishing first variational value on Ω would force an arbitrarily small first value on one fixed smooth inner domain. The same transfer supplies a trial family on Ω for every k. [Audit.lean](Audit.lean) checks the indexing directly.
 
-## Offline verification
+## Sources adapted from mathlib
 
-Use Python 3.11 or newer and the existing Lean 4.19.0 toolchain and mathlib 4.19.0 build. Set the environment variable LEAN151_LEAN to the Lean executable and LEAN151_MATHLIB to the mathlib source root containing its build and package dependencies. Run
+Five local modules adapt mathlib 4.19.0 under the [Apache License 2.0](LICENSE). The original copyright notices and authors are retained. [ExtraLine](ExtraLine.lean) and [ExtraIntegration](ExtraIntegration.lean) come from `Analysis.Calculus.LineDeriv.Basic` and `Analysis.Calculus.LineDeriv.IntegrationByParts`. [ExtraPeak](ExtraPeak.lean) comes from `MeasureTheory.Integral.PeakFunction`, [ExtraInversion](ExtraInversion.lean) from `Analysis.Fourier.Inversion`, and [ExtraDeriv](ExtraDeriv.lean) contains excerpts from `Analysis.Fourier.FourierTransformDeriv`. The [original extraction recipe](https://github.com/GhoulRabbit/sharp-neumann-eigenvalue-ratios/blob/b1477a088227ad802d1f5543287a1d7a6bffa74f/lean/build.py) applies to the earlier snapshot. The current files adapt imports and proofs for Lean 4.37.1.
 
-    python -B build.py
+In `Henrot.IsH1` the function and each weak derivative lie in `MemLp` at exponent 2 for the restricted volume measure. Both library versions require almost everywhere strong measurability and integrability of the square. The test functions, the dimension of the trial space and the indexing from zero are unchanged.
 
-The recorded check covered 63 modules and 337 printed declarations. The build uses one Lean worker, checks every local module with warnings treated as errors, verifies the reported dependencies of each printed theorem, and records source, object and log hashes. The allowed logical dependencies are propext, Classical.choice and Quot.sound. To recheck a local build including its object files and dependency order, run
+## Lean 4.37.1
 
-    python -B build.py --verify-existing
+63 source files compiled with 0 warnings. The [record](verification-4.37.1.json) gives the source hashes, build order, warning counts and dependency revisions. The [toolchain](lean-toolchain) and [Lake configuration](lakefile.toml) fix Lean and [mathlib](https://github.com/leanprover-community/mathlib4/tree/58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf).
 
-Five files reproduce mathlib 4.19.0 source with local imports where required. ExtraLine and ExtraIntegration come from Mathlib.Analysis.Calculus.LineDeriv.Basic and IntegrationByParts. ExtraPeak and ExtraInversion come from Mathlib.MeasureTheory.Integral.PeakFunction and Mathlib.Analysis.Fourier.Inversion. ExtraDeriv extracts the declarations through the smoothness theorem from Mathlib.Analysis.Fourier.FourierTransformDeriv. The exact source ranges are fixed in build.py. The build compares these sources to the installed version before compilation. The upstream copyright and license notices are preserved. The verifier uses the existing mathlib cache in read-only mode and does not download packages.
+All 337 axiom sets agree with the Lean 4.19.0 record.
 
-The source manuscript used for this comparison has SHA-256 5e7bbc8540996536e58663296bcf217985230ac0936f2148b60772538a5e0030.
+The direct build used the default warning policy. The logs were checked separately for warnings. The earlier scripts and verification records refer to Lean 4.19.0. The current run used direct compilation and separate axiom checks.
+
+From this directory, with Elan, Git and Python 3.11 or later installed, run
+
+```sh
+lake update
+lake exe cache get
+python verify-4.37.1.py
+```
+
+The [rebuild script](verify-4.37.1.py) checks the pinned revisions and source hashes, compiles the files in a fresh directory and compares the axiom reports by name. Use `python verify-4.37.1.py --inputs-only` for a source and configuration check without compilation. For the original commands and evidence, check out the [Lean 4.19.0 snapshot](https://github.com/GhoulRabbit/sharp-neumann-eigenvalue-ratios/tree/b1477a088227ad802d1f5543287a1d7a6bffa74f).

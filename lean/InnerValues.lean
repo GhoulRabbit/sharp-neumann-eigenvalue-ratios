@@ -52,11 +52,11 @@ theorem smooth_scalar {u : ℕ → Point n → ℝ} (d : Wave.Series U u) (j : �
     filter_upwards [(core_open b m).mem_nhds hm] with z hz
     have hu := core_sub b m hz
     unfold f
-    rw [dif_pos hu]
+    rw [dite_eq_left hu]
     exact he _ m ⟨(covered b hu).choose_spec,hz⟩
   · filter_upwards [ae_all_iff.mpr hl,ae_restrict_mem b.domain.2.1.measurableSet] with y he' hy
     unfold f
-    rw [dif_pos hy]
+    rw [dite_eq_left hy]
     exact he' _ (covered b hy).choose_spec
 
 variable {f w : Point n → ℝ}
@@ -75,7 +75,7 @@ theorem equivalence_interior (hf : ContDiffOn ℝ ∞ f U)
     have hφ : test U φ := b.wall_test m
     have hi := cont_memL2 b.domain.2.2.1 (truncated b.domain.2.1 hf hφ).continuous
     have hj : MemLp (fun y => w y * φ y) 2 (volume.restrict U) := by
-      apply hw.mono (hw.1.mul hφ.1.continuous.aestronglyMeasurable)
+      apply hw.mono (hw.aestronglyMeasurable.mul hφ.1.continuous.aestronglyMeasurable)
       refine Eventually.of_forall fun y => ?_
       rw [Pi.mul_apply,norm_mul,Real.norm_eq_abs (φ y)]
       exact mul_le_of_le_one_right (norm_nonneg _) (smoothGate.absolute m _)

@@ -26,7 +26,7 @@ def orbits : Submodule ℝ (ℕ → E) where
 instance completeOrbits : CompleteSpace (orbits S) := by
   have h : IsClosed (orbits S : Set (ℕ → E)) := by
     change IsClosed {z : ℕ → E | ∀ j, normal S (z (j+1)) = z j}
-    rw [setOf_forall]
+    rw [Set.ofPred_forall]
     exact isClosed_iInter fun _ =>
       isClosed_eq ((normal S).continuous.comp (continuous_apply _)) (continuous_apply _)
   exact h.completeSpace_coe
@@ -54,17 +54,17 @@ theorem advance (hs : ‖S‖ ≤ 1) (x : E) {ε : ℝ} (hε : 0 < ε) :
     ∃ y, dist (normal S x) (normal S (normal S y)) < ε := by
   let M := LinearMap.range (normal S).toLinearMap
   let V := M.topologicalClosure
-  letI : CompleteSpace V := M.isClosed_topologicalClosure.completeSpace_coe
-  let p : E := V.orthogonalProjection x
+  let : CompleteSpace V := M.isClosed_topologicalClosure.completeSpace_coe
+  let p : E := V.orthogonalProjectionOnto x
   have hv : normal S (x-p) ∈ V := M.le_topologicalClosure ⟨x-p,rfl⟩
   have hh : ⟪normal S (x-p),x-p⟫_ℝ = 0 :=
-    Submodule.sub_orthogonalProjection_mem_orthogonal (K := V) x _ hv
+    Submodule.sub_starProjection_mem_orthogonal (K := V) x _ hv
   rw [normal,comp_apply,adjoint_inner_left,real_inner_self_eq_norm_sq] at hh
   have hz := norm_eq_zero.mp (sq_eq_zero_iff.mp hh)
   have he : normal S x = normal S p := by
     apply sub_eq_zero.mp
     rw [←map_sub,normal,comp_apply,hz,map_zero]
-  have hp : p ∈ closure (M : Set E) := (V.orthogonalProjection x).property
+  have hp : p ∈ closure (M : Set E) := (V.orthogonalProjectionOnto x).property
   obtain ⟨z,⟨y,rfl⟩,h⟩ := Metric.mem_closure_iff.mp hp ε hε
   refine ⟨y,?_⟩
   rw [he]
@@ -191,13 +191,13 @@ theorem orbit_max (hs : ‖S‖ ≤ 1) (hn : ∃ u, S u ≠ 0)
     (K : ℕ → Set F) (hc : ∀ j, IsCompact (K j))
     (hh : ∀ q : orbits S, ∃ j, S (q.val 0) ∈ K j) :
     ∃ u : E, ‖u‖ = 1 ∧ ‖S u‖ = ‖S‖ ∧ normal S u = ‖S‖^2 • u := by
-  letI hu : (uniformity (orbits S)).IsCountablyGenerated := by
+  let hu : (uniformity (orbits S)).IsCountablyGenerated := by
     change (Filter.comap (fun t : orbits S × orbits S => (t.1.val,t.2.val))
       (uniformity (ℕ → E))).IsCountablyGenerated
     infer_instance
   let D := fun j => {q : orbits S | S (q.val 0) ∈ K j}
   have hd (j) : IsClosed (D j) := (hc j).isClosed.preimage
-    (S.continuous.comp ((continuous_apply 0).comp continuous_subtype_val))
+    (S.continuous.comp ((continuous_apply 0).comp continuous_subtypeVal))
   have he : ⋃ j, D j = univ := by
     apply eq_univ_of_forall
     intro q

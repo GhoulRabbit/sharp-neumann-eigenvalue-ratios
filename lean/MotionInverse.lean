@@ -17,9 +17,9 @@ theorem inverse_smooth {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     ⟨hi,hs⟩).toContinuousLinearEquivOfContinuous (fderiv ℝ f x).continuous
   have hd : HasFDerivAt f (e : E →L[ℝ] E) x :=
     (h.differentiableAt (by simp)).hasFDerivAt
-  have hn : 1 ≤ (∞ : WithTop ℕ∞) := by simp
-  let H := h.toPartialHomeomorph f hd hn
-  have ht : f x ∈ H.target := h.image_mem_toPartialHomeomorph_target hd hn
+  have hn : (∞ : WithTop ℕ∞) ≠ 0 := by simp
+  let H := h.toOpenPartialHomeomorph f hd hn
+  have ht : f x ∈ H.target := h.image_mem_toOpenPartialHomeomorph_target hd hn
   have hl : H.symm (f x) = x := h.localInverse_apply_image hd hn
   have hc : ContinuousAt H.symm (f x) := H.symm.continuousAt ht
   rw [ContinuousAt,hl] at hc

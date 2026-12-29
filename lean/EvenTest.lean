@@ -31,7 +31,7 @@ theorem lap_E (h : ContDiff ℝ ∞ φ) : lap 1 (P.E φ) = P.E (lap 1 φ) := by
   have ha := differentiableAt_const (𝕜 := ℝ) (x := y) (P.sign k)
   rw [P.D_E k h]
   change D 1 k (fun z => D 1 k φ z + P.sign k * (D 1 k φ ∘ P.R) z) y = _
-  rw [D_add 1 k (hd.differentiable (by simp) y) (ha.mul hc),D_mul 1 k ha hc,
+  rw [D_add 1 k (hd.differentiable (by simp) y) (ha.fun_mul hc),D_mul 1 k ha hc,
     D_const,P.D_R k hd]
   by_cases hk : k = P.i <;> simp [sign,hk]
 
@@ -68,13 +68,13 @@ theorem E_linear (hw : W ⊆ ball x P.r) (h : test W φ) (k : Fin n) :
     rw [Real.norm_eq_abs,←dist_eq_norm] at hm
     rw [P.D_s,P.D_E k h.1]
     by_cases hk : k = P.i
-    · simp only [if_pos hk,sign,neg_one_mul,←sub_eq_add_neg]
+    · simp only [ite_eq_left hk,sign,neg_one_mul,←sub_eq_add_neg]
       rw [s,abs_mul,abs_mul]
       calc
         _ ≤ |P.a| * (B * (2*|y P.i-x P.i|)) :=
           mul_le_mul_of_nonneg_left (hm.trans (mul_le_mul_of_nonneg_left (P.R_jump y) hb)) (abs_nonneg _)
         _ = _ := by ring
-    · rw [if_neg hk,zero_mul,abs_zero]
+    · rw [ite_eq_right hk,zero_mul,abs_zero]
       positivity
   · have hz : D 1 k (P.E φ) y = 0 := by
       by_contra hn

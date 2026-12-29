@@ -51,7 +51,7 @@ theorem shift_derivatives {f : Point n → ℝ} {g : Point n → Point n}
   have hgrad (x : Point n) (i : Fin n) : gradient φ x i = D 1 i φ x := by
     rw [D,axis,one_smul];rfl
   simp only [hgrad,lap,Finset.mul_sum]
-  rw [integral_finset_sum _ (fun i _ => hi i),integral_finset_sum _ (fun i _ => hj i),
+  rw [integral_finsetSum _ (fun i _ => hi i),integral_finsetSum _ (fun i _ => hj i),
     ←Finset.sum_neg_distrib]
   apply Finset.sum_congr rfl
   intro i _

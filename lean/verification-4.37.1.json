@@ -1,0 +1,2289 @@
+{
+  "auditImports": [
+    "Audit.lean"
+  ],
+  "axiomChanges": {},
+  "axioms": {
+    "Henrot.B_strictMono": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.BulkLaw.fibers": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.BulkLaw.gradient_law": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.BulkLaw.trial": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Eigen.centered": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Euclid.D_UW": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Euclid.D_comm": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Euclid.D_radial": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Euclid.D_tangent": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Euclid.Y_extends": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Euclid.allowance_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Euclid.allowance_upper": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Euclid.bank_eq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Euclid.bank_smooth": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Euclid.bank_wall": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Euclid.blend_formula": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Euclid.blend_out": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Euclid.bochner": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Euclid.correction_vanish": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Euclid.cross_lower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Euclid.distribution_zero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Euclid.div_Y": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Euclid.div_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Euclid.div_jet": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Euclid.div_piece": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Euclid.exterior": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Euclid.image_ac": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Euclid.integrate_slab": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Euclid.jump_layer": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Euclid.lap_D_eigen": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Euclid.level": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Euclid.mix_test": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Euclid.normal_nonpos": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Euclid.normal_variation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Euclid.null_derivative": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Euclid.paired_formula": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Euclid.piece_smooth": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Euclid.pointwise": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Euclid.pull_open": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Euclid.radial_budget": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Euclid.side_ext": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Euclid.slab_point": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Euclid.test_identity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Euclid.trace_weak": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Euclid.z_height": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Exhaustion.deep": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Exhaustion.first_eventual": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Exhaustion.mass_fraction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Exhaustion.mass_limit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Extend.Average.point": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Extend.Collar.accurate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Extend.Collar.controlled": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Extend.Collar.mask_tame": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Extend.Collar.masked_smooth": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Extend.Collar.schedule": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Extend.Collar.segment": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Extend.Collar.segment_zero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Extend.Collar.term_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Extend.Collar.term_smooth": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Extend.Step.diff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Extend.Tame.diff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Extend.Tame.mul": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Extend.Tube.preserve": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Extend.Tube.smooth": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Extend.Tube.transformed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Extend.Tube.translate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Extend.chart_inverse": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Extend.chart_regular": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Extend.collar_exists": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Extend.coordinates": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Extend.delta_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Extend.derivative_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Extend.diagonal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Extend.displace_smooth": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Extend.extension": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Extend.fixed_tame": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Extend.jet_bounded": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Extend.layer_identity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Extend.layer_tame": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Extend.p_add": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Extend.p_along": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Extend.p_cmul": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Extend.p_jet": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Extend.p_packet": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Extend.p_shift": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Extend.p_sub": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Extend.packet_diff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Extend.packet_estimate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Extend.packet_near": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Extend.partial_all_list": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Extend.radius_estimate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Extend.radius_small": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Extend.radius_sum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Extend.ray_identity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Extend.ray_step": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Extend.ray_top": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Extend.smooth_extension_at": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Extend.smooth_series": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Extend.tame_next": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Extend.transverse": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Extend.tube_exists": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Extend.uniform": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Extend.words_eventually": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Family.Cheight": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Family.covers": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Family.extension": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Family.first": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Family.on_ray": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Family.phase_strip": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Family.preimage": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Family.regular": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Family.regular_chart": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Family.second": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Family.slope_smooth": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Family.trace": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Family.traceflow": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Family.transport": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Family.unique": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Family.φ_mono": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Gate.weighted_limit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Graph.closed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Graph.compact_control": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Graph.decode": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Graph.encode": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Graph.magnitude": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Graph.minimum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Graph.nonzero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Graph.norm_attained": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Graph.precompact": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Graph.shift_test": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Graph.smooth_mode": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Graph.smooth_vectors": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.IsH1.axpy": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.IsH1.energy_expand": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.IsH1.energy_mono": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.IsH1.restrict": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Jet.estimate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Lift.advance": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Lift.approximate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Lift.attainment": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Lift.orb_neighborhood": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Lift.orbit_max": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Matches.W_mono": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Matches.W_pos": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Matches.exact": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Minimum.euler": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Minimum.identifies": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Minimum.positive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Patch.D_R": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Patch.E_linear": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Patch.R_preserving": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Patch.chart": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Patch.extend_integral": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Patch.extend_series": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Patch.lap_E": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Patch.transfer": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Profile.compare": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Profile.transfer": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Profile.transform": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Profile.trial_H1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Profile.trial_regular": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Profile.τ_integrable": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Rounded.curves": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Rounded.divergence_nonneg": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Rounded.peak_d": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Rounded.peak_patch": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Rounded.regular": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Rounded.strict_divergence": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Slide.Classic.weak": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Slide.Flow.L_graph": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Slide.Flow.L_start": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Slide.Flow.R_data": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Slide.Flow.R_smooth": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Slide.Flow.R_start": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Slide.Flow.classic_pull": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Slide.Flow.comp_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Slide.Flow.constraint": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Slide.Flow.dir_comp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Slide.Flow.hessian": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Slide.Flow.integral": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Slide.Flow.orders": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Slide.Flow.strong": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Slide.Good.mul": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Slide.Good.time_good": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Slide.Joint.deriv": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Slide.Joint.pack_cont": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Slide.Joint.pack_deriv": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Slide.Joint.pack_smooth": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Slide.Norming.cont": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Slide.Norming.deriv": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Slide.Seen.diff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Slide.Seen.mem": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Slide.all_orders": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Slide.block_one": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Slide.block_smooth": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Slide.bootstrap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Slide.boundary": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Slide.build_flow": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Slide.chain_exists": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Slide.cont_model": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Slide.derivative_model": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Slide.det_smooth": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Slide.equivalence_interior": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Slide.jac_control": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Slide.motion_small": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Slide.mult_coe": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Slide.normal_solve": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Slide.norming_cut": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Slide.partials_equation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Slide.reverse_regular": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Slide.small_bijective": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Slide.smooth_scalar": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Slide.solve_near_zero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Slide.succ_model": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Slide.weak_implies_pde": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Slide.weight_smooth": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Spot.thin": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Start.Jd": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Start.determinant_pos": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Start.elapsed_cont": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Start.end_zero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Start.height_d": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Start.height_pos": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Start.hit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Start.ordered": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Start.phase_gap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Start.reaches": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Start.speed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.T_deriv": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Wave.const_series": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Wave.decay": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Wave.graph_series": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Wave.interior": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Wave.inverse_smooth": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Wave.localized": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Wave.moments": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Wave.rapid": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Wave.reconstruction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Wave.shift_derivatives": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Wave.test_pair": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Wave.tone_lap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Wave.transfer": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.Wave.transform": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.abs_C": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.absorption": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.allOrders_start": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.avoids_frontier": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.barrier_convex": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.barrier_low": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.barrier_smooth": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.basis_sine": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.boundary_one": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.bulk_exists": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.bulk_sides": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.calibration": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.chain_H1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.checked": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.compact_strip": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.contact": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.cosine_pair": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.cubic_support": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.determinant_positive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.divergence_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.divergence_identity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.double_transfer": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.euclidean_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.field_derivatives": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.finite_supports": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.first_available": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.first_mode": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.first_positive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.first_variation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.foliation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.form_positive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.full_boundary": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.gate_layer": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.glue_values": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.grad_direction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.gram_formula": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.henrot": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.henrot_eigen": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.henrot_of_boundary_regularity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.henrot_of_local_regularity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.henrot_of_minimum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.henrot_of_remaining_boundary": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.henrot_of_smooth_first": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.henrot_of_smooth_vectors": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.henrot_one": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.henrot_ratio": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.inner_comparison": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.inner_limit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.interior_ibp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.interval_patch": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.lift_B": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.local_equation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.local_of_boundary": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.mask_full": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.matches_exist": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.matrix_divergence": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.mode_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.mode_energy": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.mode_mass": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.monotone_neumann": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.neumann_zero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.norm_sum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.on_ray": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.parameter_dimension": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.pulse_interval": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.pulse_off": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.pulse_unit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.remove_inner": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.rounded_exhaustion": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.rounded_inside": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.scalar_bounds": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.separates": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.sharp_volume": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.shell_mass": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.shrink_gradient": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.shrink_integral": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.sine_pair": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.sliding": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.smoothGate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.spots": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.switched": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.tangent": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.tangent_curve": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.trace_matched": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.transition_mono": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.trial_from_eigen": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.trials_exist": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.triangular": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.upper_from_trial": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.weak_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.weak_tail": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.weak_unique": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.weak_zero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Henrot.zero_mode": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "compilerOptions": [
+    "-j",
+    "1"
+  ],
+  "formalizationTag": "lean-v4.37.1",
+  "format": 1,
+  "lean": "6be762c4573d467cf3159beda61a8e74cc269a36",
+  "mathlib": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+  "method": "Direct compilation and named axiom queries. The original version-specific wrapper was not run.",
+  "modules": [
+    {
+      "exit": 0,
+      "localImports": [],
+      "path": "ExtraLine.lean",
+      "sha256": "2541eeabc6102e43000746d7fb0c3c5379fdfc3e98a026ce3b9eea5caa9dce3b",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [],
+      "path": "ExtraPeak.lean",
+      "sha256": "85de316a0ea10752242092d8911fe33d0b78b2f606642071598f10c4223b19ce",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "ExtraLine.lean"
+      ],
+      "path": "ExtraIntegration.lean",
+      "sha256": "f05ee69a532a60df336b2922f63e54f10f099ebabaa3e84978447ba13b2c8283",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "ExtraPeak.lean"
+      ],
+      "path": "ExtraInversion.lean",
+      "sha256": "6b5e6b5518b65cc2b49781e7512b5c2768a75d0d5cc141d690f0e5f6a912a424",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "ExtraIntegration.lean"
+      ],
+      "path": "ExtraDeriv.lean",
+      "sha256": "b4f9ddccc44da4a5521f7cfd93f0439b039c351182f49c39ad0bd3488a8ea00b",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "ExtraIntegration.lean"
+      ],
+      "path": "ModesAndTrials.lean",
+      "sha256": "c3280079b2f098104effdb5d2b2c6219b4c59cce1bed88b8ab2b8b750c77dc88",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "ModesAndTrials.lean"
+      ],
+      "path": "CharacteristicField.lean",
+      "sha256": "7cd731a56700e74df1ad2c88afaa6e59e9e95e14bd0fc11fc330c56362ab7652",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "CharacteristicField.lean"
+      ],
+      "path": "ConvexApproximation.lean",
+      "sha256": "50f333f4bd855bf9b46f7f07363eaf21b3740d7da59d6c8675040424343179f1",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "ConvexApproximation.lean"
+      ],
+      "path": "BoundaryAndSlabs.lean",
+      "sha256": "f59a3c6e8bbc6a6530cec70853fdeda463ac9038421da4712f108616906f2e76",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "BoundaryAndSlabs.lean"
+      ],
+      "path": "Henrot.lean",
+      "sha256": "f85a107014d9be1e5d50e8d97a5e3820b0c2052bae3fb3ef083d741a982fabc4",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "Henrot.lean"
+      ],
+      "path": "FirstMinimum.lean",
+      "sha256": "d18a8932366f24cf5d2ef9f3f2adedf594a25bc483ffb584869bc61d7a370db9",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "FirstMinimum.lean"
+      ],
+      "path": "NormLift.lean",
+      "sha256": "62553d520ae4aab068d402811193b9334931b88560adc1f5362cb940e898af7e",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "NormLift.lean"
+      ],
+      "path": "Orbit.lean",
+      "sha256": "ccf526d9308cf8d85fc9b27be96dd47d8df79325fd1a16cde5213610748c241d",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "NormLift.lean"
+      ],
+      "path": "SobolevSpace.lean",
+      "sha256": "1d2ad0e2ee2d3111ab089c65ff2165e09b4492d119ab7c42d3078e9446c832ea",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "Orbit.lean",
+        "SobolevSpace.lean"
+      ],
+      "path": "SmoothVectors.lean",
+      "sha256": "ce4c5bda07f9616fe2b28ed01bfbf016d108af6036f3bb37d4d1d52d51a99fbe",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "SmoothVectors.lean"
+      ],
+      "path": "LocalRegularity.lean",
+      "sha256": "30a622cd85e2e3b3d8f7514338b5e92deb74bf5f63b83658b5a48877a3a5936b",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "LocalRegularity.lean"
+      ],
+      "path": "ShiftTest.lean",
+      "sha256": "321791523af4c8b103527f2d78bc82b37aecab97a6f3f63636ac83bf64965924",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "ShiftTest.lean"
+      ],
+      "path": "Tone.lean",
+      "sha256": "f2bb5f3436d531eff07523e668fa3c57ff9eb1ee88fbd4c0c4e147537b528437",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "Tone.lean"
+      ],
+      "path": "ToneBounds.lean",
+      "sha256": "8c5bafca6b61a51560440d70588bddd6f5095a034bb21ff6010cb03a64dde1be",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "ExtraDeriv.lean",
+        "ExtraInversion.lean",
+        "ToneBounds.lean"
+      ],
+      "path": "Spectrum.lean",
+      "sha256": "d1a6992fe4df0f7fb966f2c7d3ab1d4ac3678bd1641f2c702f40a30d7c3b03ae",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "Spectrum.lean"
+      ],
+      "path": "Inverse.lean",
+      "sha256": "75123d104d7dcb989a5e4d2c2f965cca6f90c83d2eb5535718bd8014ae6b7df8",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "Inverse.lean"
+      ],
+      "path": "Interior.lean",
+      "sha256": "7c6b508cf8d93d258d1af1e39f76f5301e85ff480379db8e3ef7b799470c60bf",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "Interior.lean"
+      ],
+      "path": "Edge.lean",
+      "sha256": "6c775e15cd93fe7d8206e57091ed859cbebfad9565358a3a88b0fc0fa815f801",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "Edge.lean"
+      ],
+      "path": "Mirror.lean",
+      "sha256": "6e6dac016f05e3fb3de25e94cabd57ad653210851db58c917aba92d0b8689461",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "Mirror.lean"
+      ],
+      "path": "EvenTest.lean",
+      "sha256": "603a80e88afbb744ad4d1668f03fb1b716107288fed6992e0d188a5fee873cc1",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "EvenTest.lean"
+      ],
+      "path": "FlatGreen.lean",
+      "sha256": "f94c18b5fa2c2b8eb2f9efa310c8849f82ca1178c57ef491b296324f2e177e11",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "FlatGreen.lean"
+      ],
+      "path": "Reflection.lean",
+      "sha256": "eab043aa1b3e7776fbd86442203849b59f7edcb011f491df1e1eaba51f10d751",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "Reflection.lean"
+      ],
+      "path": "FlatBoundary.lean",
+      "sha256": "15549a91a2b81c6c3d32240843836f39f7e7c658e1425cdda5ceccba0c8c606e",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "FlatBoundary.lean"
+      ],
+      "path": "RegularInterface.lean",
+      "sha256": "99abb4c6693795406e97c724b0e3a2cc6efe247362207fd921efced62d93d226",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "RegularInterface.lean"
+      ],
+      "path": "HenrotCoordinates.lean",
+      "sha256": "86a3ec1f41c533acf9a8a63069e2706d5049640376777d751011570775bbe6e8",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "RegularInterface.lean"
+      ],
+      "path": "HenrotExtension.lean",
+      "sha256": "75d6d5f4ad78c6a95eaab0add2f4ee4d9e2590ef63948697f0e2add48db2df55",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "RegularInterface.lean"
+      ],
+      "path": "NormTesting.lean",
+      "sha256": "b80ce777eaf2ce98240ea2beef6dc5120f4c66a40036bdc46a7b8897c068cf06",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "NormTesting.lean"
+      ],
+      "path": "Families.lean",
+      "sha256": "1243eb4bf02f7c26488c2d59f25995cc38e03f33affd5d830ea3802d5690fb16",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "Families.lean"
+      ],
+      "path": "UniformFamily.lean",
+      "sha256": "34affb029e97a3225212802ccb3ad7ab5b96bb343934023c7904c2d2ae4031a3",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "UniformFamily.lean"
+      ],
+      "path": "Multiplier.lean",
+      "sha256": "a79ccd5e21868edf366a075e6636359f29d6faff27e1905a0bbc643ba2baad50",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "Multiplier.lean"
+      ],
+      "path": "Cuts.lean",
+      "sha256": "5b4f7fe09ea07ceb416d60f6e25985333e29626e5dc11542d018aa33c6e68746",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "Cuts.lean"
+      ],
+      "path": "LiftDeriv.lean",
+      "sha256": "f2f4b45aeba73ff786a3984067effa4b8b49850bb619abd2f931abc6cf6918ba",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "LiftDeriv.lean"
+      ],
+      "path": "LiftValues.lean",
+      "sha256": "aea1d03dfbfc02f0bdeee525bb701ee1a8106748c4ecb9d9c9216e50091edff7",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "LiftValues.lean"
+      ],
+      "path": "Motion.lean",
+      "sha256": "c4564b3485b336cd7586821ea0193b2a64b6a41bfaab267784671f9179076406",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "Motion.lean"
+      ],
+      "path": "Bootstrap.lean",
+      "sha256": "85ad14e59e69dfd1ce38ab4cbef74c69691e8fa5eab60e535e2354780910ddeb",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "Bootstrap.lean"
+      ],
+      "path": "Deform.lean",
+      "sha256": "27d368c621c8457823650dc621dd4354a1ee6e5170f933270252bca5c8d8028c",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "Deform.lean"
+      ],
+      "path": "Change.lean",
+      "sha256": "30c14e3e4035ad0453b27998e405d1e59e8e0487419313611372f1123497ce3c",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "Change.lean"
+      ],
+      "path": "ProjectionSolve.lean",
+      "sha256": "ca96fbf9b6400f316d0195c79c0186ed427ae5067c74bbff449742e6d0c57c75",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "ProjectionSolve.lean"
+      ],
+      "path": "BlockMatrix.lean",
+      "sha256": "c887101735ebe3fcfed7956c10992d43d91ccae09ea6f53b95c8340ee087e969",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "BlockMatrix.lean"
+      ],
+      "path": "FlowBlocks.lean",
+      "sha256": "c5635d70021959c351641ea1630f1d2714e5c02aef294432287d34ffd39a4b96",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "FlowBlocks.lean"
+      ],
+      "path": "InteriorTest.lean",
+      "sha256": "64841183ad5acfe0fde224eab80cb082cd9889da83e0a8fb00c016ffb4b7c90c",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "InteriorTest.lean"
+      ],
+      "path": "InnerValues.lean",
+      "sha256": "7c828ebca258966ef72bc0d897445b0017e760e813a2c1dc22a87ba8e19f3c90",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "InnerValues.lean"
+      ],
+      "path": "ClassicalChain.lean",
+      "sha256": "cfa3d7c6f819c09aa35d47f913df3bc7b6ff164d0270f7e49f5fd586b577e81b",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "ClassicalChain.lean"
+      ],
+      "path": "MovedJets.lean",
+      "sha256": "d77ef0f16daa1a3f75d3fb78aaf242e39aa50e12925fc1d21052bdb45afa55bc",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "MovedJets.lean"
+      ],
+      "path": "ShiftTransport.lean",
+      "sha256": "0f1d8e072a879d32095abd127b6bc8157844a52a2719db61e346daf6416b6dc9",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "ShiftTransport.lean"
+      ],
+      "path": "StrongFlow.lean",
+      "sha256": "2c28d06d58d3bbb686263922f5571a7b90fb4377482b60f2a118805e291a1df7",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "StrongFlow.lean"
+      ],
+      "path": "LocalMotion.lean",
+      "sha256": "b7d426c1be431cbd31ff4f05a1b59405f916f901680b86ff7358139f2216057f",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "LocalMotion.lean"
+      ],
+      "path": "NormalSolve.lean",
+      "sha256": "ae965420d5d38d345ba5d0ec0578ba93dd66cd968a57e82a2163f380302ef3e9",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "NormalSolve.lean"
+      ],
+      "path": "InteriorPDE.lean",
+      "sha256": "3206bc844601e8a6b4d47704c80ffb07ef2f3321acfa6046c5c207fa2d6e08c2",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "InteriorPDE.lean"
+      ],
+      "path": "SlideRows.lean",
+      "sha256": "72924dd5d5a0ec99f59491d3aadcbc0c7e43c1c13ca9bbb3862a56caacd3c4d3",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "SlideRows.lean"
+      ],
+      "path": "AllDerivatives.lean",
+      "sha256": "9340f8f19618be729b4b87d84e90bb54fbccff9829549f42f12502e561c096ad",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "AllDerivatives.lean"
+      ],
+      "path": "SmallMoves.lean",
+      "sha256": "b9eb1668c16a11622e5c001ecc5315f46a64e8e1be48c729b6ccb0da2c756393",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "SmallMoves.lean"
+      ],
+      "path": "MotionInverse.lean",
+      "sha256": "8e0803e7bf4bfb59621f8490afbe6cf3665ccde62d93bfc30179244db1834c5f",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "MotionInverse.lean"
+      ],
+      "path": "MakeFlow.lean",
+      "sha256": "7a1e56fb9f626ff97c48e8e6dec52a60de08563f52a22fe0d5a725c251d21cf1",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "HenrotCoordinates.lean",
+        "HenrotExtension.lean",
+        "MakeFlow.lean"
+      ],
+      "path": "Euclidean.lean",
+      "sha256": "98128036851bd4edd8f20f94832cd0da4580a31df10b037fe04b25d7ff4e72eb",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "Euclidean.lean"
+      ],
+      "path": "Nondegenerate.lean",
+      "sha256": "fe3bd478f44b8a86a791d5153f102f1805bef6b2f9a934414a7a281358010b5d",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "Nondegenerate.lean"
+      ],
+      "path": "Complete.lean",
+      "sha256": "33c5f018bfc5770b8871b386cf852baa7f4e46025c91dae343fcb554e31eb645",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "Complete.lean"
+      ],
+      "path": "Audit.lean",
+      "sha256": "c9856108db35126a30084e19c7abb818e0ae80a35c3bc0e05cf74699d4f772c6",
+      "warnings": 0
+    }
+  ],
+  "packages": {
+    "Cli": "34f029c3662d55f9d83b8231c636030769aaa555",
+    "LeanSearchClient": "bb1df0f7eae8bd95584b37b5f6bd33c6440d2e3c",
+    "Qq": "18f91fdfbd847b5caa9f53cab0431d61a070bb7e",
+    "aesop": "ca855b22e68cfea2e5c1c10cc7df40ed293e1cc2",
+    "batteries": "18769424d1fbdc9c879be31a1c59d2f3aa5622b1",
+    "importGraph": "f0ec96a5dd1e6b3bc30b24b8d4a8654f44400fb4",
+    "mathlib": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "plausible": "a8bf4891aaf66ddc65658bd750547a9bf92d24e9",
+    "proofwidgets": "b73b2425e20b658d63cd5ae2ed30be6348834470"
+  },
+  "paperVersion": "3.0",
+  "previousCommit": "b1477a088227ad802d1f5543287a1d7a6bffa74f",
+  "priorAxiomCount": 337,
+  "scope": "Compilation of the listed Lean sources. See README.md for the scope of the proofs.",
+  "sourceFiles": 63,
+  "warningCount": 0
+}

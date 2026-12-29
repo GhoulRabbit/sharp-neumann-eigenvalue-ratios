@@ -27,7 +27,7 @@ theorem cut_test (ho : IsDomain Ω) (h : ContDiff ℝ ∞ φ) (hs : tsupport φ 
 theorem D_cut (k : Fin n) (m : ℕ) (y : Point n) :
     D 1 k (fun t => gateFun m (P.s t)) y =
       deriv (gateFun m) (P.s y) * D 1 k P.s y := by
-  have hd := ((gate_smooth m).differentiable le_rfl (P.s y)).hasDerivAt.comp_hasFDerivAt y
+  have hd := ((gate_smooth m).differentiable one_ne_zero (P.s y)).hasDerivAt.comp_hasFDerivAt y
     (P.s_smooth.differentiable (by simp) y).hasFDerivAt
   change fderiv ℝ (gateFun m ∘ P.s) y _ = _
   rw [hd.fderiv]

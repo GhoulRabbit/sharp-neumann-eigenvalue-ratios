@@ -25,13 +25,13 @@ theorem shift_normal {a b : center ho} (h : Lift.normal (view ho) a = b) :
 theorem smooth_control {z : center ho} {u : Point n → ℝ} (hf : ContDiff ℝ ∞ u)
     (hh : Represents ho z u (gradient u)) : ∃ j : ℕ, LipControl (view ho z) (j:ℝ) := by
   have hc := ho.2.2.1.isCompact_closure
-  letI : CompactSpace (↥(closure Ω)) := isCompact_iff_compactSpace.mp hc
+  let : CompactSpace (↥(closure Ω)) := isCompact_iff_compactSpace.mp hc
   obtain ⟨B,hB⟩ := hc.exists_bound_of_continuousOn hf.continuous.continuousOn
   obtain ⟨C,hC⟩ := hc.exists_bound_of_continuousOn
     (hf.continuous_fderiv (by simp)).continuousOn
   obtain ⟨j,hj⟩ := exists_nat_ge (max B C)
   let f : Wall Ω := BoundedContinuousFunction.mkOfCompact
-    ⟨fun x => u x.val,hf.continuous.comp continuous_subtype_val⟩
+    ⟨fun x => u x.val,hf.continuous.comp continuous_subtypeVal⟩
   refine ⟨j,f,?_,fun x => ?_,fun x y => ?_⟩
   · filter_upwards [hh.value] with x hx
     exact fun _ => hx

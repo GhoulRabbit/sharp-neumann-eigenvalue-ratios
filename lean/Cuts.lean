@@ -23,7 +23,7 @@ theorem cut_coe (m : ℕ) (u : Scalar U) :
   by_cases h : y ∈ K b m
   · rw [extend_eq _ h,indicator_of_mem h]
     exact one_mul _
-  rw [extend_off _ h,zero_mul,indicator_of_not_mem h]
+  rw [extend_off _ h,zero_mul,indicator_of_notMem h]
 
 theorem norming_cut : Norming (cut b) := by
   constructor

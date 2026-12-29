@@ -59,15 +59,15 @@ theorem closed : IsClosed (center ho : Set (JetSpace Ω)) := by
       -⟪z (some i),sample ho hφ⟫_ℝ})
   apply IsClosed.inter (isClosed_eq ((ev _).inner continuous_const)
     continuous_const)
-  simp only [setOf_forall]
+  simp only [Set.ofPred_forall]
   exact isClosed_iInter fun _ => isClosed_iInter fun _ => isClosed_iInter fun _ =>
     isClosed_eq ((ev _).inner continuous_const)
       ((ev _).inner continuous_const).neg
 
 instance complete : CompleteSpace (center ho) := by
   let e : JetSpace Ω ≃ᵤ (Option (Fin n) → Scalar Ω) :=
-    ⟨WithLp.equiv 2 _,PiLp.uniformContinuous_equiv 2 _,PiLp.uniformContinuous_equiv_symm 2 _⟩
-  letI : CompleteSpace (JetSpace Ω) := e.completeSpace_iff.mpr inferInstance
+    ⟨WithLp.equiv 2 _,PiLp.uniformContinuous_ofLp 2 _,PiLp.uniformContinuous_toLp 2 _⟩
+  let : CompleteSpace (JetSpace Ω) := e.completeSpace_iff.mpr inferInstance
   exact (closed ho).completeSpace_coe
 
 def view : center ho →L[ℝ] Scalar Ω :=
@@ -104,7 +104,7 @@ theorem magnitude {z : center ho} (h : Represents ho z u g) :
   have hi (i : Fin n) : MemLp (fun x => g x i) 2 (volume.restrict Ω) :=
     (Lp.memLp _).ae_eq (h.grad i)
   unfold energy
-  rw [integral_finset_sum _ (fun i _ => (hi i).integrable_sq)]
+  rw [integral_finsetSum _ (fun i _ => (hi i).integrable_sq)]
   exact Finset.sum_congr rfl fun i _ => mass_rep (h.grad i)
 
 end Henrot.Graph
@@ -147,7 +147,7 @@ theorem dist_le {v w : Scalar Ω} {f g : Wall Ω}
 include ho in
 theorem precompact {C : ℝ} (v : ℕ → Scalar Ω) (h : ∀ j, LipControl (v j) C) :
     ∃ φ : ℕ → ℕ, StrictMono φ ∧ ∃ w, Tendsto (fun j => v (φ j)) atTop (𝓝 w) := by
-  letI : CompactSpace (↥(closure Ω)) := isCompact_iff_compactSpace.mp ho.2.2.1.isCompact_closure
+  let : CompactSpace (↥(closure Ω)) := isCompact_iff_compactSpace.mp ho.2.2.1.isCompact_closure
   choose f he hb hl using h
   have hc : IsCompact (closure (range f)) := by
     apply BoundedContinuousFunction.arzela_ascoli (Icc (-C) C) isCompact_Icc
@@ -213,7 +213,7 @@ theorem shift_test {a b : center ho} (h : Shift ho a b) {u : Point n → ℝ}
   rw [inner_rep (x := view ho b) EventuallyEq.rfl hz.value] at he
   have hi (i : Fin n) : Integrable (fun x => grad ho b x i * g x i) (volume.restrict Ω) :=
     ((decode ho b).1.2.1 i).integrable_mul (hu.2.1 i)
-  rw [←he,integral_finset_sum _ (fun i _ => hi i)]
+  rw [←he,integral_finsetSum _ (fun i _ => hi i)]
   congr 1
   exact Finset.sum_congr rfl fun i _ =>
     (inner_rep (x := b.val (some i)) EventuallyEq.rfl (hz.grad i)).symm
@@ -221,7 +221,7 @@ theorem shift_test {a b : center ho} (h : Shift ho a b) {u : Point n → ℝ}
 theorem nonzero (hn : 0 < n) : ∃ z, view ho z ≠ 0 := by
   let i : Fin n := ⟨0,hn⟩
   let u : Point n → ℝ := fun x => x i
-  have hu : ContDiff ℝ ∞ u := contDiff_apply ℝ ℝ i
+  have hu : ContDiff ℝ ∞ u := contDiff_apply ℝ (fun _ => ℝ) i
   obtain ⟨m,hm,hc⟩ := (restriction_H1 ho.2.2.1 (hu.differentiable (by simp))
     (hu.continuous_fderiv (by simp))).center ho
   obtain ⟨z,hz⟩ := encode ho hm hc
@@ -234,10 +234,9 @@ theorem nonzero (hn : 0 < n) : ∃ z, view ho z ≠ 0 := by
       (subset_closure hx) (fun _ _ => sq_nonneg _) h₀ (sq_pos_of_ne_zero h')
   obtain ⟨x,hx⟩ := ho.1
   have ht : Tendsto (fun t : ℝ => x + t • (Pi.single i 1 : Point n)) (𝓝[>] 0) (𝓝 x) := by
-    simpa only [ContinuousWithinAt,id_eq,zero_smul,add_zero] using
-      ((continuous_const (y := x)).add (continuous_id.smul
-        (continuous_const (y := (Pi.single i 1 : Point n))))).continuousAt.continuousWithinAt
-        (s := Ioi (0:ℝ)) (x := 0)
+    have hcont : Continuous (fun t : ℝ => x + t • (Pi.single i 1 : Point n)) := by fun_prop
+    simpa only [ContinuousWithinAt,zero_smul,add_zero] using
+      (hcont.continuousAt.continuousWithinAt (s := Ioi (0:ℝ)) (x := 0))
   obtain ⟨t,ht,hp⟩ := ((ht.eventually (ho.2.1.eventually_mem hx)).and self_mem_nhdsWithin).exists
   have hd := h _ ht
   simp only [Pi.add_apply,Pi.smul_apply,Pi.single_eq_same,smul_eq_mul,mul_one] at hd

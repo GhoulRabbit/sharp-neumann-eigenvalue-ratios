@@ -18,7 +18,7 @@ variable {T : Point n → Point n → Point n}
 
 theorem Regular.coord (h : Regular V T) (K : Set (Point n)) (i : Fin n) :
     Joint V K (fun t y => T t y i) :=
-  fun t ht y _ => (contDiff_apply ℝ ℝ i).contDiffAt.comp (t,y) (h t ht y)
+  fun t ht y _ => (contDiff_apply ℝ (fun _ => ℝ) i).contDiffAt.comp (t,y) (h t ht y)
 
 theorem Regular.slice (h : Regular V T) {t : Point n} (ht : t ∈ V) :
     ContDiff ℝ ∞ (T t) := by
@@ -43,7 +43,7 @@ theorem det_smooth {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   apply ContDiffAt.mul contDiffAt_const
   apply contDiffAt_prod
   intro i _
-  exact (contDiff_apply ℝ ℝ (σ i)).contDiffAt.comp x
+  exact (contDiff_apply ℝ (fun _ => ℝ) (σ i)).contDiffAt.comp x
     (ha.clm_apply contDiffAt_const)
 
 theorem Regular.jac_smooth (h : Regular V T) (K : Set (Point n)) : Joint V K (jac T) :=

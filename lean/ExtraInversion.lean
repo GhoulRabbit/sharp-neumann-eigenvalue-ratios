@@ -3,6 +3,8 @@ Copyright (c) 2024 Sébastien Gouëzel. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Sébastien Gouëzel
 -/
+-- Modified for this project from Mathlib.Analysis.Fourier.Inversion (mathlib v4.19.0).
+-- The local copy has been adapted for Lean v4.37.1. See LICENSE.
 import ExtraPeak
 import Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform
 
@@ -52,7 +54,7 @@ lemma tendsto_integral_cexp_sq_smul (hf : Integrable f) :
       atTop (𝓝 (∫ v : V, f v)) := by
   apply tendsto_integral_filter_of_dominated_convergence _ _ _ hf.norm
   · filter_upwards with v
-    nth_rewrite 2 [show f v = cexp (- (0 : ℝ) * ‖v‖^2) • f v by simp]
+    nth_rewrite 2 [show f v = cexp (- (0 : ℝ) * ‖v‖ ^ 2) • f v by simp]
     apply (Tendsto.cexp _).smul_const
     exact tendsto_inv_atTop_zero.ofReal.neg.mul_const _
   · filter_upwards with c using
@@ -68,44 +70,58 @@ lemma tendsto_integral_cexp_sq_smul (hf : Integrable f) :
 
 variable [CompleteSpace E]
 
+omit [CompleteSpace E] in
+private lemma tendsto_char_damped (h'f : Integrable (𝓕 f)) (v : V) :
+    Tendsto (fun (c : ℝ) ↦ (∫ w : V, cexp (- c⁻¹ * ‖w‖ ^ 2 + 2 * π * I * ⟪v, w⟫)
+     • (𝓕 f) w)) atTop (𝓝 (𝓕⁻ (𝓕 f) v)) := by
+  have : Integrable (fun w ↦ 𝐞 ⟪w, v⟫ • (𝓕 f) w) := by
+    have B : Continuous fun p : V × V => (- innerₗ V) p.1 p.2 := continuous_inner.neg
+    simpa using!
+      (VectorFourier.fourierIntegral_convergent_iff Real.continuous_fourierChar B v).2 h'f
+  rw [Real.fourierInv_eq]
+  refine (tendsto_integral_cexp_sq_smul this).congr' ?_
+  filter_upwards with c
+  apply integral_congr_ae
+  filter_upwards with w
+  rw [Circle.smul_def, Real.fourierChar_apply, smul_smul, ← Complex.exp_add, real_inner_comm]
+  congr 2
+  push_cast
+  ring
+
+private lemma tendsto_transform_damped (hf : Integrable f) (h'f : Integrable (𝓕 f)) (v : V) :
+    Tendsto (fun (c : ℝ) ↦ (∫ w : V,
+      𝓕 (fun w ↦ cexp (- c⁻¹ * ‖w‖ ^ 2 + 2 * π * I * ⟪v, w⟫)) w • f w)) atTop
+    (𝓝 (𝓕⁻ (𝓕 f) v)) := by
+  apply (tendsto_char_damped h'f v).congr'
+  filter_upwards [Ioi_mem_atTop 0] with c (hc : 0 < c)
+  have J : Integrable (fun w ↦ cexp (- c⁻¹ * ‖w‖ ^ 2 + 2 * π * I * ⟪v, w⟫)) :=
+    GaussianFourier.integrable_cexp_neg_mul_sq_norm_add (by simpa) _ _
+  simpa using! (VectorFourier.integral_fourierIntegral_smul_eq_flip (L := innerₗ V)
+    Real.continuous_fourierChar continuous_inner J hf).symm
+
+private lemma fourier_damped_eq (v w : V) {c : ℝ} (hc : 0 < c) :
+    𝓕 (fun u ↦ cexp (- c⁻¹ * ‖u‖ ^ 2 + 2 * π * I * ⟪v, u⟫)) w =
+      (π * c) ^ (finrank ℝ V / 2 : ℂ) * cexp (-π ^ 2 * c * ‖v - w‖ ^ 2) := by
+  have hb : 0 < ((c : ℂ)⁻¹).re := by simpa using hc
+  have hw := fourier_gaussian_innerProductSpace' hb v w
+  simpa only [ofReal_neg, ofReal_inv, ofReal_mul, ofReal_pow, div_inv_eq_mul,
+    mul_right_comm _ ((‖v - w‖ : ℂ) ^ 2) (c : ℂ)] using hw
+
 lemma tendsto_integral_gaussian_smul (hf : Integrable f) (h'f : Integrable (𝓕 f)) (v : V) :
     Tendsto (fun (c : ℝ) ↦
       ∫ w : V, ((π * c) ^ (finrank ℝ V / 2 : ℂ) * cexp (-π ^ 2 * c * ‖v - w‖ ^ 2)) • f w)
     atTop (𝓝 (𝓕⁻ (𝓕 f) v)) := by
-  have A : Tendsto (fun (c : ℝ) ↦ (∫ w : V, cexp (- c⁻¹ * ‖w‖^2 + 2 * π * I * ⟪v, w⟫)
-       • (𝓕 f) w)) atTop (𝓝 (𝓕⁻ (𝓕 f) v)) := by
-    have : Integrable (fun w ↦ 𝐞 ⟪w, v⟫ • (𝓕 f) w) := by
-      have B : Continuous fun p : V × V => (- innerₗ V) p.1 p.2 := continuous_inner.neg
-      simpa using
-        (VectorFourier.fourierIntegral_convergent_iff Real.continuous_fourierChar B v).2 h'f
-    convert tendsto_integral_cexp_sq_smul this using 4 with c w
-    · rw [Submonoid.smul_def, Real.fourierChar_apply, smul_smul, ← Complex.exp_add, real_inner_comm]
-      congr 3
-      simp only [ofReal_mul, ofReal_ofNat]
-      ring
-    · simp [fourierIntegralInv_eq]
-  have B : Tendsto (fun (c : ℝ) ↦ (∫ w : V,
-        𝓕 (fun w ↦ cexp (- c⁻¹ * ‖w‖^2 + 2 * π * I * ⟪v, w⟫)) w • f w)) atTop
-      (𝓝 (𝓕⁻ (𝓕 f) v)) := by
-    apply A.congr'
-    filter_upwards [Ioi_mem_atTop 0] with c (hc : 0 < c)
-    have J : Integrable (fun w ↦ cexp (- c⁻¹ * ‖w‖^2 + 2 * π * I * ⟪v, w⟫)) :=
-      GaussianFourier.integrable_cexp_neg_mul_sq_norm_add (by simpa) _ _
-    simpa using (VectorFourier.integral_fourierIntegral_smul_eq_flip (L := innerₗ V)
-      Real.continuous_fourierChar continuous_inner J hf).symm
-  apply B.congr'
+  apply (tendsto_transform_damped hf h'f v).congr'
   filter_upwards [Ioi_mem_atTop 0] with c (hc : 0 < c)
-  congr with w
-  rw [fourierIntegral_gaussian_innerProductSpace' (by simpa)]
-  congr
-  · simp
-  · simp; ring
+  apply integral_congr_ae
+  filter_upwards with w
+  exact congrArg (fun z : ℂ => z • f w) (fourier_damped_eq v w hc)
 
 lemma tendsto_integral_gaussian_smul' (hf : Integrable f) {v : V} (h'f : ContinuousAt f v) :
     Tendsto (fun (c : ℝ) ↦
       ∫ w : V, ((π * c : ℂ) ^ (finrank ℝ V / 2 : ℂ) * cexp (-π ^ 2 * c * ‖v - w‖ ^ 2)) • f w)
     atTop (𝓝 (f v)) := by
-  let φ : V → ℝ := fun w ↦ π ^ (finrank ℝ V / 2 : ℝ) * Real.exp (-π^2 * ‖w‖^2)
+  let φ : V → ℝ := fun w ↦ π ^ (finrank ℝ V / 2 : ℝ) * Real.exp (-π ^ 2 * ‖w‖ ^ 2)
   have A : Tendsto (fun (c : ℝ) ↦ ∫ w : V, (c ^ finrank ℝ V * φ (c • (v - w))) • f w)
       atTop (𝓝 (f v)) := by
     apply tendsto_integral_comp_smul_smul_of_integrable'
@@ -116,13 +132,13 @@ lemma tendsto_integral_gaussian_smul' (hf : Integrable f) {v : V} (h'f : Continu
         ← rpow_add pi_pos]
       ring_nf
       exact rpow_zero _
-    · have A : Tendsto (fun (w : V) ↦ π^2 * ‖w‖^2) (cobounded V) atTop := by
+    · have A : Tendsto (fun (w : V) ↦ π ^ 2 * ‖w‖ ^ 2) (cobounded V) atTop := by
         rw [tendsto_const_mul_atTop_of_pos (by positivity)]
         apply (tendsto_pow_atTop two_ne_zero).comp tendsto_norm_cobounded_atTop
       have B := tendsto_rpow_mul_exp_neg_mul_atTop_nhds_zero (finrank ℝ V / 2) 1
         zero_lt_one |>.comp A |>.const_mul (π ^ (-finrank ℝ V / 2 : ℝ))
       rw [mul_zero] at B
-      convert B using 2 with x
+      convert! B using 2 with x
       simp only [neg_mul, one_mul, Function.comp_apply, ← mul_assoc, ← rpow_natCast, φ]
       congr 1
       rw [mul_rpow (by positivity) (by positivity), ← rpow_mul pi_nonneg,
@@ -131,9 +147,10 @@ lemma tendsto_integral_gaussian_smul' (hf : Integrable f) {v : V} (h'f : Continu
     · exact hf
     · exact h'f
   have B : Tendsto
-      (fun (c : ℝ) ↦ ∫ w : V, ((c^(1/2 : ℝ)) ^ finrank ℝ V * φ ((c^(1/2 : ℝ)) • (v - w))) • f w)
+      (fun (c : ℝ) ↦
+        ∫ w : V, ((c ^ (1 / 2 : ℝ)) ^ finrank ℝ V * φ ((c ^ (1 / 2 : ℝ)) • (v - w))) • f w)
       atTop (𝓝 (f v)) :=
-    A.comp (tendsto_rpow_atTop (by norm_num))
+    A.comp (tendsto_rpow_atTop (by simp))
   apply B.congr'
   filter_upwards [Ioi_mem_atTop 0] with c (hc : 0 < c)
   congr with w
@@ -141,13 +158,13 @@ lemma tendsto_integral_gaussian_smul' (hf : Integrable f) {v : V} (h'f : Continu
   congr
   rw [ofReal_mul, ofReal_mul, ofReal_exp, ← mul_assoc]
   congr
-  · rw [mul_cpow_ofReal_nonneg pi_nonneg hc.le, ← rpow_natCast, ← rpow_mul hc.le, mul_comm,
+  · rw [ofReal_mul_cpow pi_nonneg, ← rpow_natCast, ← rpow_mul hc.le, mul_comm,
       ofReal_cpow pi_nonneg, ofReal_cpow hc.le]
     simp [div_eq_inv_mul]
   · norm_cast
     simp only [one_div, norm_smul, Real.norm_eq_abs, mul_pow, sq_abs, neg_mul, neg_inj,
       ← rpow_natCast, ← rpow_mul hc.le, mul_assoc]
-    norm_num
+    simp
 
 end Real
 
@@ -177,8 +194,8 @@ continuity points of `f`. -/
 theorem MeasureTheory.Integrable.fourier_inversion_inv
     (hf : Integrable f) (h'f : Integrable (𝓕 f)) {v : V}
     (hv : ContinuousAt f v) : 𝓕 (𝓕⁻ f) v = f v := by
-  rw [fourierIntegralInv_comm]
-  exact fourier_inversion hf h'f hv
+  rw [fourierInv_comm]
+  exact hf.fourier_inversion h'f hv
 
 /-- **Fourier inversion formula**: If a function `f` on a finite-dimensional real inner product
 space is continuous, integrable, and its Fourier transform `𝓕 f` is also integrable,

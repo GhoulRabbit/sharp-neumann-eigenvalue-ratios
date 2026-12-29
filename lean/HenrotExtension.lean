@@ -52,7 +52,7 @@ theorem partial_all_list (ho : IsDomain U) (hf : AllOrders U f) (L : List (Fin n
   | cons i L ih => exact partial_all ho ih i
 
 theorem integral_all (ho : IsDomain U) (hf : AllOrders U f) : IntegrableOn f U := by
-  letI : IsFiniteMeasure (volume.restrict U) :=
+  let : IsFiniteMeasure (volume.restrict U) :=
     ⟨by rw [Measure.restrict_apply_univ]; exact ho.2.2.1.measure_lt_top⟩
   exact (allOrders_start hf).integrable (by norm_num)
 
@@ -86,8 +86,8 @@ theorem Average.sum {ι : Type} [Fintype ι] {A : ι → Point n → Point n →
   choose C hc using h
   refine ⟨∑ i, C i,fun x hx => ?_⟩
   choose H hi hb ha using fun i => hc i x hx
-  refine ⟨fun y => ∑ i, H i y,integrable_finset_sum _ (fun i _ => hi i),?_,?_⟩
-  · rw [integral_finset_sum _ (fun i _ => hi i)]
+  refine ⟨fun y => ∑ i, H i y,integrable_finsetSum _ (fun i _ => hi i),?_,?_⟩
+  · rw [integral_finsetSum _ (fun i _ => hi i)]
     exact Finset.sum_le_sum fun i _ => hb i
   · intro y hy
     exact (Finset.abs_sum_le_sum_abs _ _).trans (Finset.sum_le_sum fun i _ => ha i y hy)
@@ -98,7 +98,7 @@ theorem Average.point (h : Average U B (fun x _ => f x)) (hv : 0 < volume.real B
   refine ⟨C / volume.real B,fun x hx => ?_⟩
   obtain ⟨H,hi,hb',ha⟩ := h x hx
   have hle : (∫ _y in B, |f x|) ≤ ∫ y in B, H y := by
-    apply integral_mono_ae (integrableOn_const.mpr (Or.inr hb)) hi
+    apply integral_mono_ae (integrableOn_const hb.ne) hi
     filter_upwards [ae_restrict_mem hB]
       with y hy using ha y hy
   rw [setIntegral_const,smul_eq_mul,mul_comm] at hle
@@ -136,12 +136,14 @@ theorem ray_top (ho : IsDomain U) (hB : IsCompact B) (hbu : B ⊆ U)
     apply ContinuousOn.integrableOn_compact (hB.prod isCompact_Icc)
     have hh : Continuous (fun z : Point n × ℝ => shrink x z.2 z.1) :=
       continuous_const.add (continuous_snd.smul (continuous_fst.sub continuous_const))
-    exact ((continuous_snd.continuousOn.pow n).mul (hf.1.continuousOn.comp hh.continuousOn
-      (fun z hz => on_segment ho hx (hbu hz.1) hz.2))).abs
+    have hseg : MapsTo (fun z : Point n × ℝ => shrink x z.2 z.1) (B ×ˢ Icc (0:ℝ) 1) U :=
+      fun _ hz => on_segment ho hx (hbu hz.1) hz.2
+    exact ((continuous_snd.continuousOn.pow n).mul
+      (hf.1.continuousOn.comp hh.continuousOn hseg)).abs
   refine ⟨fun y => ∫ t in Ioc (0:ℝ) 1, A y t,hi.integral_prod_left,?_,?_⟩
   · rw [integral_integral_swap hi]
     have hle : (∫ t in Ioc (0:ℝ) 1, ∫ y in B, A y t) ≤ ∫ _t in Ioc (0:ℝ) 1, K := by
-      apply integral_mono_ae hi.integral_prod_right (integrableOn_const.mpr (Or.inr measure_Ioc_lt_top))
+      apply integral_mono_ae hi.integral_prod_right (integrableOn_const measure_Ioc_lt_top.ne)
       filter_upwards [ae_restrict_mem measurableSet_Ioc] with t ht
       have hs : shrink x t '' B ⊆ U := by
         rintro _ ⟨y,hy,rfl⟩
@@ -194,9 +196,9 @@ theorem ray_identity (ho : IsDomain U) (hf : AllOrders U f)
     rw [uIcc_of_le zero_le_one] at ht
     have hd := (in_domain ho hf (on_segment ho hx hy ht)).differentiableAt (by simp)
     have h₁ : HasDerivAt (fun s => shrink x s y) (y-x) t := by
-      simpa only [one_smul] using (((hasDerivAt_id' t).smul_const (y-x)).const_add x)
-    have h₂ := ((hasDerivAt_id' t).pow m).mul (hd.hasFDerivAt.comp_hasDerivAt t h₁)
-    convert h₂ using 1
+      simpa only [one_smul] using! (((hasDerivAt_id' t).smul_const (y-x)).const_add x)
+    have h₂ := ((hasDerivAt_id' t).fun_pow m).fun_mul (hd.hasFDerivAt.comp_hasDerivAt t h₁)
+    convert! h₂ using 1
     rw [grad_decomp,Finset.mul_sum]
     apply congrArg₂ (· + ·)
     · simp only [A,Function.comp_apply,mul_assoc,one_mul]
@@ -218,9 +220,9 @@ theorem ray_identity (ho : IsDomain U) (hf : AllOrders U f)
         isCompact_Icc).mono_set Ioc_subset_Icc_self
   have q := intervalIntegral.integral_eq_sub_of_hasDerivAt h
     ((intervalIntegrable_iff_integrableOn_Ioc_of_le zero_le_one).mpr
-      (ia.add (integrable_finset_sum _ (fun i _ => ig i))))
+      (ia.add (integrable_finsetSum _ (fun i _ => ig i))))
   rw [intervalIntegral.integral_of_le zero_le_one,integral_add ia
-      (integrable_finset_sum _ (fun i _ => ig i)),integral_finset_sum _ (fun i _ => ig i)] at q
+      (integrable_finsetSum _ (fun i _ => ig i)),integral_finsetSum _ (fun i _ => ig i)] at q
   simpa only [g,A,G,integral_const_mul,ray,one_pow,one_mul,shrink_one,
     show shrink x 0 y = x by simp [shrink]] using q
 
@@ -305,7 +307,7 @@ theorem along_comm (h : ContDiffAt ℝ ∞ f x) (v : Point n) (i : Fin n) :
     D 1 i (along v f) x = along v (D 1 i f) x := by
   change along _ (along _ _) _ = along _ (along _ _) _
   rw [along_twice h,along_twice h]
-  exact h.isSymmSndFDerivAt (by simp; exact WithTop.coe_le_coe.mpr (show (2 : ℕ∞) ≤ ⊤ from le_top)) _ _
+  exact h.isSymmSndFDerivAt (by simp) _ _
 
 theorem p_along (ho : IsDomain U) (hs : ∀ y ∈ U, ContDiffAt ℝ ∞ f y)
     (v : Point n) (L : List (Fin n)) (hx : x ∈ U) :
@@ -517,8 +519,8 @@ theorem packet_diff (ho : IsDomain U) (hf : BoundedJets U f)
   induction m with
   | zero => rw [coeff,pow_zero,one_mul,one_mul]; exact hj 0
   | succ m ih =>
-    have hs := ih.add ((((hasDerivAt_id' t).pow (m+1)).const_mul (coeff (m+1))).mul (hj (m+1)))
-    convert hs using 1
+    have hs := ih.fun_add ((((hasDerivAt_id' t).fun_pow (m+1)).const_mul (coeff (m+1))).fun_mul (hj (m+1)))
+    convert! hs using 1
     simp only [Nat.cast_succ,Nat.add_sub_cancel,mul_one,←mul_assoc,coeff_rec]
     ring
 
@@ -829,10 +831,9 @@ theorem layer_identity (hf : ContDiff ℝ ∞ f) (h : Step κ) (i : Fin n)
   have he := ((h.1.differentiable (by simp) _).hasDerivAt.comp_hasFDerivAt x hd).fderiv
   change fderiv ℝ f x (axis 1 i) * deriv κ (1+t⁻¹*f x) =
     t * fderiv ℝ (κ ∘ (fun y => 1+t⁻¹*f y)) x (axis 1 i)
-  rw [he,ContinuousLinearMap.smul_apply,ContinuousLinearMap.smul_apply,smul_eq_mul,smul_eq_mul]
+  rw [he,smul_apply,smul_apply,smul_eq_mul,smul_eq_mul]
   have ht' := ht.1.ne'
   field_simp
-  exact mul_comm _ _
 
 theorem layer_tame (hK : IsCompact B) (hR : ∀ t, Small t → R t ⊆ B) (k : ℕ)
     (hf : ContDiff ℝ ∞ f) (h : Step κ) : Tame R k 0 (layer f κ) := by
@@ -1105,7 +1106,7 @@ theorem diagonal (P : ℕ → ℕ → Prop) (hp : ∀ m, ∀ᶠ j in atTop, P m 
       have h₀ := (hj j le_rfl).1
       have h₁ : m+1 ≤ l (j+1) := by
         rcases h₀.eq_or_lt with h|h
-        · rw [hl,← h,if_pos (fun i hi => (hj i (by omega)).2)]
+        · rw [hl,← h,ite_eq_left (fun i hi => (hj i (by omega)).2)]
         · exact h.trans_le (hm (Nat.le_succ _))
       exact eventually_atTop.2 ⟨j+1,fun i hi => h₁.trans (hm hi)⟩
   · filter_upwards [hp 0] with j hj
@@ -1159,7 +1160,8 @@ theorem radius_le (j : ℕ) : radius (j+1) ≤ radius j := by
   linarith [(radius_small (j+1)).1,radius_succ j]
 
 theorem radius_sum : Summable radius := by
-  simpa only [radius,pow_succ] using
+  change Summable (fun j : ℕ => (1/2:ℝ)^(j+1))
+  simpa only [pow_succ] using!
     (summable_geometric_of_lt_one (by norm_num : (0:ℝ) ≤ 1/2) (by norm_num)).mul_right (1/2)
 
 theorem radius_lim : Tendsto radius atTop (𝓝 0) := radius_sum.tendsto_atTop_zero
@@ -1364,10 +1366,9 @@ theorem smooth_extension_at (b : Rounded U) (hf : AllOrders U f) (z : Point n) :
     exact (packet_near b.domain (jet_start b.domain hf) (l 0+1) he).at'
   refine ⟨d.patch,isOpen_ball,mem_ball_self d.ρ.rIn_pos,_,
     h₀.add hsum,fun x hx hx' => ?_⟩
-  dsimp only
   rw [d.mask_eq (radius_small 0) hx hx',one_mul]
   apply telescope (u := fun j => u j x) (a := fun j => a j x)
-  · apply Summable.of_norm_bounded_eventually_nat radius radius_sum
+  · apply Summable.of_norm_bounded_eventually_nat radius_sum
     filter_upwards [hp 0] with j hj
     rw [Real.norm_eq_abs]
     exact hj [] le_rfl x

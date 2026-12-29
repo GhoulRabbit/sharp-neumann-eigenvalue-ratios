@@ -12,7 +12,7 @@ def assemble (g : Fin n → H) : Point n →L[ℝ] H :=
 
 theorem assemble_apply (g : Fin n → H) (w : Point n) :
     assemble g w = ∑ i, w i • g i := by
-  rw [assemble,ContinuousLinearMap.sum_apply]
+  rw [assemble,sum_apply]
   rfl
 
 theorem assemble_contDiffAt {g : Fin n → Point n → H} {t : Point n} {k : WithTop ℕ∞}
@@ -20,7 +20,7 @@ theorem assemble_contDiffAt {g : Fin n → Point n → H} {t : Point n} {k : Wit
     ContDiffAt ℝ k (fun u => assemble fun i => g i u) t := by
   apply ContDiffAt.sum
   intro i _
-  exact ((ContinuousLinearMap.smulRightL ℝ (Point n) H)
+  exact ((ContinuousLinearMap.smulRightL ℝ ℝ ℝ (Point n) H)
     (ContinuousLinearMap.proj (R := ℝ) (φ := fun _ => ℝ) i)).contDiff.contDiffAt.comp t (h i)
 
 variable {V K : Set (Point n)} {f : Point n → Point n → ℝ}
@@ -74,7 +74,7 @@ theorem Joint.deriv (h : Joint V K f) {t y : Point n} (ht : t ∈ V) (hy : y ∈
   rfl
 
 def pack (K : Set (Point n)) (f : Point n → Point n → ℝ) (t : Point n) : C(↥K,ℝ) :=
-  if h : ContinuousOn (f t) K then ⟨fun y => f t y.val,continuousOn_iff_continuous_restrict.mp h⟩ else 0
+  if h : ContinuousOn (f t) K then ⟨fun y => f t y.val,continuousOn_iff_continuous_domRestrict.mp h⟩ else 0
 
 theorem Joint.pack_eq (h : Joint V K f) {t : Point n} (ht : t ∈ V) (y : ↥K) :
     pack K f t y = f t y.val := by
@@ -82,11 +82,11 @@ theorem Joint.pack_eq (h : Joint V K f) {t : Point n} (ht : t ∈ V) (y : ↥K) 
     intro z hz
     exact ((h t ht z hz).continuousAt.comp
       (continuousAt_const.prodMk_nhds continuousAt_id)).continuousWithinAt
-  rw [pack,dif_pos hc]
+  rw [pack,dite_eq_left hc]
   rfl
 
 theorem Joint.pack_cont (h : Joint V K f) : ContinuousOn (pack K f) V := by
-  rw [continuousOn_iff_continuous_restrict]
+  rw [continuousOn_iff_continuous_domRestrict]
   apply ContinuousMap.continuous_of_continuous_uncurry
   have he : Function.uncurry (fun t : ↥V => fun y : ↥K => pack K f t y) =
       Function.uncurry f ∘ fun p => (p.1.val,p.2.val) :=
@@ -97,8 +97,8 @@ theorem Joint.pack_cont (h : Joint V K f) : ContinuousOn (pack K f) V := by
   intro p
   exact (h _ p.1.property _ p.2.property).continuousAt.comp
     (f := fun q : ↥V × ↥K => (q.1.val,q.2.val))
-    ((continuous_subtype_val.comp continuous_fst).prodMk
-      (continuous_subtype_val.comp continuous_snd)).continuousAt
+    ((continuous_subtypeVal.comp continuous_fst).prodMk
+      (continuous_subtypeVal.comp continuous_snd)).continuousAt
 
 end Henrot.Slide
 #print axioms Henrot.Slide.Joint.deriv

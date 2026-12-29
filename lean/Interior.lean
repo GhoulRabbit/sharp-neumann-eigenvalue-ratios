@@ -16,7 +16,7 @@ theorem aux_test (h : test Ω ψ) : Continuous (signal Ω (fun _ => 1) ψ) := by
     have hz : ψ (coords n v) = 0 := Classical.byContradiction fun hn =>
       hv (h.2.2 (subset_tsupport _ hn))
     change signal Ω (fun _ => 1) ψ v = (ψ (coords n v) : ℂ)
-    rw [signal,indicator_of_not_mem hv,hz,Complex.ofReal_zero]
+    rw [signal,indicator_of_notMem hv,hz,Complex.ofReal_zero]
   rw [he]
   exact Complex.continuous_ofReal.comp (h.1.continuous.comp (chart n).continuous)
 
@@ -27,7 +27,7 @@ theorem pair_change (F : Space n → ℂ) (ψ : Point n → ℝ) :
     (∫ v, F v * signal Ω (fun _ => 1) ψ v) =
       ∫ x in Ω, F ((chart n).symm x) * (ψ x:ℂ) := by
   let G := fun x => F ((coords n).symm x) * (ψ x:ℂ)
-  have he := EuclideanSpace.volume_preserving_measurableEquiv (Fin n)
+  have he := EuclideanSpace.volume_preserving_symm_measurableEquiv_toLp (Fin n)
   calc
     _ = ∫ v : Space n, Ω.indicator G (coords n v) := by
       apply integral_congr_ae
@@ -38,7 +38,7 @@ theorem pair_change (F : Space n → ℂ) (ψ : Point n → ℝ) :
       · rw [signal,indicator_of_mem hv,indicator_of_mem hv,one_mul]
         unfold G
         rw [MeasurableEquiv.symm_apply_apply]
-      rw [signal,indicator_of_not_mem hv,indicator_of_not_mem hv,mul_zero]
+      rw [signal,indicator_of_notMem hv,indicator_of_notMem hv,mul_zero]
     _ = _ := (he.integral_comp' (Ω.indicator G)).trans
       (integral_indicator b.domain.2.1.measurableSet)
 
@@ -53,7 +53,7 @@ theorem reconstruction (j : ℕ) (hp : test Ω ψ) :
   have he := spectrum_int b.domain d h j
   have hc : Continuous (𝓕⁻ (𝓕 f)) := by
     rw [show 𝓕⁻ (𝓕 f) = (𝓕 (𝓕 f)) ∘ Neg.neg from funext fun x =>
-      Real.fourierIntegralInv_eq_fourierIntegral_neg _ x]
+      Real.fourierInv_eq_fourier_neg _ x]
     have hh : Continuous (𝓕 (𝓕 f)) :=
       VectorFourier.fourierIntegral_continuous (L := innerₗ (Space n))
         Real.continuous_fourierChar continuous_inner he
@@ -88,7 +88,7 @@ theorem localized (j : ℕ) :
     obtain ⟨C,hC⟩ := b.domain.2.2.1.isCompact_closure.exists_bound_of_continuousOn
       h.1.continuous.continuousOn
     apply ((d.1 j).const_mul C).mono
-      ((d.1 j).1.mul h.1.continuous.aestronglyMeasurable)
+      ((d.1 j).aestronglyMeasurable.mul h.1.continuous.aestronglyMeasurable)
     filter_upwards [ae_restrict_mem b.domain.2.1.measurableSet] with x hx
     rw [Pi.mul_apply,norm_mul,norm_mul,mul_comm ‖C‖]
     exact mul_le_mul_of_nonneg_left ((hC x (subset_closure hx)).trans (Real.le_norm_self C))

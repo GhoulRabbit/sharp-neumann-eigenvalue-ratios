@@ -16,7 +16,7 @@ theorem small_bijective {f : E → E} (hf : Differentiable ℝ f) (h : Small f) 
     Function.Bijective f := by
   let g := fun z y => z + y - f y
   have hc (z) : ContractingWith ((1 : ℝ≥0) / 2) (g z) := by
-    refine ⟨by rw [←NNReal.coe_lt_coe];norm_num, lipschitzWith_of_nnnorm_fderiv_le (𝕜 := ℝ)
+    refine ⟨by rw [←NNReal.coe_lt_coe];norm_num, lipschitzWith_of_nnNorm_fderiv_le (𝕜 := ℝ)
       (((differentiable_const z).add differentiable_id).sub hf) ?_⟩
     intro x
     have hd := (hasFDerivAt_id (𝕜 := ℝ) x).const_add z
@@ -45,7 +45,7 @@ theorem Small.kernel {f : E → E} (h : Small f) (y v : E)
     (hv : fderiv ℝ f y v = 0) : v = 0 := by
   have ht := ((fderiv ℝ f y - ContinuousLinearMap.id ℝ E).le_opNorm v).trans
     (mul_le_mul_of_nonneg_right (h y) (norm_nonneg _))
-  rw [ContinuousLinearMap.sub_apply,hv,zero_sub,norm_neg,ContinuousLinearMap.id_apply] at ht
+  rw [sub_apply,hv,zero_sub,norm_neg,ContinuousLinearMap.id_apply] at ht
   exact norm_eq_zero.mp (by linarith [norm_nonneg v])
 
 variable {n : ℕ} {V K : Set (Point n)} {T : Point n → Point n → Point n}

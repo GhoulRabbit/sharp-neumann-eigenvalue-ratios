@@ -20,7 +20,7 @@ theorem shift_derivatives {f : Point n → ℝ} {g : Point n → Point n}
   have hgrad (y : Point n) (i : Fin n) : gradient (P.E φ) y i = D 1 i (P.E φ) y := by
     rw [D,axis,one_smul];rfl
   simp only [hgrad,lap,Finset.mul_sum]
-  rw [integral_finset_sum _ (fun i _ => hi i),integral_finset_sum _ (fun i _ => hj i),
+  rw [integral_finsetSum _ (fun i _ => hi i),integral_finsetSum _ (fun i _ => hj i),
     ←Finset.sum_neg_distrib]
   apply Finset.sum_congr rfl
   intro i _
@@ -34,7 +34,7 @@ def extend (f : Point n → ℝ) (y : Point n) := Ω.indicator f y + Ω.indicato
 include ho in
 theorem extend_L2 {f : Point n → ℝ} (hf : MemLp f 2 (volume.restrict Ω)) :
     MemLp (P.extend f) 2 volume := by
-  have hi := (memLp_indicator_iff_restrict ho.2.1.measurableSet).mpr hf
+  have hi := (memLp_indicator_iff_restrict ho.2.1.measurableSet.nullMeasurableSet).mpr hf
   exact hi.add (hi.comp_measurePreserving P.R_preserving)
 
 theorem test_integral (h : test W φ) (a : Point n → ℝ) :
@@ -47,7 +47,7 @@ include ho in
 theorem extend_integral (hW : IsDomain W) {f : Point n → ℝ}
     (hf : MemLp f 2 (volume.restrict Ω)) (h : test W φ) :
     (∫ y in W, P.extend f y * φ y) = ∫ y in Ω, f y * P.E φ y := by
-  have hi := (memLp_indicator_iff_restrict ho.2.1.measurableSet).mpr hf
+  have hi := (memLp_indicator_iff_restrict ho.2.1.measurableSet.nullMeasurableSet).mpr hf
   have ht := cont_memL2 hW.2.2.1 h.1.continuous
   have h₁ : Integrable (fun y => Ω.indicator f y * φ y) (volume.restrict W) :=
     (hi.restrict W).integrable_mul ht

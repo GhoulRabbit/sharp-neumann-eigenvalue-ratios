@@ -9,7 +9,7 @@ open Set MeasureTheory
 variable {n j k : ℕ} {Ω : Set (Point n)}
 
 theorem parameter_dimension (k : ℕ) : Module.finrank ℝ (Parameters k) = k+1 := by
-  simp [Parameters,Module.finrank_prod,Module.finrank_pi,add_comm]
+  simp [Parameters,Module.finrank_prod,add_comm]
 
 theorem separates {f : Parameters k →ₗ[ℝ] (Point n → ℝ)}
     (h : ∀ w, w ≠ 0 → 0 < mass Ω (f w)) {v w : Parameters k}
@@ -34,14 +34,14 @@ theorem zero_mode (ho : IsDomain Ω) : (0:ℝ) ∈ admissibleBounds Ω 0 := by
     have hc := chain_H1 (F := fun _ => w.1) (D := fun _ => 0)
       ho.2.2.1 (u := fun _ => (0:ℝ)) contDiff_const
       (fun t => hasDerivAt_const t w.1) continuous_const
-    simpa only [zero_mul] using hc
+    simpa only [zero_mul] using! hc
   · intro w hw
     have hp : w.1 ≠ 0 := by
       intro h
       exact hw (Prod.ext h (Subsingleton.elim _ _))
     have hh := mul_pos (sq_pos_of_ne_zero hp) (volume_pos ho)
     rw [←integral_const_mul] at hh
-    simpa only [mul_one] using hh
+    simpa only [mul_one] using! hh
   · intro w
     simp [energy]
 

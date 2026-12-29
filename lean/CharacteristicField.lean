@@ -36,7 +36,6 @@ theorem has_scaled_tangent (t : ℝ) {b : ℝ} (hb : 0 < b) (hu : b ≤ 1) :
   have h₂ : 1 < (1 + a^2) * r := by
     dsimp [a]
     field_simp
-    rw [lt_div_iff₀ (sq_pos_of_pos hr)]
     nlinarith only [hr, sq_nonneg r, mul_pos (sq_pos_of_pos hr) hr]
   have h₃ : B a < r :=
     lt_of_mul_lt_mul_left (h₁.trans h₂) (by positivity)
@@ -173,11 +172,11 @@ theorem field_derivatives {v z t : ℝ → ℝ} {x dv dz dt : ℝ}
   have hc := (derivC (t x)).comp x ht
   constructor
   · unfold F Fdot
-    convert ((hc.mul hz).add ((hv.mul hb).div_const 2)) using 1
+    convert! ((hc.fun_mul hz).fun_add ((hv.fun_mul hb).div_const 2)) using 1
     simp only [Function.comp_apply]
     ring
   · unfold G Gdot
-    convert ((hz.neg.mul hb).div_const 2) using 1
+    convert! ((hz.fun_neg.fun_mul hb).div_const 2) using 1
     simp only [Function.comp_apply]
     ring
 
@@ -187,6 +186,7 @@ theorem angle_derivative {f : ℝ → ℝ} {s a : ℝ} (hf : HasDerivAt f a s)
   have h : 1 + tan (f s)^2 = 1 / cos (f s)^2 := by
     rw [tan_eq_sin_div_cos]
     field_simp
+    exact cos_sq_add_sin_sq _
   rw [h]
   exact (hasDerivAt_tan hc).comp s hf
 
@@ -343,7 +343,7 @@ theorem absolute (n : ℕ) (s : ℝ) : |g.χ n s| ≤ 1 := by
 theorem weighted_integrable (n : ℕ) (hz : Measurable z) (hf : Integrable f μ) :
     Integrable (fun x => g.χ n (z x) * f x) μ :=
   hf.bdd_mul ((g.smooth n).continuous.measurable.comp hz).aestronglyMeasurable
-    ⟨1,fun _ => g.absolute n _⟩
+    (c := 1) (Eventually.of_forall fun _ => g.absolute n _)
 
 theorem weighted_limit (hz : Measurable z) (hp : ∀ᵐ x ∂μ, 0 < z x) (hf : Integrable f μ) :
     Tendsto (fun n => ∫ x, g.χ n (z x) * f x ∂μ) atTop (𝓝 (∫ x, f x ∂μ)) := by
@@ -466,21 +466,21 @@ theorem D_congr (he : u =ᶠ[𝓝 x] v) : D h i u x = D h i v x := by
 
 
 theorem D_neg (u : Point n → ℝ) (x : Point n) : D h i (fun y => -u y) x = -D h i u x := by
-  rw [D,D,fderiv_neg]; rfl
+  rw [D,D,fderiv_fun_neg]; rfl
 
 theorem D_add (hu : DifferentiableAt ℝ u x) (hv : DifferentiableAt ℝ v x) :
     D h i (fun y => u y + v y) x = D h i u x + D h i v x := by
-  rw [D,D,D,fderiv_add hu hv]; rfl
+  rw [D,D,D,fderiv_fun_add hu hv]; rfl
 
 theorem D_mul (hu : DifferentiableAt ℝ u x) (hv : DifferentiableAt ℝ v x) :
     D h i (fun y => u y * v y) x = u x * D h i v x + v x * D h i u x := by
-  rw [D,D,D,fderiv_mul hu hv]; rfl
+  rw [D,D,D,fderiv_fun_mul hu hv]; rfl
 
 theorem D_sum {α : Type*} [Fintype α] {g : α → Point n → ℝ}
     (hg : ∀ a, DifferentiableAt ℝ (g a) x) :
     D h i (fun y => ∑ a, g a y) x = ∑ a, D h i (g a) x := by
   unfold D
-  rw [fderiv_sum (fun a _ => hg a),ContinuousLinearMap.sum_apply]
+  rw [fderiv_fun_sum (fun a _ => hg a),sum_apply]
 
 theorem D_sq (hu : DifferentiableAt ℝ u x) :
     D h i (fun y => u y ^ 2) x = 2 * (u x * D h i u x) := by
@@ -506,7 +506,7 @@ theorem D2 (hu : ContDiffAt ℝ ∞ u x) :
 
 theorem D_comm (hu : ContDiffAt ℝ ∞ u x) : D h i (D h j u) x = D h j (D h i u) x := by
   rw [D2 h i j hu,D2 h j i hu]
-  exact hu.isSymmSndFDerivAt (by simp; exact WithTop.coe_le_coe.mpr (show (2:ℕ∞) ≤ ⊤ from le_top)) _ _
+  exact hu.isSymmSndFDerivAt (by simp) _ _
 
 theorem sq_smooth (hu : ContDiffAt ℝ ∞ u x) : ContDiffAt ℝ ∞ (sq h u) x :=
   ContDiffAt.sum fun i _ => (D_smooth h i hu).pow 2
@@ -592,7 +592,7 @@ theorem D2_cont (hu : ContDiff ℝ ∞ u) : Continuous (D h i (D h i u)) :=
     (D_smooth h i (D_smooth h i hu.contDiffAt)).continuousAt
 
 theorem lap_cont (hu : ContDiff ℝ ∞ u) : Continuous (lap h u) :=
-  continuous_finset_sum _ fun j _ => D2_cont h j hu
+  continuous_finsetSum _ fun j _ => D2_cont h j hu
 
 theorem by_parts (hu : ContDiff ℝ ∞ u) (hφ : test Ω v) :
     (∫ y in Ω, D h i u y * D h i v y) = -(∫ y in Ω, D h i (D h i u) y * v y) := by
@@ -607,11 +607,11 @@ theorem by_parts (hu : ContDiff ℝ ∞ u) (hφ : test Ω v) :
 
 theorem partial_pairing (hu : ContDiff ℝ ∞ u) (ho : IsDomain Ω) (hφ : test Ω v) :
     (∫ y in Ω, ∑ i, D h i u y * D h i v y) = -(∫ y in Ω, lap h u y * v y) := by
-  have h₁ (i : Fin n) := int_compact ho ((D_cont h i hu).mul (D_cont h i hφ.1))
-  have h₂ (i : Fin n) := int_compact ho ((D2_cont h i hu).mul hφ.1.continuous)
+  have h₁ (i : Fin n) := int_compact ho ((D_cont h i hu).fun_mul (D_cont h i hφ.1))
+  have h₂ (i : Fin n) := int_compact ho ((D2_cont h i hu).fun_mul hφ.1.continuous)
   unfold lap
   simp only [Finset.sum_mul]
-  rw [integral_finset_sum _ (fun i _ => h₁ i),integral_finset_sum _ (fun i _ => h₂ i),
+  rw [integral_finsetSum _ (fun i _ => h₁ i),integral_finsetSum _ (fun i _ => h₂ i),
     ←Finset.sum_neg_distrib]
   exact Finset.sum_congr rfl fun j _ => by_parts h j hu hφ
 
@@ -640,8 +640,8 @@ theorem pointwise (e : Eigen Ω u c) (hu : ContDiff ℝ ∞ u) (hx : x ∈ Ω) :
     rw [div_pow,one_pow,sq_sqrt e.pos.le,div_mul_cancel₀ _ e.pos.ne']
   rw [integral_const_mul,h₁,←mul_assoc,h₄,one_mul] at h₂
   simp only [Pi.add_apply,add_mul]
-  rw [integral_add (int_compact e.domain (hl.mul hφ.1.continuous))
-    (int_compact e.domain (hu.continuous.mul hφ.1.continuous)),h₂,add_neg_cancel]
+  rw [integral_add (int_compact e.domain (hl.fun_mul hφ.1.continuous))
+    (int_compact e.domain (hu.continuous.fun_mul hφ.1.continuous)),h₂,add_neg_cancel]
 
 end Henrot.Euclid
 #print axioms Henrot.Euclid.distribution_zero
@@ -687,18 +687,18 @@ theorem shrink_integral (p : Point n) (Ω : Set (Point n)) (hr : 0 < r) (f : Poi
 theorem shrink_gradient (hf : ContDiff ℝ 1 f) (p : Point n) (r : ℝ)
     (x : Point n) (i : Fin n) :
     gradient (f ∘ shrink p r) x i = r * gradient f (shrink p r x) i := by
-  have hh := (shrink_smooth p r).differentiable le_rfl
+  have hh := (shrink_smooth p r).differentiable one_ne_zero
   have hs : fderiv ℝ (shrink p r) x = r • ContinuousLinearMap.id ℝ (Point n) := by
     unfold shrink
-    rw [fderiv_const_add,fderiv_const_smul (differentiableAt_id'.sub_const p)]
-    rw [fderiv_sub_const,fderiv_id']
+    rw [fderiv_const_add,fderiv_fun_const_smul (differentiableAt_fun_id.sub_const p)]
+    rw [fderiv_sub_const,fderiv_fun_id]
   unfold gradient
-  rw [fderiv_comp x (hf.differentiable le_rfl _) (hh x),hs,ContinuousLinearMap.comp_apply,
-    ContinuousLinearMap.smul_apply,ContinuousLinearMap.id_apply,map_smul,smul_eq_mul]
+  rw [fderiv_comp x (hf.differentiable one_ne_zero _) (hh x),hs,ContinuousLinearMap.comp_apply,
+    smul_apply,ContinuousLinearMap.id_apply,map_smul,smul_eq_mul]
 
 theorem gradEnergy_cont (hf : ContDiff ℝ 1 f) : Continuous (gradEnergy f) := by
-  have h := hf.continuous_fderiv le_rfl
-  exact continuous_finset_sum _ fun _ _ => (h.clm_apply continuous_const).pow 2
+  have h := hf.continuous_fderiv one_ne_zero
+  exact continuous_finsetSum _ fun _ _ => (h.clm_apply continuous_const).pow 2
 
 theorem gradEnergy_nn (f : Point n → ℝ) (x : Point n) : 0 ≤ gradEnergy f x :=
   Finset.sum_nonneg fun _ _ => sq_nonneg _
@@ -720,8 +720,8 @@ theorem grad_direction {D : ℝ} (hf : ContDiff ℝ 1 f) {p x : Point n}
     deriv (fun s => f (shrink p s x)^2) t ≤
       f (shrink p t x)^2 + D * gradEnergy f (shrink p t x) := by
   have h : HasDerivAt (fun s => shrink p s x) (x-p) t := by
-    simpa only [one_smul] using (((hasDerivAt_id' t).smul_const (x-p)).const_add p)
-  have h₁ := ((hf.differentiable le_rfl (shrink p t x)).hasFDerivAt.comp_hasDerivAt t h).pow 2
+    simpa only [one_smul] using! (((hasDerivAt_id' t).smul_const (x-p)).const_add p)
+  have h₁ := ((hf.differentiable one_ne_zero (shrink p t x)).hasFDerivAt.comp_hasDerivAt t h).fun_pow 2
   change deriv (fun s => (f ∘ fun s => shrink p s x) s ^ 2) t ≤ _
   rw [h₁.deriv,grad_decomp]
   let y := shrink p t x
@@ -770,7 +770,7 @@ theorem on_ray (hf : ContDiff ℝ 1 f) {x : Point n} (hd : radiusSq p x ≤ D) (
   have h₁ := intervalIntegral.integral_mono_on hr ic (it.intervalIntegrable (μ := volume) r 1)
     (fun t _ => grad_direction hf hd t)
   have h₂ := intervalIntegral.integral_eq_sub_of_hasDerivAt
-    (fun t _ => (hc.differentiable le_rfl t).hasDerivAt) ic
+    (fun t _ => (hc.differentiable one_ne_zero t).hasDerivAt) ic
   rw [h₂,intervalIntegral.integral_of_le hr] at h₁
   simp only [k,shrink_one] at h₁
   linarith only [h₁]
@@ -795,7 +795,7 @@ theorem shell_estimate (ho : IsDomain U) (hp : p ∈ U) (hr : 0 < r) (_hu : r �
     (Euclid.int_compact ho (shell_cont D hf)) hn)
   have he : (∫ x in U, shellCost D f x) = mass U f + D * energy U (gradient f) := by
     unfold shellCost
-    rw [integral_add (Euclid.int_compact ho (hf.continuous.pow 2))
+    rw [integral_add (Euclid.int_compact ho (hf.continuous.fun_pow 2))
       ((Euclid.int_compact ho (gradEnergy_cont hf)).const_mul D),integral_const_mul]
     rfl
   rw [←he]
@@ -821,7 +821,7 @@ theorem shell_fubini (ho : IsDomain U) (hp : p ∈ U) (hr : 0 < r) (hu : r ≤ 1
   rw [integral_integral_swap hi]
   let L := (r^n)⁻¹ * (mass U f + D * energy U (gradient f))
   have h₁ : (∫ t in Ioc r 1, ∫ x in U, g x t) ≤ ∫ _t in Ioc r 1, L := by
-    apply integral_mono_ae hi.integral_prod_right (integrableOn_const.mpr (Or.inr measure_Ioc_lt_top))
+    apply integral_mono_ae hi.integral_prod_right (integrableOn_const measure_Ioc_lt_top.ne)
     filter_upwards [ae_restrict_mem measurableSet_Ioc] with t ht
     exact shell_estimate ho hp hr hu hd hf ⟨ht.1.le,ht.2⟩
   rw [setIntegral_const,Measure.real,Real.volume_Ioc,ENNReal.toReal_ofReal (sub_nonneg.mpr hu),
@@ -878,7 +878,7 @@ theorem D2_sq (hu : ∀ᶠ y in 𝓝 x, ContDiffAt ℝ ∞ u y) :
     hu.mono fun _ hy => D_sq h i (hy.differentiableAt (by simp))
   have hd := hu.self_of_nhds.differentiableAt (by simp)
   have hd' := D_diff h i hu.self_of_nhds
-  rw [D_congr h i he,D_mul h i (differentiableAt_const _) (hd.mul hd'),
+  rw [D_congr h i he,D_mul h i (differentiableAt_const _) (hd.fun_mul hd'),
     D_const,D_mul h i hd hd']
   ring
 
@@ -1208,16 +1208,16 @@ def ray (i : Height) : Start := ⟨f.a,i,f.θ i,i.2,f.arc i i.2⟩
 
 theorem Cθ : Continuous fun i : Height => f.θ i :=
   continuous_iff_continuousAt.mpr fun i =>
-    (f.smooth i i.2).continuousAt.comp continuous_subtype_val.continuousAt
+    (f.smooth i i.2).continuousAt.comp continuous_subtypeVal.continuousAt
 
 theorem Cm : Continuous fun i => (f.ray i).m :=
-  continuous_subtype_val.div (continuous_cos.comp f.Cθ) fun i => (f.ray i).cp.ne'
+  continuous_subtypeVal.div (continuous_cos.comp f.Cθ) fun i => (f.ray i).cp.ne'
 
 theorem Cb : Continuous fun i => (f.ray i).b := by
   have ht : Continuous fun i : Height => tan (f.θ i) :=
     continuous_iff_continuousAt.mpr fun i =>
       ((continuousAt_tan (x := f.θ i)).mpr (f.ray i).cp.ne').comp (f := fun i : Height => f.θ i) f.Cθ.continuousAt
-  exact (continuous_const.sub (continuous_subtype_val.mul ht)).div (continuous_cos.comp f.Cθ)
+  exact (continuous_const.sub (continuous_subtypeVal.mul ht)).div (continuous_cos.comp f.Cθ)
     fun i => (f.ray i).cp.ne'
 
 theorem Clast : Continuous fun i => (f.ray i).last := by
@@ -1239,7 +1239,7 @@ theorem Ctime (v : ℝ) : Continuous fun i => (f.ray i).elapsed v := by
       ((continuous_const (y := min v f.a)).max (f.CV f.Clast)))
     (fun i => (f.ray i).scaled_anti v) (fun i => (f.ray i).frac_mem v)
     (fun i => (f.ray i).scaled_root v)
-  simpa only [Start.scaled] using h.mul f.Clast
+  simpa only [Start.scaled] using! h.fun_mul f.Clast
 
 theorem Cheight (v : ℝ) : Continuous fun i => (f.ray i).height v :=
   f.CZ (f.Ctime v)
@@ -1320,12 +1320,12 @@ theorem elapsed_d {v : ℝ} (hv : v < j.a) (h : 0 < j.height v) :
 
 theorem phase_d {v : ℝ} (hv : v < j.a) (h : 0 < j.height v) :
     HasDerivAt j.phase (1 / j.height v) v := by
-  convert (j.deriv_angle (j.elapsed v)).comp v (j.elapsed_d hv h) using 1
+  convert! (j.deriv_angle (j.elapsed v)).comp v (j.elapsed_d hv h) using 1
   simp [one_div]
 
 theorem height_d {v : ℝ} (hv : v < j.a) (h : 0 < j.height v) :
     HasDerivAt j.height (v / j.height v - 2*tan (j.phase v)) v := by
-  convert (j.deriv_Z (j.elapsed v)).comp v (j.elapsed_d hv h) using 1
+  convert! (j.deriv_Z (j.elapsed v)).comp v (j.elapsed_d hv h) using 1
   rw [j.speed _ (cos_pos_of_mem_Ioo (j.phase_range h)).ne', j.reaches hv.le h]
   change v / j.height v - 2*tan (j.phase v) =
     (-v + 2*j.height v*tan (j.phase v)) * (-j.height v)⁻¹
@@ -1413,11 +1413,11 @@ theorem Ftop : j.F j.θ = j.a := by rw [F,sub_self,j.V_start]
 theorem Gtop : j.G j.θ = j.ξ := by rw [G,sub_self,j.Z_start]
 
 theorem Fd (y : ℝ) : HasDerivAt j.F (j.G y) y := by
-  convert (j.deriv_V (j.θ-y)).comp y ((hasDerivAt_id' y).const_sub j.θ) using 1
+  convert! (j.deriv_V (j.θ-y)).comp y ((hasDerivAt_id' y).const_sub j.θ) using 1
   rw [G]; ring
 
 theorem Gd (y : ℝ) : HasDerivAt j.G (j.P y) y := by
-  convert (j.deriv_Z (j.θ-y)).comp y ((hasDerivAt_id' y).const_sub j.θ) using 1
+  convert! (j.deriv_Z (j.θ-y)).comp y ((hasDerivAt_id' y).const_sub j.θ) using 1
   rw [P]; ring
 
 theorem Peq {y : ℝ} (hc : cos y ≠ 0) :
@@ -1479,7 +1479,7 @@ theorem quotient_rises {r b x : ℝ} (hx : x ∈ Ioo (j.θ-j.last) j.θ)
     rw [interior_Icc] at hy
     have h₁ := hg y ⟨hy.1.le,hy.2.le⟩
     change 0 < deriv (fun y => j.U r b y / j.G y) y
-    rw [((j.Ud r b y).div (j.Gd y) h₁.ne').deriv]
+    rw [((j.Ud r b y).fun_div (j.Gd y) h₁.ne').deriv]
     exact div_pos (hp y ⟨hy.1,hy.2.le⟩) (sq_pos_of_pos h₁)
   exact h (left_mem_Icc.mpr hx.2.le) (right_mem_Icc.mpr hx.2.le) hx.2
 
@@ -1582,7 +1582,7 @@ theorem first (i : Height) (y : ℝ) :
   have hb := ((f.smooth_b i.2).differentiableAt (by simp)).hasDerivAt
   have hR : HasDerivAt (fun x => f.R (x,y))
       ((f.ray i).uR (f.r i) (f.s i) y) i.val := by
-    convert hm.sub (hb.mul ((f.theta_d i).sub_const y)) using 1
+    convert! hm.fun_sub (hb.fun_mul ((f.theta_d i).sub_const y)) using 1
     unfold Start.uR r s
     change deriv f.m i - f.b i*deriv f.θ i - deriv f.b i*(f.θ i-y) = _
     ring
@@ -1673,7 +1673,7 @@ theorem small (v : ℝ) (h : j.θ < 0) :
     _ ≤ j.ξ + |j.a| * j.length := by
       have h₁ : j.ξ * tan j.θ - j.a ≤ |j.a| := by
         linarith only [mul_neg_of_pos_of_neg j.pos ht,neg_le_abs j.a]
-      exact add_le_add_left (mul_le_mul h₁ (hl.le.trans j.last_le) hn (abs_nonneg _)) _
+      exact add_le_add_right (mul_le_mul h₁ (hl.le.trans j.last_le) hn (abs_nonneg _)) _
 
 
 theorem large_strip {d c : ℝ} (hξ : 1 ≤ j.ξ) (_hd : 0 < d)
@@ -1778,7 +1778,7 @@ theorem covers {v z : ℝ} (hv : v ≤ f.a) (hz : 0 < z) :
       (f.ray i).V t = v ∧ (f.ray i).Z t = z := by
   obtain ⟨i,hi⟩ := f.below v hz
   obtain ⟨j,hj⟩ := f.above v hz
-  letI : PreconnectedSpace Height := Subtype.preconnectedSpace isPreconnected_Ioi
+  let : PreconnectedSpace Height := Subtype.preconnectedSpace isPreconnected_Ioi
   obtain ⟨k,hk⟩ := intermediate_value_univ i j (f.Cheight v) (show z ∈ Icc
     ((f.ray i).height v) ((f.ray j).height v) from ⟨hi.le,hj.le⟩)
   have hp : 0 < (f.ray k).height v := hz.trans_eq hk.symm
@@ -1812,7 +1812,7 @@ def φ (p : ℝ × ℝ) := (f.ray (f.index p)).phase p.1
 
 theorem index_height {p : ℝ × ℝ} (hp : p ∈ f.Domain) :
     (f.ray (f.index p)).height p.1 = p.2 := by
-  rw [index,dif_pos hp]; exact (f.exists_index hp).choose_spec
+  rw [index,dite_eq_left hp]; exact (f.exists_index hp).choose_spec
 
 theorem index_pos {p : ℝ × ℝ} (hp : p ∈ f.Domain) :
     0 < (f.ray (f.index p)).height p.1 := hp.2.trans_eq (f.index_height hp).symm
@@ -1910,9 +1910,10 @@ theorem pair_equiv {L : (ℝ × ℝ) →L[ℝ] (ℝ × ℝ)} {a b c d : ℝ}
     ∃ e : (ℝ × ℝ) ≃L[ℝ] (ℝ × ℝ), (e : (ℝ × ℝ) →L[ℝ] (ℝ × ℝ)) = L := by
   have he (x y : ℝ) : L (x,y) = (x*a+y*c,x*b+y*d) := by
     rw [linear_pair,h₁,h₂]; rfl
-  have hker : LinearMap.ker L = ⊥ := by
+  have hker : LinearMap.ker L.toLinearMap = ⊥ := by
     rw [LinearMap.ker_eq_bot']
     rintro ⟨x,y⟩ h
+    change L (x, y) = 0 at h
     rw [he] at h
     have hx : x*a+y*c = 0 := congrArg Prod.fst h
     have hy : x*b+y*d = 0 := congrArg Prod.snd h
@@ -1923,12 +1924,14 @@ theorem pair_equiv {L : (ℝ × ℝ) →L[ℝ] (ℝ × ℝ)} {a b c d : ℝ}
     · change y = 0
       apply (mul_eq_zero.mp (show y*(b*c-a*d) = 0 from ?_)).resolve_right hd
       linear_combination b * hx - a * hy
-  have hsurj : LinearMap.range L = ⊤ := by
+  have hsurj : LinearMap.range L.toLinearMap = ⊤ := by
     rw [LinearMap.range_eq_top]
     rintro ⟨x,y⟩
     refine ⟨((y*c-x*d)/(b*c-a*d),(b*x-a*y)/(b*c-a*d)),?_⟩
+    change L ((y*c-x*d)/(b*c-a*d),(b*x-a*y)/(b*c-a*d)) = (x,y)
     rw [he]
-    apply Prod.ext <;> simp only <;> field_simp <;> ring
+    apply Prod.ext <;> simp only [div_mul_eq_mul_div, ← add_div] <;>
+      apply (div_eq_iff hd).2 <;> ring
   exact ⟨ContinuousLinearEquiv.ofBijective L hker hsurj,rfl⟩
 
 namespace Start
@@ -2027,15 +2030,15 @@ theorem regular_inverse {S : (ℝ × ℝ) → (ℝ × ℝ)} {p : ℝ × ℝ}
     (he : HasFDerivAt S (e : (ℝ × ℝ) →L[ℝ] (ℝ × ℝ)) p) :
     ∃ T : (ℝ × ℝ) → (ℝ × ℝ), ContDiffAt ℝ ∞ T (S p) ∧ T (S p) = p ∧
       (∀ᶠ q in 𝓝 (S p), S (T q) = q) ∧ (∀ᶠ u in 𝓝 p, T (S u) = u) := by
-  have hn : 1 ≤ (∞ : WithTop ℕ∞) := by simp
-  let H := h.toPartialHomeomorph S he hn
+  have hn : (∞ : WithTop ℕ∞) ≠ 0 := by simp
+  let H := h.toOpenPartialHomeomorph S he hn
   refine ⟨h.localInverse he hn, h.to_localInverse he hn,
     h.localInverse_apply_image he hn,?_,?_⟩
   · filter_upwards [H.open_target.mem_nhds
-      (h.image_mem_toPartialHomeomorph_target he hn)] with q hq
+      (h.image_mem_toOpenPartialHomeomorph_target he hn)] with q hq
     exact H.right_inv hq
   · filter_upwards [H.open_source.mem_nhds
-      (h.mem_toPartialHomeomorph_source he hn)] with u hu
+      (h.mem_toOpenPartialHomeomorph_source he hn)] with u hu
     exact H.left_inv hu
 
 namespace Family
@@ -2118,7 +2121,7 @@ theorem transition_mono : Monotone smoothTransition := by
     · rw [expNegInvGlue.zero_of_nonpos h]
       exact expNegInvGlue.nonneg _
     have h' := h.trans_le hxy
-    simp only [expNegInvGlue,if_neg (not_le.mpr h),if_neg (not_le.mpr h')]
+    simp only [expNegInvGlue,ite_eq_right (not_le.mpr h),ite_eq_right (not_le.mpr h')]
     exact exp_le_exp.mpr (neg_le_neg (by simpa only [one_div] using one_div_le_one_div_of_le h hxy))
   intro x y hxy
   rw [smoothTransition,smoothTransition,div_le_div_iff₀
@@ -2181,9 +2184,9 @@ theorem curtain_above {u : ℝ} (hu : 2 < u) : deriv curtain u = 0 := by
 
 theorem gate_deriv (n : ℕ) (s : ℝ) :
     deriv (gateFun n) s = deriv curtain (((n:ℝ)+1)*s) * ((n:ℝ)+1) := by
-  have h := ((curtain_smooth.differentiable le_rfl
+  have h := ((curtain_smooth.differentiable one_ne_zero
     (((n:ℝ)+1)*s)).hasDerivAt.comp s ((hasDerivAt_id' s).const_mul ((n:ℝ)+1))).deriv
-  simpa only [mul_one] using h
+  simpa only [mul_one] using! h
 
 theorem gate_bound :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ n s, |s * deriv (gateFun n) s| ≤ C := by
@@ -2238,8 +2241,8 @@ theorem lift_B {g f : ℝ → ℝ} {x : ℝ} (hf : ContDiffAt ℝ ∞ f x)
     (he : ∀ᶠ s in 𝓝 x, B (g s) = f s) : ContDiffAt ℝ ∞ g x := by
   have h := smooth_B.contDiffAt (x := g x)
   have h' := (derivB (g x)).hasFDerivAt_equiv (dB_pos _).ne'
-  have hn : 1 ≤ (∞ : WithTop ℕ∞) := by simp
-  let H := h.toPartialHomeomorph B h' hn
+  have hn : (∞ : WithTop ℕ∞) ≠ 0 := by simp
+  let H := h.toOpenPartialHomeomorph B h' hn
   let T := h.localInverse h' hn
   have hT : ContDiffAt ℝ ∞ T (f x) := by
     rw [← he.self_of_nhds]
@@ -2247,7 +2250,7 @@ theorem lift_B {g f : ℝ → ℝ} {x : ℝ} (hf : ContDiffAt ℝ ∞ f x)
   have h₁ : ∀ᶠ y in 𝓝 (f x), B (T y) = y := by
     rw [← he.self_of_nhds]
     filter_upwards [H.open_target.mem_nhds
-      (h.image_mem_toPartialHomeomorph_target h' hn)] with y hy
+      (h.image_mem_toOpenPartialHomeomorph_target h' hn)] with y hy
     exact H.right_inv hy
   apply (hT.comp x hf).congr_of_eventuallyEq
   filter_upwards [he,hf.continuousAt.preimage_mem_nhds h₁] with y hy hy'
@@ -2258,7 +2261,7 @@ def scaled (n : ℕ) (t z : ℝ) :=
 
 theorem scaled_eq (n : ℕ) (t : ℝ) {z : ℝ} (hz : 0 < z) :
     B (scaled n t z) = mask n z * B t := by
-  rw [scaled,dif_pos hz]
+  rw [scaled,dite_eq_left hz]
   exact (has_scaled_tangent t (mask_pos n hz) (mask_le n z)).exists.choose_spec
 
 theorem scaled_smooth (n : ℕ) (t : ℝ) {z : ℝ} (hz : 0 < z) :
@@ -2353,7 +2356,7 @@ theorem transport {p : ℝ × ℝ} (hp : p ∈ f.interiorDomain) :
       (cos_pos_of_mem_Ioo (f.φ_range (f.interior_mem hp))).ne'
   have he : fderiv ℝ f.slope p = (1 + f.slope p ^ 2) • fderiv ℝ f.φ p :=
     (hd.comp_hasFDerivAt p (h.differentiableAt (by simp)).hasFDerivAt).fderiv
-  rw [tv,tz,he,ContinuousLinearMap.smul_apply,ContinuousLinearMap.smul_apply,
+  rw [tv,tz,he,smul_apply,smul_apply,
     smul_eq_mul,smul_eq_mul]
   exact tangent_characteristic hc hs
 
@@ -2376,7 +2379,7 @@ theorem line_zero (x : Point n) : line h i x 0 = x := by simp [line]
 theorem along (hu : DifferentiableAt ℝ u x) :
     HasDerivAt (fun s => u (line h i x s)) (D h i u x) 0 := by
   have hl : HasDerivAt (line h i x) (axis h i) 0 := by
-    simpa only [one_smul] using (((hasDerivAt_id' (0:ℝ)).smul_const
+    simpa only [one_smul] using! (((hasDerivAt_id' (0:ℝ)).smul_const
       (axis h i)).const_add x)
   have hh : HasFDerivAt u (fderiv ℝ u x) (line h i x 0) := by
     rw [line_zero]; exact hu.hasFDerivAt
@@ -2470,7 +2473,6 @@ theorem mix_uz (hu : ContDiffAt ℝ ∞ u x) (hz : 0 < z h u x) :
   intro i _
   rw [D_radial h i hu hz,e]
   field_simp
-  exact mul_comm _ _
 
 theorem sq_z (hu : ContDiffAt ℝ ∞ u x) (hz : 0 < z h u x) :
     sq h (z h u) x = gradSq (e h u x) (M h u x) := by
@@ -2524,7 +2526,7 @@ theorem div_linear (hu : ContDiffAt ℝ ∞ u x) (hv : ContDiffAt ℝ ∞ v x)
   apply Finset.sum_congr rfl
   intro i _
   have hm := D_UW h i f h₁ h₂ hp
-  rw [D_add h i (hf.mul (D_diff h i hu)) (hg.mul (D_diff h i hv)),
+  rw [D_add h i (hf.fun_mul (D_diff h i hu)) (hg.fun_mul (D_diff h i hv)),
     D_mul h i hf (D_diff h i hu),D_mul h i hg (D_diff h i hv),hm.1,hm.2]
   ring
 

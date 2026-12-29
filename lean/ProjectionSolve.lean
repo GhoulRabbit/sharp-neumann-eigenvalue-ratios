@@ -25,15 +25,15 @@ theorem projector (K : Set H) : ∃ P : H →L[ℝ] H,
     (∀ y ∈ K, P y = 0) ∧ (∀ y, (∀ z ∈ K, ⟪y,z⟫_ℝ = 0) → P y = y) := by
   have hc : IsClosed (perp K : Set H) := by
     change IsClosed {x | ∀ v ∈ K, ⟪x,v⟫_ℝ = 0}
-    simp only [setOf_forall]
+    simp only [Set.ofPred_forall]
     exact isClosed_iInter fun _ => isClosed_iInter fun _ =>
       isClosed_eq (continuous_id.inner continuous_const) continuous_const
-  letI : CompleteSpace (perp K) := hc.completeSpace_coe
-  refine ⟨(perp K).subtypeL.comp (perp K).orthogonalProjection,?_,?_⟩
+  let : CompleteSpace (perp K) := hc.completeSpace_coe
+  refine ⟨(perp K).subtypeL.comp (perp K).orthogonalProjectionOnto,?_,?_⟩
   · intro y hy
     have hh : y ∈ (perp K)ᗮ := (Submodule.mem_orthogonal _ _).mpr fun v hv => hv y hy
-    rw [ContinuousLinearMap.comp_apply,(Submodule.orthogonalProjection_eq_zero_iff.mpr hh),map_zero]
-  · exact fun y hy => Submodule.orthogonalProjection_eq_self_iff.mpr hy
+    rw [ContinuousLinearMap.comp_apply,(Submodule.orthogonalProjectionOnto_eq_zero_iff.mpr hh),map_zero]
+  · exact fun y hy => (Submodule.starProjection_eq_self_iff (K := perp K)).mpr hy
 
 theorem solve_near_zero {V : Set E} (hv : IsOpen V) (hv₀ : (0:E) ∈ V)
     (K : Set H) (L R : E → H →L[ℝ] H) (B : E → Z →L[ℝ] H)
@@ -51,8 +51,8 @@ theorem solve_near_zero {V : Set E} (hv : IsOpen V) (hv₀ : (0:E) ∈ V)
   have ha₀ : A 0 = 1 := by
     apply ContinuousLinearMap.ext
     intro y
-    simp only [A,Q,hl₀,hr₀,ContinuousLinearMap.add_apply,ContinuousLinearMap.comp_apply,
-      ContinuousLinearMap.one_apply,ContinuousLinearMap.sub_apply]
+    simp only [A,Q,hl₀,hr₀,add_apply,ContinuousLinearMap.comp_apply,
+      ContinuousLinearMap.one_def,ContinuousLinearMap.id_apply,sub_apply]
     abel
   have ha' : ContinuousOn A V := fun t ht => (ha t ht).continuousAt.continuousWithinAt
   let W := V ∩ A ⁻¹' {a | IsUnit a}
@@ -67,14 +67,16 @@ theorem solve_near_zero {V : Set E} (hv : IsOpen V) (hv₀ : (0:E) ∈ V)
     have h₁ : P (R t y - B t z) = R t y - B t z :=
       hq _ fun w hw' => by rw [inner_sub_left,hz w hw',sub_self]
     have h₂ : Q (R t y - B t z) = 0 := by
-      rw [show Q = 1-P from rfl,ContinuousLinearMap.sub_apply,ContinuousLinearMap.one_apply,h₁,sub_self]
+      rw [show Q = 1-P from rfl,sub_apply,ContinuousLinearMap.one_def,ContinuousLinearMap.id_apply,h₁,sub_self]
     have h₃ : A t y = Q (B t z) := by
       rw [map_sub,sub_eq_zero] at h₂
       unfold A
-      rw [ContinuousLinearMap.add_apply,ContinuousLinearMap.comp_apply,
+      rw [add_apply,ContinuousLinearMap.comp_apply,
         hp _ hy,zero_add,ContinuousLinearMap.comp_apply,h₂]
     change y = Ring.inverse (A t) (Q (B t z))
-    rw [←h₃,←ContinuousLinearMap.mul_apply,Ring.inverse_mul_cancel _ (show IsUnit (A t) from ht.2)]
+    rw [←h₃]
+    change y = (Ring.inverse (A t) * A t) y
+    rw [Ring.inverse_mul_cancel _ (show IsUnit (A t) from ht.2)]
     rfl
 
 end Henrot.Slide

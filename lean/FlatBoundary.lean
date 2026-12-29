@@ -60,7 +60,8 @@ theorem interval_patch {U : Set (Point 1)} (b : Rounded U)
   rw [he,b.level hx,smul_eq_mul,smul_eq_mul] at hc
   have hp' : b.F p < 1 := by rw [b.set] at hp;exact hp
   rw [b.set]
-  exact hc.trans_lt (by nlinarith only [ht,hp'])
+  change b.F y < (1 : ℝ)
+  exact hc.trans_lt (by linarith only [mul_lt_mul_of_pos_left hp' ht])
 
 theorem boundary_one : BoundaryRegularity 1 := by
   intro U b _ q h x hx

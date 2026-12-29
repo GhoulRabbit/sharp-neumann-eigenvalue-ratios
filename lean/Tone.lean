@@ -13,7 +13,7 @@ def phase (w : Point n) : Point n →L[ℝ] ℝ :=
 def tone (w : Point n) (t : ℝ) (x : Point n) := Real.cos (phase w x+t)
 
 theorem phase_apply (w x : Point n) : phase w x = ∑ i, w i * x i := by
-  simp only [phase,ContinuousLinearMap.sum_apply,ContinuousLinearMap.smul_apply,smul_eq_mul,
+  simp only [phase,sum_apply,smul_apply,smul_eq_mul,
     ContinuousLinearMap.proj_apply]
 
 theorem phase_axis (w : Point n) (i : Fin n) : phase w (axis 1 i) = w i := by
@@ -49,7 +49,7 @@ theorem D2_mul {v : Point n → ℝ} (hφ : ContDiff ℝ ∞ φ) (hv : ContDiff 
   have h₄ := D_diff 1 i (hv.contDiffAt (x := x))
   have he : D 1 i (fun y => φ y * v y) = fun y => φ y*D 1 i v y + v y*D 1 i φ y :=
     funext fun y => D_mul 1 i (h₁ y) (h₂ y)
-  rw [he,D_add 1 i ((h₁ x).mul h₄) ((h₂ x).mul h₃),D_mul 1 i (h₁ x) h₄,
+  rw [he,D_add 1 i ((h₁ x).fun_mul h₄) ((h₂ x).fun_mul h₃),D_mul 1 i (h₁ x) h₄,
     D_mul 1 i (h₂ x) h₃]
   ring
 

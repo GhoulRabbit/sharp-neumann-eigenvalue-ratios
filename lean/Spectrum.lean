@@ -14,7 +14,7 @@ open scoped FourierTransform ContDiff InnerProductSpace
 variable {n : ℕ} {Ω : Set (Point n)} {φ : Point n → ℝ} {u : ℕ → Point n → ℝ}
 
 abbrev Space (n : ℕ) := EuclideanSpace ℝ (Fin n)
-abbrev coords (n : ℕ) : Space n ≃ᵐ Point n := EuclideanSpace.measurableEquiv (Fin n)
+abbrev coords (n : ℕ) : Space n ≃ᵐ Point n := (MeasurableEquiv.toLp 2 (Fin n → ℝ)).symm
 abbrev chart (n : ℕ) : Space n ≃L[ℝ] Point n :=
   PiLp.continuousLinearEquiv 2 ℝ (fun _ : Fin n => ℝ)
 
@@ -55,7 +55,7 @@ theorem signal_int (j : ℕ) : Integrable (signal Ω (u j) φ) := by
   have hi : Integrable (fun x => u j x*φ x) (volume.restrict Ω) :=
     (d.1 j).integrable_mul (cont_memL2 ho.2.2.1 h.1.continuous)
   have hi' : IntegrableOn (fun x => ((u j x*φ x:ℝ):ℂ)) Ω := hi.ofReal
-  have he := EuclideanSpace.volume_preserving_measurableEquiv (Fin n)
+  have he := EuclideanSpace.volume_preserving_symm_measurableEquiv_toLp (Fin n)
   exact (he.integrable_comp_emb (coords n).measurableEmbedding).mpr
     (integrable_indicator_iff ho.2.1.measurableSet |>.mpr hi')
 
@@ -68,8 +68,8 @@ theorem transform (j : ℕ) (w : Space n) :
     (amp_int ho d h j _ _).ofReal
   have h₂ : Integrable (fun x => (a (π/2) x : ℂ)) (volume.restrict Ω) :=
     (amp_int ho d h j _ _).ofReal
-  have he := EuclideanSpace.volume_preserving_measurableEquiv (Fin n)
-  rw [Real.fourierIntegral_eq']
+  have he := EuclideanSpace.volume_preserving_symm_measurableEquiv_toLp (Fin n)
+  rw [Real.fourier_eq']
   calc
     _ = ∫ v : Space n, Ω.indicator b (coords n v) := by
       apply integral_congr_ae
@@ -85,7 +85,7 @@ theorem transform (j : ℕ) (w : Space n) :
           simp only [Complex.mul_re,Complex.mul_im,Complex.sub_re,Complex.sub_im,
             Complex.ofReal_re,Complex.ofReal_im,Complex.exp_ofReal_mul_I_re,
             Complex.exp_ofReal_mul_I_im,Complex.I_re,Complex.I_im] <;> ring
-      rw [indicator_of_not_mem hv,indicator_of_not_mem hv,mul_zero]
+      rw [indicator_of_notMem hv,indicator_of_notMem hv,mul_zero]
     _ = ∫ x in Ω, b x := (he.integral_comp' (Ω.indicator b)).trans
       (integral_indicator ho.2.1.measurableSet)
     _ = _ := by

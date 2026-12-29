@@ -16,12 +16,12 @@ theorem outerBall_smooth (x : Point n) (r : ℝ) : ContDiff ℝ ∞ (outerBall x
   apply ContDiff.sum
   intro i _
   exact smoothTransition.contDiff.comp
-    ((((contDiff_apply ℝ ℝ i).sub contDiff_const).pow 2).sub contDiff_const)
+    ((((contDiff_apply ℝ (fun _ => ℝ) i).sub contDiff_const).pow 2).sub contDiff_const)
 
 theorem outerBall_pos (x : Point n) {r : ℝ} (hr : 0 < r) :
     {y | 0 < outerBall x r y} = (closedBall x r)ᶜ := by
   ext y
-  rw [mem_setOf_eq,mem_compl_iff,mem_closedBall,dist_pi_le_iff hr.le]
+  rw [Set.mem_ofPred_eq,mem_compl_iff,mem_closedBall,dist_pi_le_iff hr.le]
   constructor
   · intro h hy
     apply h.ne'
@@ -32,7 +32,7 @@ theorem outerBall_pos (x : Point n) {r : ℝ} (hr : 0 < r) :
       rw [abs_of_pos hr,←Real.dist_eq]
       exact hy i))
   · intro h
-    push_neg at h
+    push Not at h
     obtain ⟨i,hi⟩ := h
     have h₁ : r^2 < (y i-x i)^2 := by
       rw [←not_le,sq_le_sq,abs_of_pos hr,←Real.dist_eq]
@@ -67,7 +67,7 @@ theorem vanishing_smooth (hf : ContDiff ℝ ∞ f) : (∫ y in Ω, f y * w y) = 
 
 theorem weak_zero : w =ᵐ[volume.restrict Ω] 0 := by
   let μ := volume.restrict Ω
-  letI : IsFiniteMeasure μ :=
+  let : IsFiniteMeasure μ :=
     ⟨by unfold μ; rw [Measure.restrict_apply_univ]; exact b.domain.2.2.1.measure_lt_top⟩
   have hi : Integrable w μ := hw.integrable (by norm_num)
   have h₀ : (∫ y, w y ∂μ) = 0 := by

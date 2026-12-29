@@ -34,17 +34,18 @@ theorem double_transfer (ho : IsDomain Ω) (hu : IsDomain U) (hv : IsDomain V)
     have h₁ := retained_mass hu ho hs hp (sq_pos_of_pos hr) (by nlinarith only [hr,hr'])
       hd hb (t.smooth w) ((t.bound w).trans (mul_le_mul_of_nonneg_right hl'
         (integral_nonneg fun _ => sq_nonneg _)))
-    have h₂ := shrink_estimate p hr hj (Euclid.int_compact hv ((hc w).continuous.pow 2))
+    have h₂ := shrink_estimate (f := fun y => (t.value w (shrink p r y))^2) p hr hj
+      (Euclid.int_compact hv ((hc w).continuous.pow 2))
       (fun _ => sq_nonneg _)
     have h₃ (x : Point n) : shrink p r (shrink p r x) = shrink p (r^2) x := by
       rw [shrink,shrink,add_sub_cancel_left,smul_smul,pow_two,shrink]
-    simp only [Function.comp_apply,h₃] at h₂
+    simp only [h₃] at h₂
     rw [div_mul_eq_mul_div,le_div_iff₀ ha,mul_comm]
     exact h₁.trans h₂
   refine ⟨by unfold transferCost; positivity,precompose p r t.value,
     fun w => gradient (t.value w ∘ shrink p r),
-    fun w => restriction_H1 hv.2.2.1 ((hc w).differentiable le_rfl)
-      ((hc w).continuous_fderiv le_rfl),?_,?_⟩
+    fun w => restriction_H1 hv.2.2.1 ((hc w).differentiable one_ne_zero)
+      ((hc w).continuous_fderiv one_ne_zero),?_,?_⟩
   · intro w hw
     exact pos_of_mul_pos_right ((t.positive w hw).trans_le (hmass w)) hpos.le
   intro w

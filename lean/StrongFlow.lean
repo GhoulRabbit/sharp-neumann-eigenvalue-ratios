@@ -10,7 +10,7 @@ variable {n : ℕ} {U V : Set (Point n)}
 
 theorem complete_jet (U : Set (Point n)) : CompleteSpace (JetSpace U) := by
   let e : JetSpace U ≃ᵤ (Option (Fin n) → Scalar U) :=
-    ⟨WithLp.equiv 2 _,PiLp.uniformContinuous_equiv 2 _,PiLp.uniformContinuous_equiv_symm 2 _⟩
+    ⟨WithLp.equiv 2 _,PiLp.uniformContinuous_ofLp 2 _,PiLp.uniformContinuous_toLp 2 _⟩
   exact e.completeSpace_iff.mpr inferInstance
 
 namespace Flow
@@ -28,7 +28,7 @@ theorem velocity_smooth (i : Fin n) {t : Point n} (ht : t ∈ V) :
 theorem velocity_val {f : Point n → ℝ} (hf : ContDiffOn ℝ ∞ f U) {t : Point n}
     (ht : t ∈ V) {z : JetSpace U} (hz : Pulled (P.T t) f z) (i : Fin n) :
     ⇑(P.velocity ho i t z) =ᵐ[volume.restrict U] time i (fun s => f ∘ P.T s) t := by
-  rw [velocity,ContinuousLinearMap.sum_apply]
+  rw [velocity,sum_apply]
   let g := fun k y => time i (fun s x => P.T s x k) t y * D 1 k f (P.T t y)
   refine EventuallyEq.trans (sum_rep (g := g) ?_) ?_
   · intro k
@@ -44,7 +44,7 @@ theorem raw_jets (d : Chain U u) :
       Pulled (P.T t) (u j) (z j t) ∧ ‖z j t none‖^2 ≤ 2 * mass U (u j) := by
   choose z h using fun j t (ht : t ∈ V) => P.pull ho ht (d.finite j)
   refine ⟨fun j t => if ht : t ∈ V then z j t ht else 0,fun j t ht => ?_⟩
-  simpa only [dif_pos ht] using h j t ht
+  simpa only [dite_eq_left ht] using h j t ht
 
 set_option maxHeartbeats 600000 in
 include ho in
@@ -52,7 +52,7 @@ theorem strong (b : Rounded U) (d : Chain U u) :
     ∃ W : Set (Point n), IsOpen W ∧ 0 ∈ W ∧ W ⊆ V ∧
       ∀ j, Good W U (fun t => u j ∘ P.T t) ∧
         ∀ i, Good W U (fun t => D 1 i (u j) ∘ P.T t) := by
-  letI := complete_jet U
+  let := complete_jet U
   obtain ⟨W,hw,h₀,hsub,F,hF,hsolve⟩ := solve_near_zero P.openV P.base (ClassGraph U)
     (P.L ho) (P.R ho) (P.B ho) (P.L_smooth ho) (P.R_smooth ho) (P.B_smooth ho)
     (P.L_start ho) (P.R_start ho)

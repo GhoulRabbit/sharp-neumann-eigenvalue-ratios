@@ -43,7 +43,7 @@ theorem extremizing (hn : ∃ u, S u ≠ 0) :
 theorem defect (x : E) (h : ‖x‖ = 1) :
     ‖normal S x - (‖S‖^2) • x‖^2 ≤ ‖S‖^4 - ‖S‖^2 * ‖S x‖^2 := by
   have hb : ‖normal S x‖ ≤ ‖S‖ * ‖S x‖ := by
-    simpa only [LinearIsometryEquiv.norm_map] using (S†).le_opNorm (S x)
+    simpa only [LinearIsometryEquiv.norm_map] using! (S†).le_opNorm (S x)
   have ha : ⟪normal S x,x⟫_ℝ = ‖S x‖^2 := by
     rw [normal,comp_apply,adjoint_inner_left,real_inner_self_eq_norm_sq]
   rw [norm_sub_sq_real,real_inner_smul_right,ha,norm_smul,h,mul_one,Real.norm_eq_abs,

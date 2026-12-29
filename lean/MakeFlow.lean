@@ -47,7 +47,7 @@ theorem build_flow (b : Rounded U) (hv : IsOpen V) (h₀ : (0:Point n) ∈ V) (h
     (inter_mem (jac_control b.domain ha₀ hreg hs) (jac_control b.domain ha₀ hinv hrev)))
   have hwa : W ⊆ A := hW.trans inter_subset_left
   have hmo (t) (ht : t ∈ W) (y) : T t y ∈ U ↔ y ∈ U := by
-    rw [b.set,mem_setOf_eq,mem_setOf_eq,hf _ (hav (hwa ht))]
+    rw [b.set,Set.mem_ofPred_eq,Set.mem_ofPred_eq,hf _ (hav (hwa ht))]
   refine ⟨W,hwa.trans hav,⟨T,reverse T,hw,hw₀,fun _ ht => hreg _ (hwa ht),
     fun _ ht => hinv _ (hwa ht),hs,hrev,fun _ ht => hl _ (hwa ht),fun _ ht => hh _ (hwa ht),
     fun t ht _ hy => (hmo t ht _).mpr hy,?_,fun _ ht => (hW ht).2.1,fun _ ht => (hW ht).2.2⟩,rfl⟩

@@ -38,9 +38,9 @@ theorem weak_implies_pde {f v : Point n → ℝ} (hf : Classic U f) (hv : Classi
     have hj (i : Fin n) : Integrable (fun y => D 1 i f y * D 1 i φ y) (volume.restrict U) :=
       (hf.slope i).integrable_mul (hc.slope i)
     have h := hw φ hc
-    rw [integral_finset_sum _ (fun i _ => hj i)] at h
+    rw [integral_finsetSum _ (fun i _ => hj i)] at h
     simp only [Pi.sub_apply,sub_mul,lap,Finset.sum_mul]
-    rw [integral_finset_sum _ (fun i _ => hi i),integral_sub hf' hv']
+    rw [integral_finsetSum _ (fun i _ => hi i),integral_sub hf' hv']
     have hh (i : Fin n) := derivative_test b (h₁ i) hφ i
     simp_rw [hh,Finset.sum_neg_distrib] at h
     linarith only [h]

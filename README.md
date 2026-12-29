@@ -2,9 +2,11 @@
 
 Zirun Nie · Qiuzhen College, Tsinghua University · Version 3.0, 27 December 2026
 
-[Read the PDF](paper.pdf) · [TeX source](paper.tex) · [Lean statements](lean/README.md) · [Theorem signature and axiom report](lean/Audit.log) · [Checksums](SHA256SUMS)
+[Read the PDF](paper.pdf) · [TeX source](paper.tex) · [Lean statements](lean/README.md) · [Theorem signature and axiom report (Lean 4.19.0)](https://github.com/GhoulRabbit/sharp-neumann-eigenvalue-ratios/blob/b1477a088227ad802d1f5543287a1d7a6bffa74f/lean/Audit.log) · [Original checksums](https://github.com/GhoulRabbit/sharp-neumann-eigenvalue-ratios/blob/b1477a088227ad802d1f5543287a1d7a6bffa74f/SHA256SUMS)
 
 Henrot’s conjecture holds in every dimension. Lean verifies the sharp variational inequality on all bounded convex domains for every positive index.
+
+**Lean 4.37.1.** [`lean-v4.37.1`](https://github.com/GhoulRabbit/sharp-neumann-eigenvalue-ratios/tree/lean-v4.37.1) fixes the proof files and toolchain for this check. See [build instructions](lean/README.md) and the [Lean 4.19.0 snapshot](https://github.com/GhoulRabbit/sharp-neumann-eigenvalue-ratios/tree/b1477a088227ad802d1f5543287a1d7a6bffa74f). The manuscript remains at version 3.0. Its statements and the scope of the formalization are unchanged. Historical checksums and version-specific scripts apply to the original snapshot.
 
 ## The sharp constant
 
@@ -12,7 +14,7 @@ Henrot’s conjecture holds in every dimension. Lean verifies the sharp variatio
 
 ## Formal proof in version 3
 
-[Henrot.checked](lean/Audit.lean) includes positivity of μ₁, the zero mode, the ordering and existence of the variational levels, μₖ ≤ k² μ₁ and the corresponding ratio bound. The proof works directly with H¹ functions and spaces of dimension k+1 modulo equality almost everywhere. The [audit](lean/Audit.log) gives the theorem and axioms. Across 63 modules, 337 distinct declarations have axiom reports. The [instructions](lean/README.md) describe the dependencies and how to build the proof from source. Section 9 of the paper explains the argument. The identification with the spectrum of the self-adjoint operator is external to the formalization.
+[Henrot.checked](lean/Audit.lean) includes positivity of μ₁, the zero mode, the ordering and existence of the variational levels, μₖ ≤ k² μ₁ and the corresponding ratio bound. The proof works directly with H¹ functions and spaces of dimension k+1 modulo equality almost everywhere. The [audit (Lean 4.19.0)](https://github.com/GhoulRabbit/sharp-neumann-eigenvalue-ratios/blob/b1477a088227ad802d1f5543287a1d7a6bffa74f/lean/Audit.log) gives the theorem and axioms. Across 63 modules, 337 distinct declarations have axiom reports. The [instructions](lean/README.md) describe the dependencies and how to build the proof from source. Section 9 of the paper explains the argument. The identification with the spectrum of the self-adjoint operator is external to the formalization.
 
 [First edition](https://github.com/GhoulRabbit/sharp-neumann-eigenvalue-ratios/tree/v1.0) · [Second edition](https://github.com/GhoulRabbit/sharp-neumann-eigenvalue-ratios/tree/v2.0) · [Verification notes](VERIFICATION.md) · [Exact calculations](checks.py) · [Output](results.txt) · [Numerical checks](numerics.txt)
 

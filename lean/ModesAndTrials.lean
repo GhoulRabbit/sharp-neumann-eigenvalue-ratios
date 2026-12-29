@@ -89,7 +89,6 @@ theorem AB' (t : ℝ) : (1 + t^2) * dB t = 2 * A t := by
   unfold dB A
   have he : 0 < 1 + t^2 := by positivity
   field_simp
-  ring
 
 theorem dB_pos (t : ℝ) : 0 < dB t :=
   pos_of_mul_pos_right ((AB' t).symm ▸ mul_pos (by norm_num : (0 : ℝ) < 2) (A_pos t))
@@ -100,7 +99,7 @@ theorem derivAngle (t : ℝ) : HasDerivAt angle (1 / (1 + t^2)) t :=
 
 theorem derivA (t : ℝ) : HasDerivAt A (B t) t := by
   have hi := hasDerivAt_id' t
-  have hd := (((((hi.pow 2).const_add (1 : ℝ)).mul (derivAngle t)).add hi).div_const 2)
+  have hd := (((((hi.fun_pow 2).const_add (1 : ℝ)).mul (derivAngle t)).add hi).div_const 2)
   unfold A B
   convert hd using 1
   have he : 0 < 1 + t^2 := by positivity
@@ -142,7 +141,7 @@ theorem tangent (t : ℝ) :
   unfold coeff B Y omega
   rw [cos_angle]
   field_simp
-  linear_combination (-2 * π^2) * sin_angle_sq t
+  linear_combination -sin_angle_sq t
 
 end Henrot
 #print axioms Henrot.B_strictMono
@@ -173,7 +172,7 @@ theorem sin_freq (i : Fin k) : sin (freq i * π) = 0 := by
 theorem cos_integral_zero {a : ℝ} (ha : a ≠ 0) (hs : sin (a*π) = 0) :
     (∫ t in (0:ℝ)..π, cos (a*t)) = 0 := by
   have hd (t : ℝ) : HasDerivAt (fun s => sin (a*s)) (a * cos (a*t)) t := by
-    convert (hasDerivAt_sin (a*t)).comp t ((hasDerivAt_id' t).const_mul a) using 1
+    convert! (hasDerivAt_sin (a*t)).comp t ((hasDerivAt_id' t).const_mul a) using 1
     ring
   have hc : Continuous (fun t => a * cos (a*t)) :=
     continuous_const.mul (continuous_cos.comp (continuous_const.mul continuous_id))
@@ -187,7 +186,7 @@ theorem cos_diff (i j : Fin k) :
   by_cases h : i = j
   · subst j
     simp
-  · rw [if_neg h]
+  · rw [ite_eq_right h]
     apply cos_integral_zero (sub_ne_zero.mpr (freq_inj.ne h))
     rw [sub_mul,sin_sub,sin_freq,sin_freq]
     ring
@@ -231,14 +230,14 @@ theorem norm_sum {A : Fin k → ℝ → ℝ} (hA : ∀ i, Continuous (A i))
     (b : Fin k → ℝ) :
     (∫ t in (0:ℝ)..π, (∑ i, b i * A i t)^2) = (∑ i, b i ^ 2) * (π/2) := by
   let S := fun t => ∑ i, b i * A i t
-  have cS : Continuous S := continuous_finset_sum _ fun i _ => continuous_const.mul (hA i)
+  have cS : Continuous S := continuous_finsetSum _ fun i _ => continuous_const.mul (hA i)
   have h₁ (i : Fin k) : (∫ t in (0:ℝ)..π, b i * A i t * S t) = b i ^ 2 * (π/2) := by
     have e (t : ℝ) : b i * A i t * S t = ∑ j, (b i * b j) * (A i t * A j t) := by
       unfold S
       rw [Finset.mul_sum]
       exact Finset.sum_congr rfl fun _ _ => by ring
     simp_rw [e]
-    rw [intervalIntegral.integral_finset_sum
+    rw [intervalIntegral.integral_finsetSum
       (f := fun j t => (b i * b j) * (A i t * A j t))
       (fun j _ => (continuous_const.mul ((hA i).mul (hA j))).intervalIntegrable _ _)]
     simp_rw [intervalIntegral.integral_const_mul, horth]
@@ -247,7 +246,7 @@ theorem norm_sum {A : Fin k → ℝ → ℝ} (hA : ∀ i, Continuous (A i))
   have e (t : ℝ) : S t^2 = ∑ i, b i * A i t * S t := by
     rw [← Finset.sum_mul, sq]
   simp_rw [e]
-  rw [intervalIntegral.integral_finset_sum (f := fun i t => b i * A i t * S t)
+  rw [intervalIntegral.integral_finsetSum (f := fun i t => b i * A i t * S t)
     (fun i _ => ((continuous_const.mul (hA i)).mul cS).intervalIntegrable _ _)]
   simp_rw [h₁]
   rw [Finset.sum_mul]
@@ -459,7 +458,7 @@ theorem triangular {a b : ℝ} (hab : a ≤ b) {w d : ℝ → ℝ}
   let K := fun (s x : ℝ) => if x ≤ s then w s * d x else 0
   have hK : Integrable (Function.uncurry K) (μ.prod μ) := by
     have h := (hw'.mul_prod hd').indicator (measurableSet_le measurable_snd measurable_fst)
-    simpa only [indicator,mem_setOf_eq,Function.uncurry,K] using h
+    simpa only [indicator,Set.mem_ofPred_eq,Function.uncurry,K] using! h
   have hleft (s : ℝ) (hs : s ∈ Icc a b) :
       (∫ x, K s x ∂μ) = w s * ∫ x in a..s, d x := by
     have hL : K s = (Iic s).indicator (fun x => w s * d x) := by
@@ -568,8 +567,8 @@ theorem test_derivative {H J : ℝ → ℝ} (hH : Continuous H)
       ((2*L-1) * H (P.τ x)^2 +
         P.speed x * (2*J (P.τ x)*(L * P.primitive H d x - x * H (P.τ x)))) x := by
   have hl := (hJ _).comp x (P.τ_deriv hx)
-  convert ((((hl.const_mul (2*L)).mul (P.primitive_deriv hH d x))).sub
-    ((hasDerivAt_id' x).mul (hl.pow 2))) using 1
+  convert! ((((hl.const_mul (2*L)).mul (P.primitive_deriv hH d x))).sub
+    ((hasDerivAt_id' x).mul (hl.fun_pow 2))) using 1
   simp only [Function.comp_apply]
   ring
 
@@ -695,7 +694,7 @@ theorem mode_smooth (b : Fin k → ℝ) : ContDiff ℝ 1 (mode b) := by
 
 theorem mode_deriv (b : Fin k → ℝ) (t : ℝ) :
     HasDerivAt (mode b) (deriv (mode b) t) t :=
-  ((mode_smooth b).differentiable le_rfl t).hasDerivAt
+  ((mode_smooth b).differentiable one_ne_zero t).hasDerivAt
 
 theorem mode_cosine (b : Fin k → ℝ) (t : ℝ) :
     deriv (mode b) t * sin t + mode b t * cos t =
@@ -703,12 +702,12 @@ theorem mode_cosine (b : Fin k → ℝ) (t : ℝ) :
   have h₁ := (mode_deriv b t).mul (hasDerivAt_sin t)
   have hd (i : Fin k) : HasDerivAt (fun x => b i * sin (freq i*x))
       ((b i * freq i) * cos (freq i*t)) t := by
-    convert (((hasDerivAt_sin (freq i*t)).comp t
+    convert! (((hasDerivAt_sin (freq i*t)).comp t
       ((hasDerivAt_id' t).const_mul (freq i))).const_mul (b i)) using 1
     ring
   have h₂ : HasDerivAt (fun x => ∑ i, b i * sin (freq i*x))
       (∑ i, (b i * freq i) * cos (freq i*t)) t :=
-    HasDerivAt.sum (fun i _ => hd i)
+    HasDerivAt.fun_sum (fun i _ => hd i)
   have hfun : (fun x => ∑ i, b i * sin (freq i*x)) =
       (fun x => mode b x * sin x) := funext fun x => (mode_sine b x).symm
   rw [hfun] at h₂
@@ -730,7 +729,6 @@ theorem mode_mass (b : Fin k → ℝ) : angularMass (mode b) = ∑ i, b i^2 := b
     (fun _ => continuous_sin.comp (continuous_const.mul continuous_id)) sine_pair b
   rw [h]
   field_simp
-  ring
 
 theorem weighted_identity {H J : ℝ → ℝ} (hh : Continuous H) (hj : Continuous J)
     (hd : ∀ t, HasDerivAt H (J t) t) :
@@ -745,7 +743,7 @@ theorem weighted_identity {H J : ℝ → ℝ} (hh : Continuous H) (hj : Continuo
   have hu : Continuous U := ((hj.mul continuous_sin).add (hh.mul continuous_cos)).pow 2
   have dg (t : ℝ) : HasDerivAt g (U t - (S t + P t)) t := by
     unfold g S P U
-    convert ((((hd t).pow 2).mul (hasDerivAt_sin t)).mul (hasDerivAt_cos t)) using 1
+    convert! ((((hd t).fun_pow 2).fun_mul (hasDerivAt_sin t)).fun_mul (hasDerivAt_cos t)) using 1
     ring
   have iS := hs.intervalIntegrable (μ := volume) 0 π
   have iP := hp.intervalIntegrable (μ := volume) 0 π
@@ -767,7 +765,6 @@ theorem mode_energy (b : Fin k → ℝ) :
       (fun i => b i * freq i)
   rw [h]
   field_simp
-  ring
 
 theorem mode_bound (b : Fin k → ℝ) :
     angularMass (mode b) + angularMass (deriv (mode b)) ≤ (k:ℝ)^2 * angularMass (mode b) := by
@@ -902,12 +899,12 @@ theorem chain_H1 {u : Point n → ℝ} {F D : ℝ → ℝ} (hb : Bornology.IsBou
     (hu : ContDiff ℝ 1 u) (hf : ∀ t, HasDerivAt F (D t) t) (hd : Continuous D) :
     IsH1 Ω (fun x => F (u x)) (fun x i => D (u x) * gradient u x i) := by
   have h (x : Point n) := (hf (u x)).comp_hasFDerivAt x
-    ((hu.differentiable le_rfl x).hasFDerivAt)
+    ((hu.differentiable one_ne_zero x).hasFDerivAt)
   have hdf : fderiv ℝ (F ∘ u) = fun x => D (u x) • fderiv ℝ u x :=
     funext fun x => (h x).fderiv
   have hc : Continuous (fderiv ℝ (F ∘ u)) := by
     rw [hdf]
-    exact (hd.comp hu.continuous).smul (hu.continuous_fderiv le_rfl)
+    exact (hd.comp hu.continuous).smul (hu.continuous_fderiv one_ne_zero)
   have hgrad : gradient (F ∘ u) = fun x i => D (u x) * gradient u x i := by
     unfold gradient
     rw [hdf]

@@ -9,12 +9,12 @@ variable {n : ℕ} {U V : Set (Point n)}
 
 def combine (W : Fin n → Scalar U →L[ℝ] Scalar U) :
     Scalar U →L[ℝ] (Point n →L[ℝ] Scalar U) :=
-  ∑ i, ((ContinuousLinearMap.smulRightL ℝ (Point n) (Scalar U))
+  ∑ i, ((ContinuousLinearMap.smulRightL ℝ ℝ ℝ (Point n) (Scalar U))
     (ContinuousLinearMap.proj (R := ℝ) (φ := fun _ => ℝ) i)).comp (W i)
 
 theorem combine_apply (W : Fin n → Scalar U →L[ℝ] Scalar U) (v : Scalar U) :
     combine W v = assemble (fun i => W i v) := by
-  rw [combine,ContinuousLinearMap.sum_apply]
+  rw [combine,sum_apply]
   rfl
 
 theorem local_bound {E H Z : Type*} [NormedAddCommGroup E] [NormedAddCommGroup H]
@@ -48,6 +48,7 @@ theorem bootstrap : ∀ j, ∀ t ∈ V, ContDiffAt ℝ ∞ (z j) t := by
     obtain ⟨B,hB,hb'⟩ := hb (j+1)
     let A := fun u => combine fun i => W i u
     have hc : ContDiffAt ℝ ∞ A s := by
+      unfold A combine
       apply ContDiffAt.sum
       intro i _
       exact contDiffAt_const.clm_comp (hw i s hs)

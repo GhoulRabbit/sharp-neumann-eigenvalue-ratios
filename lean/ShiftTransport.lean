@@ -14,7 +14,7 @@ theorem inner_formula (hw : Pulled id f w) {a : Point n → ℝ} {g : Fin n → 
   have hi (i : Fin n) : Integrable (fun y => g i y * D 1 i f y) (volume.restrict U) :=
     ((Lp.memLp _).ae_eq (hg i)).integrable_mul ((Lp.memLp _).ae_eq (hw.der i))
   rw [PiLp.inner_apply,Fintype.sum_option,inner_rep ha hw.val,
-    integral_finset_sum _ (fun i _ => hi i)]
+    integral_finsetSum _ (fun i _ => hi i)]
   exact congrArg (_ + ·) (Finset.sum_congr rfl fun i _ => inner_rep (hg i) (hw.der i))
 
 namespace Flow
@@ -60,7 +60,7 @@ theorem B_pairing (ht : t ∈ V) {d : Scalar U}
     filter_upwards [weight_coe ho (P.smoothT.jac_smooth _) ht d,hd] with y hy h
     rw [hy,h]
     rfl
-  simp only [hs,if_true,reduceCtorEq,if_false,inner_zero_left,Finset.sum_const_zero,add_zero]
+  simp only [hs,ite_true,reduceCtorEq,ite_false,inner_zero_left,Finset.sum_const_zero,add_zero]
   rw [inner_rep ha hw.val,P.integral ho ht (fun y => v y * (f ∘ P.S t) y)]
   simp only [Function.comp_apply,id_eq,P.left t ht _,mul_assoc]
 

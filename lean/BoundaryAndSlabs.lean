@@ -18,7 +18,7 @@ theorem gate_mono (m : ℕ) : Monotone (gateFun m) :=
   fun _ _ h => curtain_mono (mul_le_mul_of_nonneg_left h (by positivity))
 
 theorem gate_nonneg_deriv (m : ℕ) (x : ℝ) : 0 ≤ deriv (gateFun m) x := by
-  have hd := ((smoothGate.smooth m).differentiable le_rfl x).hasDerivAt
+  have hd := ((smoothGate.smooth m).differentiable one_ne_zero x).hasDerivAt
   apply ge_of_tendsto hd.tendsto_slope_zero_right
   have hp : ∀ᶠ t : ℝ in 𝓝[>] 0, 0 < t := self_mem_nhdsWithin
   filter_upwards [hp] with t ht
@@ -88,12 +88,12 @@ namespace Euclid
 def smoothVec (P : Vector n) : Prop := ∀ i, ContDiff ℝ 1 (P i)
 
 theorem div_cont (h : ℝ) {P : Vector n} (hp : smoothVec P) : Continuous (div h P) :=
-  continuous_finset_sum _ fun i _ =>
-    ((hp i).continuous_fderiv le_rfl).clm_apply continuous_const
+  continuous_finsetSum _ fun i _ =>
+    ((hp i).continuous_fderiv one_ne_zero).clm_apply continuous_const
 
 theorem D_gate (h : ℝ) (i : Fin n) (m : ℕ) (a : ℝ) (hu : DifferentiableAt ℝ u x) :
     D h i (fun y => gateFun m (a-u y)) x = -deriv (gateFun m) (a-u x) * D h i u x := by
-  have hd := ((gate_smooth m).differentiable le_rfl (a-u x)).hasDerivAt.comp_hasFDerivAt
+  have hd := ((gate_smooth m).differentiable one_ne_zero (a-u x)).hasDerivAt.comp_hasFDerivAt
     x (hu.hasFDerivAt.const_sub a)
   change fderiv ℝ (gateFun m ∘ fun y => a-u y) x _ = _
   rw [hd.fderiv]
@@ -103,17 +103,17 @@ theorem D_gate (h : ℝ) (i : Fin n) (m : ℕ) (a : ℝ) (hu : DifferentiableAt 
 theorem test_identity (h : ℝ) {P : Vector n} (hp : smoothVec P)
     (ho : IsDomain Ω) (hu : test Ω u) :
     (∫ y in Ω, u y * div h P y) = -(∫ y in Ω, dot P (fun i => D h i u y) y) := by
-  have h₁ (i : Fin n) := int_compact ho (hu.1.continuous.mul (show Continuous (D h i (P i))
-    from ((hp i).continuous_fderiv le_rfl).clm_apply continuous_const))
-  have h₂ (i : Fin n) := int_compact ho ((hp i).continuous.mul (D_cont h i hu.1))
+  have h₁ (i : Fin n) := int_compact ho (hu.1.continuous.fun_mul (show Continuous (D h i (P i))
+    from ((hp i).continuous_fderiv one_ne_zero).clm_apply continuous_const))
+  have h₂ (i : Fin n) := int_compact ho ((hp i).continuous.fun_mul (D_cont h i hu.1))
   unfold div dot
   simp only [Finset.mul_sum]
-  rw [integral_finset_sum _ (fun i _ => h₁ i),integral_finset_sum _ (fun i _ => h₂ i),
+  rw [integral_finsetSum _ (fun i _ => h₁ i),integral_finsetSum _ (fun i _ => h₂ i),
     ←Finset.sum_neg_distrib]
   apply Finset.sum_congr rfl
   intro i _
   have he : (∫ y in Ω, P i y * D h i u y) = -(∫ y in Ω, D h i (P i) y * u y) :=
-    interior_ibp ((hp i).differentiable le_rfl) ((hp i).continuous_fderiv le_rfl) hu (axis h i)
+    interior_ibp ((hp i).differentiable one_ne_zero) ((hp i).continuous_fderiv one_ne_zero) hu (axis h i)
   rw [he,neg_neg]
   simp only [mul_comm]
 
@@ -141,7 +141,7 @@ theorem strict_divergence {h : ℝ} (hh : 0 < h) {P : Vector n} (hp : smoothVec 
     (hout : ∀ x ∈ frontier Ω, 0 < dot P (gradient b.F x) x) :
     0 ≤ ∫ x in Ω, Euclid.div h P x := by
   have hc : Continuous fun x => dot P (gradient b.F x) x :=
-    continuous_finset_sum _ fun i _ => (hp i).continuous.mul
+    continuous_finsetSum _ fun i _ => (hp i).continuous.mul
       ((continuous_apply i).comp b.grad_smooth.continuous)
   obtain ⟨δ,hd,hδ⟩ := compact_strip (a := 1) (P := fun y => 0 < dot P (gradient b.F y) y)
     b.domain.2.2.1.isCompact_closure b.smooth.continuous (fun x _ hx =>
@@ -193,12 +193,12 @@ open scoped ContDiff
 variable {n : ℕ} {Ω : Set (Point n)} {x y : Point n}
 
 theorem radius_smooth (x : Point n) : ContDiff ℝ ∞ (radiusSq x) :=
-  ContDiff.sum fun i _ => ((contDiff_apply ℝ ℝ i).sub contDiff_const).pow 2
+  ContDiff.sum fun i _ => ((contDiff_apply ℝ (fun _ => ℝ) i).sub contDiff_const).pow 2
 
 theorem radius_d (x : Point n) (h : ℝ) (i : Fin n) : D h i (radiusSq x) x = 0 := by
   let f := fun j (y : Point n) => y j - x j
   have hd (j : Fin n) : DifferentiableAt ℝ (f j) x :=
-    (((contDiff_apply ℝ ℝ j).sub contDiff_const : ContDiff ℝ 1 (f j)).differentiable le_rfl x)
+    (((contDiff_apply ℝ (fun _ => ℝ) j).sub contDiff_const : ContDiff ℝ 1 (f j)).differentiable one_ne_zero x)
   unfold radiusSq
   rw [D_sum h i (g := fun j y => f j y ^ 2) (fun j => (hd j).pow 2)]
   apply Finset.sum_eq_zero
@@ -238,7 +238,7 @@ theorem peak_d (x : Point n) (h : ℝ) (i : Fin n) :
   have hF := b.smooth.differentiable (by simp) x
   have hR := (radius_smooth x).differentiable (by simp) x
   unfold peak
-  rw [D_add h i (hF.sub_const 1) hR.neg,D_neg,radius_d,neg_zero,add_zero]
+  rw [D_add h i (hF.sub_const 1) (show DifferentiableAt ℝ (fun y => -radiusSq x y) x from hR.neg),D_neg,radius_d,neg_zero,add_zero]
   rw [D,fderiv_sub_const,axis,map_smul,smul_eq_mul]
   rfl
 
@@ -287,7 +287,7 @@ theorem glue_derivative (t : ℝ) :
 
 theorem mix_cont (h : ℝ) (hu : ContDiff ℝ ∞ u) (hs : ContDiff ℝ ∞ s) :
     Continuous (mix h u s) :=
-  continuous_finset_sum _ fun i _ => (D_cont h i hu).mul (D_cont h i hs)
+  continuous_finsetSum _ fun i _ => (D_cont h i hu).mul (D_cont h i hs)
 
 theorem mix_test (e : Eigen Ω u c) (hu : ContDiff ℝ ∞ u) (hs : ContDiff ℝ ∞ s) :
     (∫ y in Ω, mix (1/√c) u s y - u y * s y) = 0 := by
@@ -305,7 +305,7 @@ theorem mix_test (e : Eigen Ω u c) (hu : ContDiff ℝ ∞ u) (hs : ContDiff ℝ
     unfold h
     rw [div_pow,one_pow,sq_sqrt e.pos.le,div_mul_cancel₀ _ e.pos.ne']
   rw [integral_sub (int_compact e.domain (mix_cont h hu hs))
-    (int_compact e.domain (hu.continuous.mul hs.continuous))]
+    (int_compact e.domain (hu.continuous.fun_mul hs.continuous))]
   change (∫ y in Ω, mix h u s y) - _ = _
   simp_rw [h₂]
   rw [integral_const_mul,h₁,←mul_assoc,h₃,one_mul,sub_self]
@@ -335,7 +335,6 @@ theorem signed_response {w u v t : ℝ} (ht : 0 < t) (hk : 0 < w*(v-u*t^2)) :
   have h := mul_pos hk (mul_pos (sq_pos_of_pos (inv_pos.mpr ht)) (expNegInvGlue.pos_of_pos ht))
   convert h using 1
   field_simp
-  ring
 
 theorem boundary_zero {F : Point n → ℝ} (ho : IsDomain Ω) (hc : Continuous F)
     (hx : x ∈ closure Ω) (hp : ∀ y ∈ Ω, 0 ≤ F y) (he : (∫ y in Ω, F y) = 0) :
@@ -429,7 +428,7 @@ theorem dot_linear (P Q : Vector n) (a : ℝ) (N : Point n) (x : Point n) :
   simp only [dot,add_mul,mul_assoc,Finset.mul_sum,Finset.sum_add_distrib]
 
 theorem smoothVec.diff (hp : smoothVec P) (x : Point n) (i : Fin n) :
-    DifferentiableAt ℝ (P i) x := (hp i).differentiable le_rfl x
+    DifferentiableAt ℝ (P i) x := (hp i).differentiable one_ne_zero x
 
 theorem smoothVec.linear (hp : smoothVec P) (a : ℝ) (hq : smoothVec Q) :
     smoothVec (fun i y => P i y + a * Q i y) :=
@@ -447,7 +446,7 @@ theorem divergence_nonneg {h : ℝ} (hh : 0 < h) {P : Vector n} (hp : smoothVec 
     0 ≤ ∫ x in Ω, Euclid.div h P x := by
   obtain ⟨p,hp'⟩ := b.domain.1
   let Q : Vector n := fun i x => x i - p i
-  have hq : smoothVec Q := fun i => (contDiff_apply ℝ ℝ i).sub contDiff_const
+  have hq : smoothVec Q := fun i => (contDiff_apply ℝ (fun _ => ℝ) i).sub contDiff_const
   have hq' (x : Point n) (hx : x ∈ frontier Ω) : 0 < dot Q (gradient b.F x) x := by
     have he : dot Q (gradient b.F x) x = -fderiv ℝ b.F x (p-x) := by
       rw [dot,grad_decomp,← Finset.sum_neg_distrib]
@@ -632,12 +631,12 @@ theorem div_piece (hu : ContDiff ℝ ∞ u) (hp : Extends univ u a P) (hq : smoo
     rw [←Finset.sum_sub_distrib,Finset.mul_sum,Finset.mul_sum,←Finset.sum_sub_distrib]
     apply Finset.sum_congr rfl
     intro i _
-    have h₁ := (hp.smooth hu.continuous hx i).differentiableAt le_rfl
+    have h₁ := (hp.smooth hu.continuous hx i).differentiableAt one_ne_zero
     have h₂ := hq.diff x i
-    rw [D_mul h i (hc.differentiable le_rfl x) (h₁.sub h₂),
+    rw [D_mul h i (hc.differentiable one_ne_zero x) (h₁.fun_sub h₂),
       D_gate h i j a (hu.differentiable (by simp) x)]
     have hs : D h i (fun y => P i y - Q i y) x = D h i (P i) x - D h i (Q i) x := by
-      rw [D,D,D,fderiv_sub h₁ h₂]; rfl
+      rw [D,D,D,fderiv_fun_sub h₁ h₂]; rfl
     rw [hs]
     ring
   rw [gate_zero j (sub_nonpos.mpr hx),gate_stop j (sub_nonpos.mpr hx),zero_mul,zero_mul,sub_zero]
@@ -923,7 +922,7 @@ theorem side_div (hu : ContDiff ℝ ∞ u) (ha : u x < a)
     apply Finset.sum_congr rfl
     intro i _
     have hd := ((Y_extends h f smoothGate m univ hu).smooth
-      hu.continuous ha i).differentiableAt le_rfl
+      hu.continuous ha i).differentiableAt one_ne_zero
     rw [D_mul h i (differentiableAt_const (coeff (-T))) hd,D_const,mul_zero,add_zero]
   rw [h₀]
   apply mul_le_mul_of_nonneg_left _ (coeff_pos _).le
@@ -972,7 +971,7 @@ theorem allowance_bound {c : ℝ} (hc : 0 < c) (ho : IsDomain Ω) (hu : ContDiff
         (∫ x in Ω, correction smoothGate (1/√c) T u m x)) := by
   have hz := z_cont (1/√c) hu
   have hg := ((gate_smooth j).continuous.comp
-    (show Continuous (fun x => a-u x) from continuous_const.sub hu.continuous)).mul (hz.pow 2)
+    (show Continuous (fun x => a-u x) from continuous_const.sub hu.continuous)).fun_mul (hz.fun_pow 2)
   simp only [Function.comp_apply] at hg
   have hi := int_compact ho hg
   have hj := int_compact ho (hz.pow 2)
@@ -991,7 +990,7 @@ theorem allowance_bound {c : ℝ} (hc : 0 < c) (ho : IsDomain Ω) (hu : ContDiff
       have h₂ : z (1/√c) u x = 0 := le_antisymm (le_of_not_gt h₁) (sqrt_nonneg _)
       rw [h₂]; ring
     rw [gate_zero j (sub_nonpos.mpr h),zero_mul]
-  rw [setIntegral_eq_of_subset_of_forall_diff_eq_zero ho.2.1.measurableSet hS he]
+  rw [MeasureTheory.setIntegral_eq_of_subset_of_forall_sdiff_eq_zero ho.2.1.measurableSet hS he]
   exact integral_mono (hi.mono_set hS) (hj.mono_set hS) fun x =>
     mul_le_of_le_one_left (sq_nonneg _) (gate_mem j _).2
 
@@ -1066,15 +1065,15 @@ theorem pulse_unit : (∫ s in closedBall a (spanRad j), pulse L a j s) = 1 := b
     ←intervalIntegral.integral_of_le hl]
   cases L
   · have he (s : ℝ) : HasDerivAt (fun y => gateFun j (y-a)) (pulse false a j s) s := by
-      simpa only [pulse,Bool.false_eq_true,↓reduceIte,mul_one] using
-        (((gate_smooth j).differentiable le_rfl (s-a)).hasDerivAt.comp s
+      simpa only [pulse,Bool.false_eq_true,↓reduceIte,mul_one,Function.comp_def] using!
+        (((gate_smooth j).differentiable one_ne_zero (s-a)).hasDerivAt.comp s
           ((hasDerivAt_id' s).sub_const a))
     rw [intervalIntegral.integral_eq_sub_of_hasDerivAt (fun s _ => he s)
       ((pulse_cont false a j).intervalIntegrable _ _),add_sub_cancel_left,
       gate_full j hr',gate_zero j (show a-r-a ≤ 0 by linarith),sub_zero]
   · have he (s : ℝ) : HasDerivAt (fun y => -gateFun j (a-y)) (pulse true a j s) s := by
-      simpa only [pulse,↓reduceIte,mul_neg_one,neg_neg,Function.comp_def] using
-        (((gate_smooth j).differentiable le_rfl (a-s)).hasDerivAt.comp s
+      simpa only [pulse,↓reduceIte,mul_neg_one,neg_neg,Function.comp_def,Pi.neg_apply] using!
+        (((gate_smooth j).differentiable one_ne_zero (a-s)).hasDerivAt.comp s
           ((hasDerivAt_id' s).const_sub a)).neg
     rw [intervalIntegral.integral_eq_sub_of_hasDerivAt (fun s _ => he s)
       ((pulse_cont true a j).intervalIntegrable _ _),sub_sub_cancel,
@@ -1149,10 +1148,10 @@ theorem integrate_slab {d f g w p q r : Point n → ℝ}
   have h₄ := (int_compact ho hp).const_mul A
   have h₅ := (int_compact ho hq).const_mul B
   have h₆ := (int_compact ho hr).const_mul C
-  have ha := Integrable.add'' h₁ h₂
-  have hb := ha.add'' h₃
-  have hc := hb.add'' h₄
-  have he' := hc.add'' h₅
+  have ha := Integrable.fun_add h₁ h₂
+  have hb := ha.fun_add h₃
+  have hc := hb.fun_add h₄
+  have he' := hc.fun_add h₅
   have hv := he.trans (integral_mono_ae (int_compact ho hd) (he'.sub' h₆) hs)
   rwa [integral_sub he' h₆,integral_add hc h₅,integral_add hb h₄,integral_add ha h₃,
     integral_add h₁ h₂,integral_const_mul,integral_const_mul,integral_const_mul] at hv
@@ -1368,7 +1367,6 @@ theorem sharp_volume (hp : 0 < p) (hy : 0 < y) (hy' : y < 1) :
   have hv : 0 ≤ Phi y ^ 3*r - 3*Phi y*p^3 + 2*Phi y*p^3 := by
     convert mul_nonneg hs (show 0 ≤ p^3 by positivity) using 1
     field_simp
-    ring
   apply le_of_mul_le_mul_left _ hq
   linarith only [hv]
 

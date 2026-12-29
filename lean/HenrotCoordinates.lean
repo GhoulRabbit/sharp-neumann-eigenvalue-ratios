@@ -37,9 +37,9 @@ theorem chart_smooth (hf : ContDiff ℝ ∞ f) (p : Fin n) :
   apply contDiff_pi.2
   intro i
   by_cases hi : i = p
-  · simpa only [chart,if_pos hi] using hf
-  · simp only [chart,if_neg hi]
-    exact contDiff_apply ℝ ℝ i
+  · simpa only [chart,ite_eq_left hi] using hf
+  · simp only [chart,ite_eq_right hi]
+    exact contDiff_apply ℝ (fun _ => ℝ) i
 
 theorem chart_regular (hf : ContDiff ℝ ∞ f) (hp : gradient f x p ≠ 0) :
     ∃ e : Point n ≃L[ℝ] Point n,
@@ -52,11 +52,11 @@ theorem chart_regular (hf : ContDiff ℝ ∞ f) (hp : gradient f x p ≠ 0) :
     intro i
     change HasFDerivAt (fun y => chart f p y i) (L i) x
     by_cases hi : i = p
-    · simp only [chart,L,if_pos hi]
+    · simp only [chart,L,ite_eq_left hi]
       exact (hf.differentiable (by simp) x).hasFDerivAt
-    · simp only [chart,L,if_neg hi]
+    · simp only [chart,L,ite_eq_right hi]
       exact hasFDerivAt_apply i x
-  have hk : LinearMap.ker A = ⊥ := by
+  have hk : LinearMap.ker A.toLinearMap = ⊥ := by
     rw [LinearMap.ker_eq_bot']
     intro v hv
     have he (i : Fin n) : L i v = 0 := congrFun hv i
@@ -64,9 +64,9 @@ theorem chart_regular (hf : ContDiff ℝ ∞ f) (hp : gradient f x p ≠ 0) :
       ext i
       by_cases hi : i = p
       · subst i; simp
-      · have hi' : v i = 0 := by simpa only [L,if_neg hi,ContinuousLinearMap.proj_apply] using he i
-        simp [Pi.single_apply,hi,hi']
-    have hz : fderiv ℝ f x v = 0 := by simpa only [L,if_pos rfl] using he p
+      · have hi' : v i = 0 := by simpa only [L,ite_eq_right hi,ContinuousLinearMap.proj_apply] using he i
+        simp [hi,hi']
+    have hz : fderiv ℝ f x v = 0 := by simpa only [L,ite_eq_left rfl] using he p
     rw [hv',map_smul,smul_eq_mul] at hz
     have hz' : v p = 0 := (mul_eq_zero.mp hz).resolve_right hp
     rw [hv',hz',zero_smul]
@@ -92,10 +92,10 @@ theorem chart_inverse (hf : ContDiff ℝ ∞ f) (hp : gradient f x p ≠ 0) :
       ∀ᶠ q in 𝓝 (chart f p x), chart f p (H q) = q ∧ ContDiffAt ℝ ∞ H q := by
   obtain ⟨e,he⟩ := chart_regular hf hp
   have h : ContDiffAt ℝ ∞ (chart f p) x := (chart_smooth hf p).contDiffAt
-  have hn : 1 ≤ (∞ : WithTop ℕ∞) := by simp
-  let G := h.toPartialHomeomorph (chart f p) he hn
-  have hx : x ∈ G.source := h.mem_toPartialHomeomorph_source he hn
-  have hq : chart f p x ∈ G.target := h.image_mem_toPartialHomeomorph_target he hn
+  have hn : (∞ : WithTop ℕ∞) ≠ 0 := by simp
+  let G := h.toOpenPartialHomeomorph (chart f p) he hn
+  have hx : x ∈ G.source := h.mem_toOpenPartialHomeomorph_source he hn
+  have hq : chart f p x ∈ G.target := h.image_mem_toOpenPartialHomeomorph_target he hn
   have hc : ContinuousAt G.symm (chart f p x) := (h.to_localInverse he hn).continuousAt
   have hg : Continuous (fun y => gradient f y p) :=
     (hf.continuous_fderiv hn).clm_apply continuous_const
@@ -243,7 +243,7 @@ theorem translate {i : Fin n} (hi : i ≠ p) (ht : t ∈ ball (0 : Point n) d.ρ
   have hy' := ball_subset_closedBall (ball_subset_ball d.ρ.rIn_lt_rOut.le hy)
   have he := congrFun (d.transformed ht hy') i
   rw [d.ρ.one_of_mem_closedBall (ball_subset_closedBall hy),one_smul] at he
-  simpa only [chart,displace,Pi.add_apply,if_neg hi] using he
+  simpa only [chart,displace,Pi.add_apply,ite_eq_right hi] using he
 end Tube
 
 theorem coordinates (b : Rounded U) {x : Point n} (hx : x ∈ frontier U) :

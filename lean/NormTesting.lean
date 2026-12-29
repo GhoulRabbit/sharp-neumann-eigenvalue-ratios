@@ -45,8 +45,8 @@ theorem Norming.deriv {t : E} (tv : t ∈ V) (hd : ContinuousAt D t) :
     rw [←dist_eq_norm]
     exact (show dist (D s) (D t) < c from hs).le)
   have hh : Tendsto (fun x => t+x) (𝓝 0) (𝓝 t) := by
-    simpa only [id_eq,add_zero] using ((continuous_const.add continuous_id).tendsto (0:E) :
-      Tendsto (fun x => t+x) _ (𝓝 (t+0)))
+    simpa only [add_zero] using
+      (show Continuous (fun x : E => t+x) by fun_prop).tendsto 0
   simpa only [add_sub_cancel_left] using hh.eventually hl
 
 theorem Norming.cont {t : E} (tv : t ∈ V) {C : ℝ} (hc : 0 ≤ C)
@@ -54,12 +54,11 @@ theorem Norming.cont {t : E} (tv : t ∈ V) {C : ℝ} (hc : 0 ≤ C)
   have hl := hP.bound hV ht tv 0 hc (by simpa only [sub_zero] using h)
   apply tendsto_iff_norm_sub_tendsto_zero.mpr
   have he : Tendsto (fun s => C * ‖s-t‖) (𝓝 t) (𝓝 0) := by
-    simpa only [id_eq,sub_self,norm_zero,mul_zero] using
-      ((continuous_const.mul (continuous_id.sub continuous_const).norm).tendsto t :
-        Tendsto (fun s => C * ‖s-t‖) _ (𝓝 (C*‖t-t‖)))
+    simpa only [sub_self,norm_zero,mul_zero] using
+      (show Continuous (fun s : E => C * ‖s-t‖) by fun_prop).tendsto t
   apply tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds he
     (Eventually.of_forall fun _ => norm_nonneg _)
-  simpa only [ContinuousLinearMap.zero_apply,sub_zero] using hl
+  simpa only [zero_apply,sub_zero] using hl
 
 end Henrot.Slide
 #print axioms Henrot.Slide.Norming.deriv

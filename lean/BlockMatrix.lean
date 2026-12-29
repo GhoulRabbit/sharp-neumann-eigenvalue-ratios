@@ -30,19 +30,19 @@ def block (a : Scale U) (B : MatrixField U) : JetSpace U →L[ℝ] JetSpace U :=
 theorem block_zero (a : Scale U) (B : MatrixField U) (u : JetSpace U) :
     block a B u none = a (u none) := by
   change take U none (block a B u) = _
-  simp only [block,ContinuousLinearMap.add_apply,ContinuousLinearMap.sum_apply,
-    ContinuousLinearMap.comp_apply,map_sum,map_add,take_put,if_true,reduceCtorEq,
-    if_false,Finset.sum_const_zero,add_zero]
+  simp only [block,add_apply,sum_apply,
+    ContinuousLinearMap.comp_apply,map_sum,map_add,take_put,ite_true,reduceCtorEq,
+    ite_false,Finset.sum_const_zero,add_zero]
   rfl
 
 theorem block_some (a : Scale U) (B : MatrixField U) (u : JetSpace U) (i : Fin n) :
     block a B u (some i) = ∑ k, B i k (u (some k)) := by
   change take U (some i) (block a B u) = _
-  simp only [block,ContinuousLinearMap.add_apply,ContinuousLinearMap.sum_apply,
-    ContinuousLinearMap.comp_apply,map_add,map_sum,take_put,reduceCtorEq,if_false,
+  simp only [block,add_apply,sum_apply,
+    ContinuousLinearMap.comp_apply,map_add,map_sum,take_put,reduceCtorEq,ite_false,
     Option.some.injEq,zero_add]
   rw [Finset.sum_comm]
-  simp only [Finset.sum_ite_eq,Finset.mem_univ,if_true]
+  simp only [Finset.sum_ite_eq,Finset.mem_univ,ite_true]
   rfl
 
 theorem block_smooth {a : Point n → Scale U} {B : Point n → MatrixField U} {t : Point n}
@@ -66,7 +66,7 @@ theorem block_one (a : Scale U) (B : MatrixField U) (ha : ∀ u, a u = u)
   | none => exact (block_zero a B u).trans (ha _)
   | some i =>
     rw [block_some]
-    simp only [hb,Finset.sum_ite_eq,Finset.mem_univ,if_true]
+    simp only [hb,Finset.sum_ite_eq,Finset.mem_univ,ite_true]
     rfl
 
 end Henrot.Slide

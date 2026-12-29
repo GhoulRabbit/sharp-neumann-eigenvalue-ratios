@@ -36,8 +36,8 @@ theorem transfer (h : test Ω φ) (j : ℕ) (w : Point n) (t : ℝ) :
     congr 1
     exact Finset.sum_congr rfl fun _ _ => mul_left_comm _ _ _
   simp_rw [eq] at he
-  rw [integral_add (hj.sub' (hi.const_mul a)) (integrable_finset_sum _ (fun i _ => hk i)),
-    integral_sub hj (hi.const_mul a),integral_const_mul,integral_finset_sum _ (fun i _ => hk i)] at he
+  rw [integral_add (hj.sub' (hi.const_mul a)) (integrable_finsetSum _ (fun i _ => hk i)),
+    integral_sub hj (hi.const_mul a),integral_const_mul,integral_finsetSum _ (fun i _ => hk i)] at he
   simp_rw [integral_const_mul] at he
   unfold amp
   unfold a at he

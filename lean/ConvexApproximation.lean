@@ -1,6 +1,6 @@
 import CharacteristicField
 import Mathlib.Analysis.Convex.SpecificFunctions.Basic
-import Mathlib.Analysis.NormedSpace.HahnBanach.Separation
+import Mathlib.Analysis.LocallyConvex.Separation
 
 /-! Sign of the exterior normal derivative of the gradient length.
 Differentiate the Neumann condition along a boundary curve. Convexity
@@ -32,7 +32,7 @@ theorem normal_variation {γ N : ℝ → Point n} {v d : Point n}
     0 ≤ ∑ i, v i * d i := by
   have ht : Tendsto (fun t => ∑ i, (t⁻¹*(γ t i - γ 0 i)) * (t⁻¹*(N t i - N 0 i)))
       (𝓝[>] (0:ℝ)) (𝓝 (∑ i, v i * d i)) := by
-    apply tendsto_finset_sum
+    apply tendsto_finsetSum
     intro i _
     simpa only [zero_add,smul_eq_mul] using
       ((hasDerivAt_pi.mp hg i).tendsto_slope_zero_right.mul
@@ -74,7 +74,6 @@ theorem gradient_velocity (hu : ContDiffAt ℝ ∞ u x) (hz : 0 < z h u x) (i : 
   change D h j u x * D h j (D h i u) x = z h u x * (D h i (D h j u) x * (D h j u x / z h u x))
   rw [D_comm h j i hu]
   field_simp
-  ring
 
 theorem normal_identity {m : Point n} (C : NormalCurve h K u x m)
     (hu : ContDiffAt ℝ ∞ u x) (hz : 0 < z h u x) :
@@ -85,7 +84,7 @@ theorem normal_identity {m : Point n} (C : NormalCurve h K u x m)
       rw [C.start]; exact (D_diff h i hu).hasFDerivAt
     rw [← gradient_velocity h hu hz]
     exact hh.comp_hasDerivAt 0 C.path
-  have hd' := HasDerivAt.sum (u := Finset.univ) fun i _ =>
+  have hd' := HasDerivAt.fun_sum (u := Finset.univ) fun i _ =>
     (hd i).mul (hasDerivAt_pi.mp C.turn i)
   have he : (fun _ : ℝ => (0:ℝ)) =ᶠ[𝓝 0] fun t => ∑ i, D h i u (C.γ t) * C.N t i :=
     C.neumann.mono fun _ hy => hy.symm
@@ -157,7 +156,6 @@ theorem e_normal (hz : 0 < z h u x) : normalD h u x (e h u x) = z h u x := by
   change sq h u x / z h u x = _
   rw [←zz]
   field_simp
-  exact pow_two _
 
 theorem level (hx : u x = f.a) (hz : 0 < z h u x) :
     dot (Y h f g m u) (e h u x) x =
@@ -184,7 +182,7 @@ theorem div_Y (hu : ContDiffAt ℝ ∞ u x) (hp : (u x,z h u x) ∈ f.interiorDo
     div h (Y h f g m u) x = g.χ m (z h u x) * div h (X h f u) x +
       (z h u x * deriv (g.χ m) (z h u x)) * (jet h f u x).radialFlux (z h u x) := by
   have hv := (z_smooth h hu hp.2).differentiableAt (by simp)
-  have hg := ((g.smooth m).differentiable le_rfl (z h u x)).hasDerivAt.comp_hasFDerivAt
+  have hg := ((g.smooth m).differentiable one_ne_zero (z h u x)).hasDerivAt.comp_hasFDerivAt
     x hv.hasFDerivAt
   have hd : div h (Y h f g m u) x = g.χ m (z h u x) * div h (X h f u) x +
       deriv (g.χ m) (z h u x) * dot (X h f u) (fun i => D h i (z h u) x) x := by
@@ -324,9 +322,9 @@ theorem budget_cont (T : ℝ) (hu : ContDiff ℝ ∞ u) :
   have hc := hu.continuous
   have hz := z_cont h hu
   have hm : Continuous fun y => hessSq (M h u y) := by
-    apply continuous_finset_sum
+    apply continuous_finsetSum
     intro i _
-    apply continuous_finset_sum
+    apply continuous_finsetSum
     intro j _
     exact (continuous_iff_continuousAt.mpr fun _ =>
       (D_smooth h i (D_smooth h j hu.contDiffAt)).continuousAt).pow 2
@@ -459,7 +457,7 @@ theorem switched {X : Type*} [MeasurableSpace X] {μ : Measure X}
     · apply Eventually.of_forall
       intro m
       dsimp only
-      rw [Pi.mul_apply,Function.comp_apply,indicator_of_not_mem (show x ∉ {x | 0 < f x} from h),mask,
+      rw [Pi.mul_apply,Function.comp_apply,indicator_of_notMem (show x ∉ {x | 0 < f x} from h),mask,
         smoothTransition.zero_of_nonpos
           (mul_nonpos_of_nonneg_of_nonpos (by positivity) (le_of_not_gt h)),zero_mul]
 
@@ -517,7 +515,7 @@ theorem Profile.trial_regular (P : Profile) (hf : ContDiff ℝ 1 f) (w : Paramet
   refine ⟨hs.comp hf,?_⟩
   funext x i
   change fderiv ℝ (P.primitive (mode w.2) w.1 ∘ f) x _ = _
-  rw [((h₁ (f x)).comp_hasFDerivAt x (hf.differentiable le_rfl x).hasFDerivAt).fderiv]
+  rw [((h₁ (f x)).comp_hasFDerivAt x (hf.differentiable one_ne_zero x).hasFDerivAt).fderiv]
   rfl
 
 theorem shrink_energy (ho : IsDomain U) (hr : 0 < r) (hu : r ≤ 1)
@@ -564,8 +562,8 @@ theorem inner_comparison (ho : IsDomain U) (hΩ : IsDomain Ω) (hs : U ⊆ Ω)
   have hm := fun w => retained_mass ho hΩ hs hp hr hu hd hb (t.smooth w) (t.bound w)
   apply upper_from_trial (by positivity) (precompose p r t.value)
     (fun w => gradient (t.value w ∘ shrink p r))
-  · exact fun w => restriction_H1 hΩ.2.2.1 ((hc w).differentiable le_rfl)
-      ((hc w).continuous_fderiv le_rfl)
+  · exact fun w => restriction_H1 hΩ.2.2.1 ((hc w).differentiable one_ne_zero)
+      ((hc w).continuous_fderiv one_ne_zero)
   · exact fun w hw => (mul_pos ha (t.positive w hw)).trans_le (hm w)
   intro w
   have he := shrink_energy ho hr hu hi (t.smooth w)
@@ -606,14 +604,14 @@ theorem first_mass (e : Eigen U u c) (w : Parameters 1) :
       w.1^2 * (∫ _x in U, (1:ℝ)) + w.2 0 ^ 2 := by
   have h₀ := Euclid.int_compact e.domain (continuous_const (y := (1:ℝ)))
   have h₁ := Euclid.int_compact e.domain e.smooth.continuous
-  have h₂ := Euclid.int_compact e.domain (e.smooth.continuous.pow 2)
+  have h₂ := Euclid.int_compact e.domain (e.smooth.continuous.fun_pow 2)
   have hf (x : Point n) : firstFamily u w x ^ 2 =
       w.1^2*1 + (2*w.1*w.2 0)*u x + (w.2 0)^2 * u x ^ 2 := by
     change (w.1+w.2 0*u x)^2 = _
     ring
   unfold mass
   simp_rw [hf]
-  rw [integral_add ((h₀.const_mul _).add'' (h₁.const_mul _)) (h₂.const_mul _),
+  rw [integral_add ((h₀.const_mul _).fun_add (h₁.const_mul _)) (h₂.const_mul _),
     integral_add (h₀.const_mul _) (h₁.const_mul _),integral_const_mul,integral_const_mul,
     integral_const_mul,e.centered,e.norm]
   ring
@@ -708,7 +706,7 @@ theorem IsH1.energy_mono (hu : IsH1 Ω u g) (hs : V ⊆ Ω) :
     energy V g ≤ energy Ω g := by
   have he (i : Fin n) : IntegrableOn (fun x => g x i ^ 2) Ω :=
     (memLp_two_iff_integrable_sq (hu.2.1 i).aestronglyMeasurable).mp (hu.2.1 i)
-  exact setIntegral_mono_set (integrable_finset_sum _ (fun i _ => he i))
+  exact setIntegral_mono_set (integrable_finsetSum _ (fun i _ => he i))
     (Eventually.of_forall fun _ => Finset.sum_nonneg fun _ _ => sq_nonneg _)
     (Eventually.of_forall fun _ h => hs h)
 
@@ -848,7 +846,7 @@ theorem gram_formula {F : LineTrial n} {g : Parameters 1 → Point n → Point n
   have hi := fun v r => (h v).square.const_mul (r:ℝ)
   unfold mass
   simp_rw [he]
-  rw [integral_add ((hi _ a).add'' (hi _ b)) (hi _ c),
+  rw [integral_add ((hi _ a).fun_add (hi _ b)) (hi _ c),
     integral_add (hi _ a) (hi _ b),integral_const_mul,integral_const_mul,integral_const_mul]
   unfold form gramB gramA gramC mass a b c
   ring
@@ -995,7 +993,7 @@ theorem supporting (ho : IsDomain Ω) (hp : p ∈ Ω) {x : Point n} (hx : x ∉ 
   have h₁ := sub_pos.mpr (hf _ hp)
   let L := (f x - f p)⁻¹ • f
   have h₂ (y : Point n) : L (y-p) = (f y-f p)/(f x-f p) := by
-    simp only [L,ContinuousLinearMap.smul_apply,smul_eq_mul,map_sub,div_eq_inv_mul,mul_sub]
+    simp only [L,smul_apply,smul_eq_mul,map_sub,div_eq_inv_mul,mul_sub]
   have h₃ : ∀ y ∈ Ω, L (y-p) < 1 := by
     intro y hy
     rw [h₂,div_lt_one h₁]
